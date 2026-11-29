@@ -527,130 +527,249 @@ table {
 <style>
             .header-cyber {
                 position: relative;
-                display: flex; 
-                justify-content: space-between; 
-                align-items: center; 
-                padding: 25px; 
-                border: 1px solid var(--blue-glow) !important; 
-                border-radius: 12px; 
-                box-shadow: 0 4px 30px rgba(56, 189, 248, 0.35) !important; 
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 28px 25px 25px 25px;
+                border: 2px solid #fbbf24 !important;
+                border-radius: 16px;
+                box-shadow: 0 8px 32px rgba(220, 38, 38, 0.35), 0 0 25px rgba(251, 191, 36, 0.25) !important;
                 overflow: hidden;
-                /* Latar Belakang Energi November */
-                background: linear-gradient(135deg, #040b16 0%, #0c2d48 50%, #040b16 100%) !important;
-                background-size: 200% 200%;
-                animation: cyberFlow 6s ease-in-out infinite;
+                background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 35%, #14532d 70%, #064e3b 100%) !important;
+                background-size: 220% 220%;
+                animation: christmasHeaderFlow 9s ease-in-out infinite;
             }
 
-            @keyframes cyberFlow {
+            @keyframes christmasHeaderFlow {
                 0% { background-position: 0% 50%; }
                 50% { background-position: 100% 50%; }
                 100% { background-position: 0% 50%; }
             }
 
+            /* Efek taburan bintang & salju lembut di latar header */
             .header-cyber::before {
                 content: "";
                 position: absolute;
-                top: 0; left: 0; width: 100%; height: 100%;
-                background-image: 
-                    linear-gradient(rgba(56, 189, 248, 0.15) 1px, transparent 1px),
-                    linear-gradient(90deg, rgba(56, 189, 248, 0.15) 1px, transparent 1px);
-                background-size: 30px 30px;
+                inset: 0;
+                background-image:
+                    radial-gradient(circle at 12% 28%, rgba(255, 255, 255, 0.28) 2px, transparent 3px),
+                    radial-gradient(circle at 38% 72%, rgba(254, 240, 138, 0.32) 2px, transparent 3px),
+                    radial-gradient(circle at 68% 22%, rgba(255, 255, 255, 0.3) 2.5px, transparent 3.5px),
+                    radial-gradient(circle at 88% 65%, rgba(254, 240, 138, 0.28) 2px, transparent 3px);
+                background-size: 160px 120px;
                 z-index: 1;
-                animation: gridMove 15s linear infinite;
+                animation: snowSparkleDrift 14s linear infinite;
             }
 
-            /* Perlindungan Mode Terang November */
-            body.light-theme #main-header.header-cyber {
-                background: linear-gradient(135deg, #f0f9ff 0%, #bae6fd 50%, #f0f9ff 100%) !important;
-                border-color: #0284c7 !important;
+            /* Salju tipis menghiasi pinggir bawah header */
+            .header-cyber::after {
+                content: "";
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                height: 8px;
+                background: linear-gradient(90deg, rgba(255,255,255,0.65), rgba(224,242,254,0.9), rgba(255,255,255,0.7));
+                filter: blur(1.5px);
+                z-index: 2;
             }
-            body.light-theme #main-header.header-cyber::before {
-                background-image: 
-                    linear-gradient(rgba(2, 132, 199, 0.15) 1px, transparent 1px),
-                    linear-gradient(90deg, rgba(2, 132, 199, 0.15) 1px, transparent 1px);
+
+            @keyframes snowSparkleDrift {
+                0% { background-position: 0 0; }
+                100% { background-position: 160px 120px; }
+            }
+
+            /* Perlindungan Mode Terang Natal */
+            body.light-theme #main-header.header-cyber {
+                background: linear-gradient(135deg, #fee2e2 0%, #fef3c7 48%, #dcfce7 100%) !important;
+                border-color: #dc2626 !important;
+                box-shadow: 0 8px 25px rgba(220, 38, 38, 0.18) !important;
             }
             body.light-theme #main-header.header-cyber h2,
             body.light-theme #main-header.header-cyber p,
             body.light-theme #main-header.header-cyber span {
-                color: #0c4a6e !important;
+                color: #7f1d1d !important;
                 text-shadow: none !important;
             }
             body.light-theme #main-header.header-cyber .cyber-teks {
-                text-shadow: 0 0 10px rgba(2, 132, 199, 0.3) !important;
-                color: #0369a1 !important;
+                color: #b91c1c !important;
+                text-shadow: 0 0 8px rgba(251, 191, 36, 0.4) !important;
             }
 
             .kaca-panel-cyber {
                 position: relative;
                 z-index: 5;
-                background: rgba(7, 17, 34, 0.75) !important; 
-                padding: 15px 25px;
-                border-radius: 10px;
-                box-shadow: 0 4px 15px rgba(0,0,0,0.6);
-                border: 1px solid rgba(56, 189, 248, 0.4);
-                backdrop-filter: blur(6px);
+                background: rgba(15, 28, 22, 0.62) !important;
+                padding: 15px 24px;
+                border-radius: 14px;
+                box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+                border: 1px solid rgba(253, 224, 71, 0.45);
+                backdrop-filter: blur(8px);
             }
             body.light-theme .kaca-panel-cyber {
-                background: rgba(255, 255, 255, 0.85) !important;
+                background: rgba(255, 255, 255, 0.86) !important;
+                border-color: rgba(220, 38, 38, 0.35);
             }
-            
+
             .cyber-teks {
                 margin: 12px 0 0 0 !important;
-                color: #38bdf8 !important; /* Neon Biru Cyan */
-                font-size: 16px !important;
+                color: #fde047 !important;
+                font-size: 15.5px !important;
                 font-weight: 900 !important;
-                letter-spacing: 2px;
-                text-shadow: 0 0 10px #0284c7, 0 0 20px #0369a1;
+                letter-spacing: 1.5px;
+                text-shadow: 0 0 10px rgba(251, 191, 36, 0.8), 0 2px 6px rgba(127, 29, 29, 0.9);
                 text-transform: uppercase;
-                animation: pulseNeon 2s infinite alternate;
+                animation: pulseGoldFestive 2s infinite alternate;
             }
 
-            @keyframes pulseNeon {
-                from { text-shadow: 0 0 5px #0284c7, 0 0 10px #0284c7; }
-                to { text-shadow: 0 0 15px #38bdf8, 0 0 25px #2dd4bf !important; }
+            @keyframes pulseGoldFestive {
+                from { text-shadow: 0 0 6px #f59e0b, 0 0 12px #dc2626; }
+                to { text-shadow: 0 0 16px #fde047, 0 0 26px #fbbf24; }
             }
 
-            .cyber-icon {
-                font-size: 45px; 
-                filter: drop-shadow(0 0 15px #38bdf8); 
-                animation: spinCyber 10s linear infinite;
+            .xmas-garland-badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                background: rgba(220, 38, 38, 0.25);
+                border: 1px solid rgba(253, 224, 71, 0.5);
+                padding: 4px 14px;
+                border-radius: 999px;
+                font-size: 12px;
+                font-weight: 800;
+                color: #fef08a;
+                margin-bottom: 8px;
             }
-            @keyframes spinCyber {
-                from { transform: rotate(0deg); }
-                to { transform: rotate(360deg); }
+            body.light-theme .xmas-garland-badge {
+                background: rgba(220, 38, 38, 0.12);
+                color: #b91c1c !important;
+            }
+
+            /* Animasi Boneka Salju Header */
+            .header-snowman-wrap {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                cursor: pointer;
+                transition: transform 0.25s ease;
+            }
+            .header-snowman-wrap:hover {
+                transform: scale(1.08);
+            }
+            .snowman-svg-cute {
+                width: 82px;
+                height: 88px;
+                filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+                animation: snowmanBob 2.6s ease-in-out infinite;
+            }
+            .snowman-arm-right {
+                transform-origin: 68px 54px;
+                animation: snowmanWave 1.6s ease-in-out infinite;
+            }
+            .snowman-eye {
+                transform-origin: center;
+                animation: snowmanBlink 4.2s infinite;
+            }
+            @keyframes snowmanBob {
+                0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+                50% { transform: translateY(-6px) rotate(1.5deg); }
+            }
+            @keyframes snowmanWave {
+                0%, 100% { transform: rotate(0deg); }
+                50% { transform: rotate(-22deg); }
+            }
+            @keyframes snowmanBlink {
+                0%, 92%, 100% { transform: scaleY(1); }
+                96% { transform: scaleY(0.1); }
             }
 
             @media (max-width: 768px) {
                 .header-cyber { flex-direction: column; gap: 15px; text-align: center; }
                 .kaca-panel-cyber { width: 100%; }
             }
-        </style>                
+        </style>
 
         <header id="main-header" class="header-cyber">
-            <!-- Bagian Kiri (Logo) -->
-            <div class="kaca-panel-cyber" style="display:flex; align-items:center; justify-content:center; padding: 10px;">
-                <img src="https://i.ibb.co.com/4RWMGX0P/logo-tanpa-background-png.png" alt="PT Tirta Teknosys" style="height: 65px; width: auto; object-fit: contain; filter: drop-shadow(0 0 8px rgba(52,211,153,0.5));" onerror="this.style.display='none';">
+            <!-- Bagian Kiri (Logo + Dekorasi Natal) -->
+            <div class="kaca-panel-cyber" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding: 12px 16px;">
+                <span style="font-size:18px; margin-bottom:4px;">🎄✨🔔</span>
+                <img src="https://i.ibb.co.com/4RWMGX0P/logo-tanpa-background-png.png" alt="PT Tirta Teknosys" style="height: 62px; width: auto; object-fit: contain; filter: drop-shadow(0 0 10px rgba(254, 240, 138, 0.65));" onerror="this.style.display='none';">
             </div>
-            
-            <!-- Bagian Tengah (Teks) -->
-            <div class="kaca-panel-cyber" style="text-align: center; flex: 1; margin:0 15px;">
+
+            <!-- Bagian Tengah (Judul & Ucapan Natal Ceria) -->
+            <div class="kaca-panel-cyber" style="text-align: center; flex: 1; margin: 0 15px;">
+                <div class="xmas-garland-badge">🎅 MERRY CHRISTMAS &amp; HAPPY HOLIDAYS 🎁</div>
                 <h2 style="margin: 0; color: #fff; font-size: 28px; font-weight: 800; text-transform: uppercase; letter-spacing: 2px;">Daily Report Produksi</h2>
-                <p style="margin: 8px 0 0 0; color: #a7f3d0; font-size: 16px; font-weight: bold; letter-spacing: 1px;">PT. TIRTA TEKNOSYS | Water Treatment Specialist</p>
-                <p style="margin: 6px 0 0 0; color: #6ee7b7; font-size: 13px; font-weight: 600; letter-spacing: 0.5px;">Sistem Monitoring Terintegrasi Real-time Analytics & Manajemen KPI Operator</p>
-                
-                <p class="cyber-teks">November Tangguh: Semangat Pahlawan, Kualitas & Target Maksimal!</p>
-                
-                <div class="live-indicator-container" style="background: rgba(0,0,0,0.6); border-color: #10b981; margin-top: 15px;">
-                    <div class="live-dot" style="background-color:#34d399; box-shadow:0 0 8px #34d399;"></div>
-                    <span id="realtime-clock" style="color:#34d399; font-weight:700; font-size:13px; letter-spacing:1px; font-family:'Courier New', monospace;">Loading Time...</span>
+                <p style="margin: 6px 0 0 0; color: #fef08a; font-size: 16px; font-weight: bold; letter-spacing: 1px;">PT. TIRTA TEKNOSYS | Water Treatment Specialist</p>
+                <p style="margin: 5px 0 0 0; color: #bbf7d0; font-size: 13px; font-weight: 600; letter-spacing: 0.5px;">Sistem Monitoring Terintegrasi Real-time Analytics &amp; Manajemen KPI Operator</p>
+
+                <p class="cyber-teks">❄️ Natal Ceria Penuh Damai: Semangat Baru, Kualitas &amp; Target Maksimal! 🎄</p>
+
+                <div class="live-indicator-container" style="background: rgba(0,0,0,0.55); border-color: #fbbf24; margin-top: 14px;">
+                    <div class="live-dot" style="background-color:#4ade80; box-shadow:0 0 8px #4ade80;"></div>
+                    <span id="realtime-clock" style="color:#fef08a; font-weight:700; font-size:13px; letter-spacing:1px; font-family:'Courier New', monospace;">Loading Time...</span>
                 </div>
             </div>
-            
-            <!-- Bagian Kanan (Ornamen Bergerak) -->
-            <div class="kaca-panel-cyber" style="display:flex; align-items:center; justify-content:center; padding: 15px;">
-                <div class="cyber-icon">⚙️</div>
+
+            <!-- Bagian Kanan (Boneka Salju Menggemaskan) -->
+            <div class="kaca-panel-cyber header-snowman-wrap" style="padding: 10px 16px;" onclick="if(window.triggerSnowBurst) window.triggerSnowBurst()" title="Klik Boneka Salju untuk efek hujan salju!">
+                <svg class="snowman-svg-cute" viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg" aria-label="Boneka Salju Menggemaskan">
+                    <defs>
+                        <radialGradient id="snowGradHead" cx="35%" cy="30%" r="70%">
+                            <stop offset="0%" stop-color="#ffffff"/>
+                            <stop offset="75%" stop-color="#e0f2fe"/>
+                            <stop offset="100%" stop-color="#bae6fd"/>
+                        </radialGradient>
+                        <radialGradient id="snowGradBody" cx="35%" cy="30%" r="75%">
+                            <stop offset="0%" stop-color="#ffffff"/>
+                            <stop offset="70%" stop-color="#e0f2fe"/>
+                            <stop offset="100%" stop-color="#93c5fd"/>
+                        </radialGradient>
+                    </defs>
+                    <!-- Tangan Ranting Kiri -->
+                    <path d="M28 66 L10 54 M16 58 L12 50 M18 60 L11 63" stroke="#78350f" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+                    <!-- Tangan Ranting Kanan (Melambai) -->
+                    <g class="snowman-arm-right">
+                        <path d="M72 66 L90 50 M84 55 L88 46 M82 57 L91 58" stroke="#78350f" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+                    </g>
+                    <!-- Badan Salju -->
+                    <ellipse cx="50" cy="79" rx="26" ry="23" fill="url(#snowGradBody)" stroke="#e0f2fe" stroke-width="1.2"/>
+                    <!-- Kancing Baju -->
+                    <circle cx="50" cy="72" r="2.7" fill="#dc2626"/>
+                    <circle cx="50" cy="81" r="2.7" fill="#16a34a"/>
+                    <circle cx="50" cy="90" r="2.7" fill="#dc2626"/>
+                    <!-- Kepala Salju -->
+                    <circle cx="50" cy="44" r="19" fill="url(#snowGradHead)" stroke="#e0f2fe" stroke-width="1.2"/>
+                    <!-- Syal Merah-Hijau -->
+                    <path d="M33 57 Q50 65 67 57 Q69 62 65 64 Q50 71 35 64 Q31 62 33 57 Z" fill="#dc2626"/>
+                    <path d="M56 62 L63 78 L55 79 L50 64 Z" fill="#dc2626"/>
+                    <path d="M53 68 L60 67 M55 74 L62 73" stroke="#22c55e" stroke-width="2.5"/>
+                    <!-- Pipi Merona -->
+                    <ellipse cx="38" cy="47" rx="3.8" ry="2.4" fill="#fb7185" opacity="0.65"/>
+                    <ellipse cx="62" cy="47" rx="3.8" ry="2.4" fill="#fb7185" opacity="0.65"/>
+                    <!-- Mata Berbinar -->
+                    <g class="snowman-eye">
+                        <circle cx="43" cy="41" r="2.7" fill="#0f172a"/>
+                        <circle cx="42.2" cy="40.1" r="0.9" fill="#ffffff"/>
+                        <circle cx="57" cy="41" r="2.7" fill="#0f172a"/>
+                        <circle cx="56.2" cy="40.1" r="0.9" fill="#ffffff"/>
+                    </g>
+                    <!-- Hidung Wortel -->
+                    <polygon points="49,44 63,46.5 49,49" fill="#f97316"/>
+                    <!-- Senyum Ceria -->
+                    <path d="M43 51 Q50 56.5 57 51" stroke="#0f172a" stroke-width="2" stroke-linecap="round" fill="none"/>
+                    <!-- Topi Santa -->
+                    <path d="M31 30 Q47 4 72 22 Q58 22 68 29 Z" fill="#dc2626"/>
+                    <rect x="29" y="25" width="42" height="7" rx="3.5" fill="#ffffff"/>
+                    <circle cx="72" cy="22" r="5" fill="#ffffff"/>
+                    <!-- Daun Holly Mini di Topi -->
+                    <ellipse cx="36" cy="27" rx="4" ry="2" transform="rotate(-25 36 27)" fill="#16a34a"/>
+                    <circle cx="39" cy="27" r="1.8" fill="#ef4444"/>
+                </svg>
             </div>
         </header>
+
         <!-- ======================================================= -->
 
         <div class="global-filter-bar" id="top-nav">
@@ -796,7 +915,6 @@ onclick="aktifkanNotifikasiManual()">🔔 AKTIFKAN NOTIF</button>
             </div>
         </div>
 
- <!-- STYLE TAMBAHAN AGAR TABEL TIDAK PERLU SCROLL JAUH KE BAWAH & GRAFIK MUDAH DIBACA -->
         <style>
             .table-container {
                 max-height: 460px;
@@ -9084,5 +9202,450 @@ window.exportDokumenAdminCSV = function() {
     };
 
 </script>
+
+<!-- ============================================================ -->
+<!-- TEMA NATAL CERIA: LAMPU HIAS, BUIH SALJU & BONEKA SALJU -->
+<!-- ============================================================ -->
+<style id="christmas-theme-override">
+    :root {
+        --bg-main: #0a1c16;
+        --panel-bg: rgba(13, 35, 27, 0.9);
+        --panel-border: rgba(251, 191, 36, 0.35);
+        --input-bg: #102a21;
+        --input-border: rgba(248, 113, 113, 0.45);
+        --text-main: #fffdf7;
+        --text-muted: #cbd5e1;
+        --cyan-glow: #38bdf8;
+        --blue-glow: #fbbf24;      /* Emas Natal hangat */
+        --purple-glow: #f472b6;    /* Aksen pita ceria */
+        --success-glow: #22c55e;   /* Hijau cemara cerah */
+        --warning-glow: #fde047;
+        --danger-glow: #ef4444;    /* Merah Natal */
+        --emerald-glow: #22c55e;
+        --gold-glow: #ffd700;
+    }
+
+    body {
+        background-color: #091a15 !important;
+        background-image:
+            radial-gradient(circle at 12% 15%, rgba(220, 38, 38, 0.24) 0%, transparent 42%),
+            radial-gradient(circle at 88% 20%, rgba(22, 163, 74, 0.24) 0%, transparent 45%),
+            radial-gradient(circle at 50% 85%, rgba(251, 191, 36, 0.14) 0%, transparent 55%),
+            radial-gradient(circle at 20% 80%, rgba(186, 230, 253, 0.12) 0%, transparent 40%) !important;
+        background-size: 100% 100% !important;
+        background-attachment: fixed !important;
+    }
+
+    /* Mode Terang Bertema Salju & Natal Ceria */
+    body.light-theme {
+        --bg-main: #f0f9ff;
+        --panel-bg: rgba(255, 255, 255, 0.94);
+        --panel-border: rgba(220, 38, 38, 0.28);
+        --input-bg: #fef2f2;
+        --input-border: #fca5a5;
+        --blue-glow: #b91c1c;
+        --emerald-glow: #15803d;
+        background-color: #eff6ff !important;
+        background-image:
+            radial-gradient(circle at 10% 15%, rgba(254, 202, 202, 0.5) 0%, transparent 40%),
+            radial-gradient(circle at 90% 85%, rgba(187, 247, 208, 0.5) 0%, transparent 45%),
+            radial-gradient(circle at 50% 0%, rgba(254, 249, 195, 0.6) 0%, transparent 50%) !important;
+    }
+
+    #main-app {
+        padding-top: 28px;
+    }
+
+    /* Panel dengan efek salju halus di tepi atas */
+    .panel {
+        position: relative;
+        background: var(--panel-bg);
+        border: 1px solid var(--panel-border);
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.22);
+        backdrop-filter: blur(8px);
+    }
+
+    .panel h3 {
+        color: var(--blue-glow) !important;
+        border-bottom-color: rgba(251, 191, 36, 0.28) !important;
+        text-shadow: 0 0 12px rgba(251, 191, 36, 0.35);
+    }
+
+    .global-filter-bar,
+    .global-search-container {
+        background: var(--panel-bg);
+        border-color: var(--panel-border);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), inset 0 2px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-search-trigger,
+    .login-box button {
+        background: linear-gradient(135deg, #dc2626, #ef4444, #f59e0b) !important;
+        box-shadow: 0 4px 16px rgba(220, 38, 38, 0.45) !important;
+    }
+
+    /* Login Screen Nuansa Natal */
+    #login-screen {
+        background: radial-gradient(circle at 50% 25%, #14532d 0%, #450a0a 55%, #071410 100%) !important;
+    }
+    .login-box {
+        background: rgba(15, 32, 26, 0.92) !important;
+        border: 2px solid #fbbf24 !important;
+        box-shadow: 0 0 45px rgba(220, 38, 38, 0.45), 0 0 25px rgba(251, 191, 36, 0.25) !important;
+        position: relative;
+    }
+    .login-box::before {
+        content: "🎄 ❄️ ⛄ ❄️ 🎄";
+        display: block;
+        font-size: 20px;
+        letter-spacing: 6px;
+        margin-bottom: 12px;
+    }
+    .login-robot-bubble {
+        border-color: #fbbf24 !important;
+        box-shadow: 0 0 18px rgba(251, 191, 36, 0.35) !important;
+    }
+    .login-robot-bubble::before {
+        border-color: transparent transparent #fbbf24 transparent !important;
+    }
+
+    /* Sticky table header serasi warna cemara */
+    .table-container thead th {
+        background: #0d261d !important;
+        color: #fef08a !important;
+    }
+    body.light-theme .table-container thead th {
+        background: #fee2e2 !important;
+        color: #7f1d1d !important;
+    }
+
+    /* Bar Lampu Natal Kelap-Kelip di Atas Layar */
+    .christmas-lights-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 30px;
+        display: flex;
+        justify-content: space-around;
+        align-items: flex-start;
+        pointer-events: none;
+        z-index: 10003;
+        overflow: hidden;
+    }
+    .christmas-lights-bar::before {
+        content: "";
+        position: absolute;
+        top: 4px;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: #14532d;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+    }
+    .xmas-bulb {
+        position: relative;
+        width: 12px;
+        height: 18px;
+        border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+        margin-top: 6px;
+        animation: twinkleBulb 1.8s ease-in-out infinite alternate;
+    }
+    .xmas-bulb::before {
+        content: "";
+        position: absolute;
+        top: -4px;
+        left: 3px;
+        width: 6px;
+        height: 5px;
+        background: #334155;
+        border-radius: 2px;
+    }
+    .xmas-bulb.red    { background: #ef4444; box-shadow: 0 0 14px #ef4444; animation-delay: 0s; }
+    .xmas-bulb.gold   { background: #fde047; box-shadow: 0 0 14px #fde047; animation-delay: 0.4s; }
+    .xmas-bulb.green  { background: #22c55e; box-shadow: 0 0 14px #22c55e; animation-delay: 0.8s; }
+    .xmas-bulb.blue   { background: #38bdf8; box-shadow: 0 0 14px #38bdf8; animation-delay: 1.2s; }
+    .xmas-bulb.pink   { background: #f472b6; box-shadow: 0 0 14px #f472b6; animation-delay: 1.5s; }
+
+    @keyframes twinkleBulb {
+        0%   { opacity: 0.45; transform: scale(0.92); filter: brightness(0.85); }
+        100% { opacity: 1;    transform: scale(1.08); filter: brightness(1.3); }
+    }
+
+    /* Canvas Buih-Buih Salju */
+    #christmas-snow-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        pointer-events: none;
+        z-index: 10002;
+    }
+
+    /* Widget Boneka Salju Menggemaskan (Pojok Bawah, Aman dari Chat & BEE-BOOT) */
+    #cute-snowman-widget {
+        position: fixed;
+        bottom: 18px;
+        right: 120px;
+        z-index: 998;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        cursor: pointer;
+        user-select: none;
+        transition: transform 0.25s ease;
+    }
+    #cute-snowman-widget:hover {
+        transform: translateY(-6px) scale(1.06);
+    }
+    #snowman-speech {
+        background: rgba(185, 28, 28, 0.95);
+        color: #fffdf7;
+        border: 1.5px solid #fde047;
+        border-radius: 14px;
+        padding: 8px 13px;
+        font-size: 12px;
+        font-weight: 700;
+        max-width: 220px;
+        text-align: center;
+        margin-bottom: 8px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+        opacity: 0;
+        transform: translateY(8px);
+        transition: all 0.3s ease;
+        pointer-events: none;
+    }
+    #snowman-speech.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    .floating-snowman-svg {
+        width: 74px;
+        height: 82px;
+        filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55));
+        animation: snowmanBob 3s ease-in-out infinite;
+    }
+
+    @media (max-width: 768px) {
+        #cute-snowman-widget { display: none; }
+        .xmas-bulb:nth-child(even) { display: none; }
+    }
+
+    /* Sembunyikan dekorasi & salju saat Cetak Laporan PDF agar dokumen tetap bersih */
+    @media print {
+        #christmas-snow-canvas,
+        .christmas-lights-bar,
+        #cute-snowman-widget {
+            display: none !important;
+        }
+    }
+</style>
+
+<!-- Bar Lampu Natal Kelap-Kelip -->
+<div class="christmas-lights-bar" id="christmas-lights-bar" aria-hidden="true"></div>
+
+<!-- Canvas Animasi Buih-Buih Salju -->
+<canvas id="christmas-snow-canvas" aria-hidden="true"></canvas>
+
+<!-- Boneka Salju Menggemaskan Interaktif -->
+<div id="cute-snowman-widget" title="Klik aku untuk ucapan Natal & hujan salju! ⛄">
+    <div id="snowman-speech">Ho ho ho! Selamat Natal! 🎄</div>
+    <svg class="floating-snowman-svg" viewBox="0 0 100 112" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <radialGradient id="floatSnowHead" cx="35%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="72%" stop-color="#e0f2fe"/>
+                <stop offset="100%" stop-color="#bae6fd"/>
+            </radialGradient>
+            <radialGradient id="floatSnowBody" cx="35%" cy="28%" r="75%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="70%" stop-color="#e0f2fe"/>
+                <stop offset="100%" stop-color="#93c5fd"/>
+            </radialGradient>
+        </defs>
+        <!-- Gundukan Salju Mini -->
+        <ellipse cx="50" cy="103" rx="34" ry="7" fill="rgba(224,242,254,0.85)"/>
+        <!-- Tangan -->
+        <path d="M27 72 L10 60 M16 64 L13 56" stroke="#78350f" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <g class="snowman-arm-right">
+            <path d="M73 72 L91 56 M85 61 L89 53" stroke="#78350f" stroke-width="3" stroke-linecap="round" fill="none"/>
+        </g>
+        <!-- Badan -->
+        <ellipse cx="50" cy="82" rx="25" ry="22" fill="url(#floatSnowBody)"/>
+        <!-- Kancing -->
+        <circle cx="50" cy="76" r="2.6" fill="#15803d"/>
+        <circle cx="50" cy="85" r="2.6" fill="#dc2626"/>
+        <circle cx="50" cy="94" r="2.6" fill="#15803d"/>
+        <!-- Kepala -->
+        <circle cx="50" cy="48" r="18.5" fill="url(#floatSnowHead)"/>
+        <!-- Syal Hijau-Merah -->
+        <path d="M33 61 Q50 69 67 61 Q68 66 64 68 Q50 74 36 68 Q32 66 33 61 Z" fill="#16a34a"/>
+        <path d="M38 66 L33 82 L41 83 L45 68 Z" fill="#16a34a"/>
+        <path d="M36 73 L43 74 M34 78 L41 79" stroke="#ef4444" stroke-width="2.5"/>
+        <!-- Pipi Merona -->
+        <ellipse cx="38" cy="51" rx="3.8" ry="2.4" fill="#fb7185" opacity="0.7"/>
+        <ellipse cx="62" cy="51" rx="3.8" ry="2.4" fill="#fb7185" opacity="0.7"/>
+        <!-- Mata -->
+        <g class="snowman-eye">
+            <circle cx="43" cy="45" r="2.7" fill="#0f172a"/>
+            <circle cx="42.2" cy="44" r="0.9" fill="#ffffff"/>
+            <circle cx="57" cy="45" r="2.7" fill="#0f172a"/>
+            <circle cx="56.2" cy="44" r="0.9" fill="#ffffff"/>
+        </g>
+        <!-- Hidung Wortel -->
+        <polygon points="49,48 63,50.5 49,53" fill="#f97316"/>
+        <!-- Senyum -->
+        <path d="M43 55 Q50 60.5 57 55" stroke="#0f172a" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <!-- Topi Beanie Natal -->
+        <path d="M32 35 C34 15, 66 15, 68 35 Z" fill="#dc2626"/>
+        <path d="M33 28 Q50 24 67 28" stroke="#fde047" stroke-width="2.4" stroke-dasharray="4 3" fill="none"/>
+        <rect x="30" y="31" width="40" height="7" rx="3.5" fill="#ffffff"/>
+        <circle cx="50" cy="14" r="5.2" fill="#ffffff"/>
+    </svg>
+</div>
+
+<script>
+(function initChristmasTheme() {
+    // 1. Pasang Lampu Natal Warna-Warni Otomatis di Atas Layar
+    const lightsBar = document.getElementById('christmas-lights-bar');
+    if (lightsBar) {
+        const bulbColors = ['red', 'gold', 'green', 'blue', 'pink'];
+        const bulbCount = Math.max(16, Math.floor(window.innerWidth / 58));
+        let html = '';
+        for (let i = 0; i < bulbCount; i++) {
+            html += `<span class="xmas-bulb ${bulbColors[i % bulbColors.length]}"></span>`;
+        }
+        lightsBar.innerHTML = html;
+    }
+
+    // 2. Animasi Buih-Buih Salju & Kristal Halus (60fps Canvas)
+    const canvas = document.getElementById('christmas-snow-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+
+    let W = canvas.width = window.innerWidth;
+    let H = canvas.height = window.innerHeight;
+    window.addEventListener('resize', () => {
+        W = canvas.width = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+    });
+
+    const FLAKE_COUNT = window.innerWidth < 768 ? 55 : 105;
+    const flakes = [];
+
+    function createFlake(startTop = false) {
+        const isCrystal = Math.random() < 0.16;
+        return {
+            x: Math.random() * W,
+            y: startTop ? -12 - Math.random() * 60 : Math.random() * H,
+            r: isCrystal ? (3.8 + Math.random() * 3.2) : (1.8 + Math.random() * 4.2),
+            speedY: 0.45 + Math.random() * 1.25,
+            swayAmp: 0.4 + Math.random() * 1.1,
+            swaySpeed: 0.008 + Math.random() * 0.018,
+            angle: Math.random() * Math.PI * 2,
+            opacity: 0.45 + Math.random() * 0.5,
+            isCrystal: isCrystal,
+            rot: Math.random() * Math.PI * 2,
+            rotSpeed: (Math.random() - 0.5) * 0.02
+        };
+    }
+
+    for (let i = 0; i < FLAKE_COUNT; i++) {
+        flakes.push(createFlake(false));
+    }
+
+    function drawCrystal(x, y, r, rot, opacity) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.strokeStyle = `rgba(255, 255, 255, ${opacity})`;
+        ctx.lineWidth = 1.1;
+        for (let i = 0; i < 6; i++) {
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(0, -r);
+            ctx.stroke();
+            ctx.rotate(Math.PI / 3);
+        }
+        ctx.restore();
+    }
+
+    function animateSnow() {
+        ctx.clearRect(0, 0, W, H);
+        const isLight = document.body.classList.contains('light-theme');
+
+        for (let i = 0; i < flakes.length; i++) {
+            const f = flakes[i];
+            f.angle += f.swaySpeed;
+            f.y += f.speedY;
+            f.x += Math.sin(f.angle) * f.swayAmp;
+            f.rot += f.rotSpeed;
+
+            if (f.y > H + 15) {
+                Object.assign(f, createFlake(true));
+            }
+            if (f.x > W + 15) f.x = -10;
+            if (f.x < -15) f.x = W + 10;
+
+            if (f.isCrystal) {
+                drawCrystal(f.x, f.y, f.r, f.rot, isLight ? f.opacity * 0.75 : f.opacity);
+            } else {
+                // Efek buih salju lembut bercahaya
+                const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r);
+                if (isLight) {
+                    grad.addColorStop(0, `rgba(186, 230, 253, ${f.opacity})`);
+                    grad.addColorStop(0.55, `rgba(224, 242, 254, ${f.opacity * 0.7})`);
+                    grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                } else {
+                    grad.addColorStop(0, `rgba(255, 255, 255, ${f.opacity})`);
+                    grad.addColorStop(0.5, `rgba(224, 242, 254, ${f.opacity * 0.65})`);
+                    grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                }
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+        requestAnimationFrame(animateSnow);
+    }
+    animateSnow();
+
+    // 3. Interaksi Boneka Salju: Ucapan Natal Ceria + Semburan Salju Ekstra
+    const greetings = [
+        "Ho ho ho! Selamat Hari Natal! Tetap semangat produksi ya! 🎄✨",
+        "Buih saljunya cantik ya? Semoga target hari ini tembus 100%! ⛄🎯",
+        "Merry Christmas! Jangan lupa safety first & jaga kesehatan! 🎅💪",
+        "Waktunya menyebar kebahagiaan Natal di seluruh workshop! 🎁❄️"
+    ];
+    let greetIdx = 0;
+    let hideSpeechTimer = null;
+
+    window.triggerSnowBurst = function() {
+        for (let i = 0; i < 28; i++) {
+            const extra = createFlake(true);
+            extra.speedY = 1.6 + Math.random() * 1.8;
+            flakes.push(extra);
+        }
+        if (flakes.length > 180) flakes.splice(0, flakes.length - 180);
+
+        const speech = document.getElementById('snowman-speech');
+        if (speech) {
+            speech.innerText = greetings[greetIdx % greetings.length];
+            greetIdx++;
+            speech.classList.add('show');
+            clearTimeout(hideSpeechTimer);
+            hideSpeechTimer = setTimeout(() => speech.classList.remove('show'), 4500);
+        }
+    };
+
+    const snowmanWidget = document.getElementById('cute-snowman-widget');
+    if (snowmanWidget) {
+        snowmanWidget.addEventListener('click', window.triggerSnowBurst);
+    }
+})();
+</script>
+
 </body>
 </html>
