@@ -467,7 +467,7 @@ table {
 
     </style>
 </head>
-<body>
+<body class="light-theme">
 
 <div id="maintenance-screen">
     <div class="maintenance-box">
@@ -530,158 +530,163 @@ table {
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
-                padding: 28px 25px 25px 25px;
-                border: 2px solid #fbbf24 !important;
+                padding: 26px 24px;
+                border: 2px solid #f59e0b !important;
                 border-radius: 16px;
-                box-shadow: 0 8px 32px rgba(220, 38, 38, 0.35), 0 0 25px rgba(251, 191, 36, 0.25) !important;
+                box-shadow: 0 10px 30px rgba(15, 23, 42, 0.16), 0 0 22px rgba(245, 158, 11, 0.22) !important;
                 overflow: hidden;
-                background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 35%, #14532d 70%, #064e3b 100%) !important;
+                background: linear-gradient(135deg, #0b132b 0%, #1d2d50 38%, #311b69 72%, #0f172a 100%) !important;
                 background-size: 220% 220%;
-                animation: christmasHeaderFlow 9s ease-in-out infinite;
+                animation: newYearHeaderFlow 10s ease-in-out infinite;
             }
 
-            @keyframes christmasHeaderFlow {
+            @keyframes newYearHeaderFlow {
                 0% { background-position: 0% 50%; }
                 50% { background-position: 100% 50%; }
                 100% { background-position: 0% 50%; }
             }
 
-            /* Efek taburan bintang & salju lembut di latar header */
+            /* Kilau bintang emas lembut di latar header Tahun Baru */
             .header-cyber::before {
                 content: "";
                 position: absolute;
                 inset: 0;
                 background-image:
-                    radial-gradient(circle at 12% 28%, rgba(255, 255, 255, 0.28) 2px, transparent 3px),
-                    radial-gradient(circle at 38% 72%, rgba(254, 240, 138, 0.32) 2px, transparent 3px),
-                    radial-gradient(circle at 68% 22%, rgba(255, 255, 255, 0.3) 2.5px, transparent 3.5px),
-                    radial-gradient(circle at 88% 65%, rgba(254, 240, 138, 0.28) 2px, transparent 3px);
-                background-size: 160px 120px;
+                    radial-gradient(circle at 14% 25%, rgba(253, 224, 71, 0.45) 2px, transparent 3.5px),
+                    radial-gradient(circle at 36% 74%, rgba(56, 189, 248, 0.4) 2px, transparent 3.5px),
+                    radial-gradient(circle at 66% 24%, rgba(244, 114, 182, 0.4) 2.5px, transparent 4px),
+                    radial-gradient(circle at 86% 68%, rgba(251, 191, 36, 0.45) 2px, transparent 3.5px);
+                background-size: 180px 130px;
                 z-index: 1;
-                animation: snowSparkleDrift 14s linear infinite;
+                animation: newYearStarDrift 16s linear infinite;
             }
 
-            /* Salju tipis menghiasi pinggir bawah header */
+            /* Garis kilau emas elegan di tepi bawah header */
             .header-cyber::after {
                 content: "";
                 position: absolute;
                 bottom: 0;
                 left: 0;
                 width: 100%;
-                height: 8px;
-                background: linear-gradient(90deg, rgba(255,255,255,0.65), rgba(224,242,254,0.9), rgba(255,255,255,0.7));
-                filter: blur(1.5px);
+                height: 4px;
+                background: linear-gradient(90deg, #f59e0b, #fde047, #38bdf8, #f472b6, #fde047, #f59e0b);
+                z-index: 3;
+            }
+
+            @keyframes newYearStarDrift {
+                0% { background-position: 0 0; }
+                100% { background-position: 180px 130px; }
+            }
+
+            #header-fireworks-canvas {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                pointer-events: none;
                 z-index: 2;
             }
 
-            @keyframes snowSparkleDrift {
-                0% { background-position: 0 0; }
-                100% { background-position: 160px 120px; }
-            }
-
-            /* Perlindungan Mode Terang Natal */
+            /* Jaga agar header Tahun Baru tetap kontras & bercahaya di atas background putih bersih */
             body.light-theme #main-header.header-cyber {
-                background: linear-gradient(135deg, #fee2e2 0%, #fef3c7 48%, #dcfce7 100%) !important;
-                border-color: #dc2626 !important;
-                box-shadow: 0 8px 25px rgba(220, 38, 38, 0.18) !important;
+                background: linear-gradient(135deg, #0b132b 0%, #1e1b4b 45%, #312e81 78%, #0f172a 100%) !important;
+                border-color: #f59e0b !important;
+                box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(245, 158, 11, 0.25) !important;
             }
-            body.light-theme #main-header.header-cyber h2,
-            body.light-theme #main-header.header-cyber p,
-            body.light-theme #main-header.header-cyber span {
-                color: #7f1d1d !important;
-                text-shadow: none !important;
+            body.light-theme #main-header.header-cyber h2 {
+                color: #ffffff !important;
+                text-shadow: 0 2px 12px rgba(251, 191, 36, 0.35) !important;
+            }
+            body.light-theme #main-header.header-cyber .ny-subtitle {
+                color: #fde047 !important;
+            }
+            body.light-theme #main-header.header-cyber .ny-desc {
+                color: #bae6fd !important;
+            }
+            body.light-theme #main-header.header-cyber #realtime-clock {
+                color: #fef08a !important;
             }
             body.light-theme #main-header.header-cyber .cyber-teks {
-                color: #b91c1c !important;
-                text-shadow: 0 0 8px rgba(251, 191, 36, 0.4) !important;
+                color: #fde047 !important;
+                text-shadow: 0 0 12px rgba(251, 191, 36, 0.85) !important;
             }
 
             .kaca-panel-cyber {
                 position: relative;
                 z-index: 5;
-                background: rgba(15, 28, 22, 0.62) !important;
-                padding: 15px 24px;
+                background: rgba(11, 19, 43, 0.62) !important;
+                padding: 14px 22px;
                 border-radius: 14px;
-                box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-                border: 1px solid rgba(253, 224, 71, 0.45);
+                box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+                border: 1px solid rgba(251, 191, 36, 0.42);
                 backdrop-filter: blur(8px);
             }
             body.light-theme .kaca-panel-cyber {
-                background: rgba(255, 255, 255, 0.86) !important;
-                border-color: rgba(220, 38, 38, 0.35);
+                background: rgba(15, 23, 42, 0.58) !important;
+                border-color: rgba(251, 191, 36, 0.48) !important;
             }
 
             .cyber-teks {
-                margin: 12px 0 0 0 !important;
+                margin: 10px 0 0 0 !important;
                 color: #fde047 !important;
-                font-size: 15.5px !important;
+                font-size: 15px !important;
                 font-weight: 900 !important;
-                letter-spacing: 1.5px;
-                text-shadow: 0 0 10px rgba(251, 191, 36, 0.8), 0 2px 6px rgba(127, 29, 29, 0.9);
+                letter-spacing: 1.3px;
+                text-shadow: 0 0 10px rgba(251, 191, 36, 0.8), 0 2px 6px rgba(15, 23, 42, 0.9);
                 text-transform: uppercase;
-                animation: pulseGoldFestive 2s infinite alternate;
+                animation: pulseGoldNewYear 2s infinite alternate;
             }
 
-            @keyframes pulseGoldFestive {
-                from { text-shadow: 0 0 6px #f59e0b, 0 0 12px #dc2626; }
-                to { text-shadow: 0 0 16px #fde047, 0 0 26px #fbbf24; }
+            @keyframes pulseGoldNewYear {
+                from { text-shadow: 0 0 6px #f59e0b, 0 0 14px #ec4899; }
+                to { text-shadow: 0 0 16px #fde047, 0 0 28px #38bdf8; }
             }
 
-            .xmas-garland-badge {
+            .ny-festive-badge {
                 display: inline-flex;
                 align-items: center;
                 gap: 8px;
-                background: rgba(220, 38, 38, 0.25);
-                border: 1px solid rgba(253, 224, 71, 0.5);
-                padding: 4px 14px;
+                background: linear-gradient(90deg, rgba(245, 158, 11, 0.25), rgba(236, 72, 153, 0.25));
+                border: 1px solid rgba(253, 224, 71, 0.65);
+                padding: 4px 16px;
                 border-radius: 999px;
                 font-size: 12px;
                 font-weight: 800;
-                color: #fef08a;
+                color: #fef08a !important;
                 margin-bottom: 8px;
-            }
-            body.light-theme .xmas-garland-badge {
-                background: rgba(220, 38, 38, 0.12);
-                color: #b91c1c !important;
+                letter-spacing: 1px;
             }
 
-            /* Animasi Boneka Salju Header */
-            .header-snowman-wrap {
+            /* Emblem Kembang Api 2027 Interaktif di Kanan Header */
+            .header-firework-wrap {
                 display: flex;
+                flex-direction: column;
                 align-items: center;
                 justify-content: center;
-                gap: 8px;
+                gap: 4px;
                 cursor: pointer;
                 transition: transform 0.25s ease;
             }
-            .header-snowman-wrap:hover {
-                transform: scale(1.08);
+            .header-firework-wrap:hover {
+                transform: scale(1.07);
             }
-            .snowman-svg-cute {
-                width: 82px;
-                height: 88px;
-                filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
-                animation: snowmanBob 2.6s ease-in-out infinite;
+            .ny-emblem-svg {
+                width: 96px;
+                height: 84px;
+                filter: drop-shadow(0 4px 14px rgba(251, 191, 36, 0.55));
+                animation: nyFloat 2.8s ease-in-out infinite;
             }
-            .snowman-arm-right {
-                transform-origin: 68px 54px;
-                animation: snowmanWave 1.6s ease-in-out infinite;
+            .ny-burst-ray {
+                transform-origin: 50px 36px;
+                animation: nySparkPulse 1.8s ease-in-out infinite alternate;
             }
-            .snowman-eye {
-                transform-origin: center;
-                animation: snowmanBlink 4.2s infinite;
+            @keyframes nyFloat {
+                0%, 100% { transform: translateY(0px); }
+                50% { transform: translateY(-5px); }
             }
-            @keyframes snowmanBob {
-                0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
-                50% { transform: translateY(-6px) rotate(1.5deg); }
-            }
-            @keyframes snowmanWave {
-                0%, 100% { transform: rotate(0deg); }
-                50% { transform: rotate(-22deg); }
-            }
-            @keyframes snowmanBlink {
-                0%, 92%, 100% { transform: scaleY(1); }
-                96% { transform: scaleY(0.1); }
+            @keyframes nySparkPulse {
+                0% { opacity: 0.55; transform: scale(0.92); }
+                100% { opacity: 1; transform: scale(1.08); }
             }
 
             @media (max-width: 768px) {
@@ -691,82 +696,63 @@ table {
         </style>
 
         <header id="main-header" class="header-cyber">
-            <!-- Bagian Kiri (Logo + Dekorasi Natal) -->
+            <!-- Canvas Kembang Api Mini di Dalam Header -->
+            <canvas id="header-fireworks-canvas" aria-hidden="true"></canvas>
+
+            <!-- Bagian Kiri (Logo + Dekorasi Tahun Baru) -->
             <div class="kaca-panel-cyber" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding: 12px 16px;">
-                <span style="font-size:18px; margin-bottom:4px;">🎄✨🔔</span>
+                <span style="font-size:18px; margin-bottom:4px; color:#fde047 !important;">🎆✨🥂</span>
                 <img src="https://i.ibb.co.com/4RWMGX0P/logo-tanpa-background-png.png" alt="PT Tirta Teknosys" style="height: 62px; width: auto; object-fit: contain; filter: drop-shadow(0 0 10px rgba(254, 240, 138, 0.65));" onerror="this.style.display='none';">
             </div>
 
-            <!-- Bagian Tengah (Judul & Ucapan Natal Ceria) -->
+            <!-- Bagian Tengah (Judul & Ucapan Tahun Baru 2027) -->
             <div class="kaca-panel-cyber" style="text-align: center; flex: 1; margin: 0 15px;">
-                <div class="xmas-garland-badge">🎅 MERRY CHRISTMAS &amp; HAPPY HOLIDAYS 🎁</div>
+                <div class="ny-festive-badge">🎆 HAPPY NEW YEAR 2027 • SELAMAT TAHUN BARU 🎇</div>
                 <h2 style="margin: 0; color: #fff; font-size: 28px; font-weight: 800; text-transform: uppercase; letter-spacing: 2px;">Daily Report Produksi</h2>
-                <p style="margin: 6px 0 0 0; color: #fef08a; font-size: 16px; font-weight: bold; letter-spacing: 1px;">PT. TIRTA TEKNOSYS | Water Treatment Specialist</p>
-                <p style="margin: 5px 0 0 0; color: #bbf7d0; font-size: 13px; font-weight: 600; letter-spacing: 0.5px;">Sistem Monitoring Terintegrasi Real-time Analytics &amp; Manajemen KPI Operator</p>
+                <p class="ny-subtitle" style="margin: 6px 0 0 0; color: #fef08a; font-size: 16px; font-weight: bold; letter-spacing: 1px;">PT. TIRTA TEKNOSYS | Water Treatment Specialist</p>
+                <p class="ny-desc" style="margin: 5px 0 0 0; color: #bae6fd; font-size: 13px; font-weight: 600; letter-spacing: 0.5px;">Sistem Monitoring Terintegrasi Real-time Analytics &amp; Manajemen KPI Operator</p>
 
-                <p class="cyber-teks">❄️ Natal Ceria Penuh Damai: Semangat Baru, Kualitas &amp; Target Maksimal! 🎄</p>
+                <p class="cyber-teks">🎇 Tahun Baru 2027: Semangat Baru, Kualitas Unggul &amp; Target Tembus 100%! 🎆</p>
 
-                <div class="live-indicator-container" style="background: rgba(0,0,0,0.55); border-color: #fbbf24; margin-top: 14px;">
+                <div class="live-indicator-container" style="background: rgba(0,0,0,0.48); border-color: #fbbf24; margin-top: 12px;">
                     <div class="live-dot" style="background-color:#4ade80; box-shadow:0 0 8px #4ade80;"></div>
                     <span id="realtime-clock" style="color:#fef08a; font-weight:700; font-size:13px; letter-spacing:1px; font-family:'Courier New', monospace;">Loading Time...</span>
                 </div>
             </div>
 
-            <!-- Bagian Kanan (Boneka Salju Menggemaskan) -->
-            <div class="kaca-panel-cyber header-snowman-wrap" style="padding: 10px 16px;" onclick="if(window.triggerSnowBurst) window.triggerSnowBurst()" title="Klik Boneka Salju untuk efek hujan salju!">
-                <svg class="snowman-svg-cute" viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg" aria-label="Boneka Salju Menggemaskan">
+            <!-- Bagian Kanan (Emblem Kembang Api 2027 Interaktif) -->
+            <div class="kaca-panel-cyber header-firework-wrap" style="padding: 10px 16px;" onclick="if(window.triggerFireworksShow) window.triggerFireworksShow()" title="Klik untuk ledakkan kembang api Tahun Baru 2027!">
+                <svg class="ny-emblem-svg" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" aria-label="Kembang Api Tahun Baru 2027">
                     <defs>
-                        <radialGradient id="snowGradHead" cx="35%" cy="30%" r="70%">
-                            <stop offset="0%" stop-color="#ffffff"/>
-                            <stop offset="75%" stop-color="#e0f2fe"/>
-                            <stop offset="100%" stop-color="#bae6fd"/>
-                        </radialGradient>
-                        <radialGradient id="snowGradBody" cx="35%" cy="30%" r="75%">
-                            <stop offset="0%" stop-color="#ffffff"/>
-                            <stop offset="70%" stop-color="#e0f2fe"/>
-                            <stop offset="100%" stop-color="#93c5fd"/>
-                        </radialGradient>
+                        <linearGradient id="nyGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#fef08a"/>
+                            <stop offset="50%" stop-color="#fbbf24"/>
+                            <stop offset="100%" stop-color="#f97316"/>
+                        </linearGradient>
                     </defs>
-                    <!-- Tangan Ranting Kiri -->
-                    <path d="M28 66 L10 54 M16 58 L12 50 M18 60 L11 63" stroke="#78350f" stroke-width="3.2" stroke-linecap="round" fill="none"/>
-                    <!-- Tangan Ranting Kanan (Melambai) -->
-                    <g class="snowman-arm-right">
-                        <path d="M72 66 L90 50 M84 55 L88 46 M82 57 L91 58" stroke="#78350f" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+                    <!-- Ledakan Kembang Api Utama -->
+                    <g class="ny-burst-ray">
+                        <line x1="60" y1="32" x2="60" y2="8" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/>
+                        <line x1="60" y1="32" x2="60" y2="54" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/>
+                        <line x1="60" y1="32" x2="36" y2="32" stroke="#f472b6" stroke-width="2.5" stroke-linecap="round"/>
+                        <line x1="60" y1="32" x2="84" y2="32" stroke="#34d399" stroke-width="2.5" stroke-linecap="round"/>
+                        <line x1="60" y1="32" x2="43" y2="15" stroke="#fb923c" stroke-width="2.2" stroke-linecap="round"/>
+                        <line x1="60" y1="32" x2="77" y2="15" stroke="#a78bfa" stroke-width="2.2" stroke-linecap="round"/>
+                        <line x1="60" y1="32" x2="43" y2="49" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="60" y1="32" x2="77" y2="49" stroke="#fde047" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="60" cy="8" r="2.6" fill="#fef08a"/>
+                        <circle cx="36" cy="32" r="2.6" fill="#f472b6"/>
+                        <circle cx="84" cy="32" r="2.6" fill="#34d399"/>
+                        <circle cx="43" cy="15" r="2.3" fill="#fb923c"/>
+                        <circle cx="77" cy="15" r="2.3" fill="#c084fc"/>
+                        <circle cx="24" cy="20" r="1.8" fill="#38bdf8"/>
+                        <circle cx="96" cy="20" r="1.8" fill="#fde047"/>
+                        <circle cx="60" cy="32" r="4.5" fill="#ffffff"/>
                     </g>
-                    <!-- Badan Salju -->
-                    <ellipse cx="50" cy="79" rx="26" ry="23" fill="url(#snowGradBody)" stroke="#e0f2fe" stroke-width="1.2"/>
-                    <!-- Kancing Baju -->
-                    <circle cx="50" cy="72" r="2.7" fill="#dc2626"/>
-                    <circle cx="50" cy="81" r="2.7" fill="#16a34a"/>
-                    <circle cx="50" cy="90" r="2.7" fill="#dc2626"/>
-                    <!-- Kepala Salju -->
-                    <circle cx="50" cy="44" r="19" fill="url(#snowGradHead)" stroke="#e0f2fe" stroke-width="1.2"/>
-                    <!-- Syal Merah-Hijau -->
-                    <path d="M33 57 Q50 65 67 57 Q69 62 65 64 Q50 71 35 64 Q31 62 33 57 Z" fill="#dc2626"/>
-                    <path d="M56 62 L63 78 L55 79 L50 64 Z" fill="#dc2626"/>
-                    <path d="M53 68 L60 67 M55 74 L62 73" stroke="#22c55e" stroke-width="2.5"/>
-                    <!-- Pipi Merona -->
-                    <ellipse cx="38" cy="47" rx="3.8" ry="2.4" fill="#fb7185" opacity="0.65"/>
-                    <ellipse cx="62" cy="47" rx="3.8" ry="2.4" fill="#fb7185" opacity="0.65"/>
-                    <!-- Mata Berbinar -->
-                    <g class="snowman-eye">
-                        <circle cx="43" cy="41" r="2.7" fill="#0f172a"/>
-                        <circle cx="42.2" cy="40.1" r="0.9" fill="#ffffff"/>
-                        <circle cx="57" cy="41" r="2.7" fill="#0f172a"/>
-                        <circle cx="56.2" cy="40.1" r="0.9" fill="#ffffff"/>
-                    </g>
-                    <!-- Hidung Wortel -->
-                    <polygon points="49,44 63,46.5 49,49" fill="#f97316"/>
-                    <!-- Senyum Ceria -->
-                    <path d="M43 51 Q50 56.5 57 51" stroke="#0f172a" stroke-width="2" stroke-linecap="round" fill="none"/>
-                    <!-- Topi Santa -->
-                    <path d="M31 30 Q47 4 72 22 Q58 22 68 29 Z" fill="#dc2626"/>
-                    <rect x="29" y="25" width="42" height="7" rx="3.5" fill="#ffffff"/>
-                    <circle cx="72" cy="22" r="5" fill="#ffffff"/>
-                    <!-- Daun Holly Mini di Topi -->
-                    <ellipse cx="36" cy="27" rx="4" ry="2" transform="rotate(-25 36 27)" fill="#16a34a"/>
-                    <circle cx="39" cy="27" r="1.8" fill="#ef4444"/>
+                    <!-- Teks Tahun 2027 -->
+                    <text x="60" y="84" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="900" font-size="28" fill="url(#nyGoldGrad)" letter-spacing="2">2027</text>
                 </svg>
+                <span style="font-size:10px; font-weight:800; color:#fde047 !important; letter-spacing:0.6px; text-transform:uppercase;">Klik Ledakkan! 🎆</span>
             </div>
         </header>
 
@@ -2127,6 +2113,65 @@ onclick="aktifkanNotifikasiManual()">🔔 AKTIFKAN NOTIF</button>
     </div>
 </div>
 
+<!-- ============================================== -->
+<!-- 3. KOTAK MODAL EDIT RIWAYAT PENGIRIMAN BARANG -->
+<!-- ============================================== -->
+<div id="edit-shipment-modal" class="modal" style="z-index: 10002;">
+    <div class="modal-content" style="max-width: 540px; border-color: var(--blue-glow); text-align: left;">
+        <h3 style="color: var(--blue-glow); margin-top: 0; border-bottom: 1px solid var(--panel-border); padding-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
+            <span>✏️ Edit Riwayat Pengiriman &amp; Pengeluaran</span>
+            <span onclick="closeEditShipmentModal()" style="cursor:pointer; color:var(--danger-glow); font-size:18px;">✖</span>
+        </h3>
+        <input type="hidden" id="edit-ship-key">
+        <input type="hidden" id="edit-ship-old-spp">
+
+        <div class="unified-grid" style="margin-top: 14px; gap: 12px;">
+            <div class="form-group full-width-group">
+                <label>📅 Waktu Keberangkatan Armada</label>
+                <input type="datetime-local" id="edit-ship-datetime" required>
+            </div>
+            <div class="form-group full-width-group">
+                <label>📦 Nama Produk</label>
+                <input type="text" id="edit-ship-product" placeholder="Nama produk..." required>
+            </div>
+            <div class="form-group">
+                <label>📄 No. SPP Asal</label>
+                <input type="text" id="edit-ship-spp" placeholder="Contoh: SPP-702 / MANUAL_STOK" required>
+            </div>
+            <div class="form-group">
+                <label>📌 Status Pengiriman</label>
+                <select id="edit-ship-status">
+                    <option value="Dalam Perjalanan">Dalam Perjalanan 🚚</option>
+                    <option value="Terkirim">Terkirim ✅</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>🚚 Operator Logistik</label>
+                <select id="edit-ship-carrier" onchange="toggleManualInput(this, 'edit-ship-carrier-manual')">
+                    <option value="Oki">Oki</option>
+                    <option value="Laurance">Laurance</option>
+                    <option value="Hasan">Hasan</option>
+                    <option value="Rizal">Rizal</option>
+                    <option value="Yatna">Yatna</option>
+                    <option value="Ujang">Ujang</option>
+                    <option value="Ekspedisi">Ekspedisi</option>
+                    <option value="other">Other (Manual...)</option>
+                </select>
+                <input type="text" id="edit-ship-carrier-manual" class="manual-input" placeholder="Ketik nama kurir/ekspedisi manual...">
+            </div>
+            <div class="form-group">
+                <label>🏢 Penerima (Customer / Tujuan)</label>
+                <input type="text" id="edit-ship-customer" placeholder="Nama customer / tujuan..." required>
+            </div>
+        </div>
+
+        <div style="display:flex; gap:10px; margin-top: 22px;">
+            <button type="button" class="btn-shipment" style="flex:1; height:44px; border:none; border-radius:8px; color:#fff; font-weight:800; cursor:pointer; text-transform:uppercase;" onclick="submitEditShipment()">💾 Simpan Perubahan</button>
+            <button type="button" class="btn-search-clear" style="flex:0.6; height:44px;" onclick="closeEditShipmentModal()">Batal</button>
+        </div>
+    </div>
+</div>
+
 <div id="bee-boot-container" class="bee-boot">
     <div class="bee-boot-bubble" id="bee-boot-bubble" style="max-width: 440px;">
         <!-- Baris Tombol Skip Instan (Muncul otomatis saat BEE-BOOT sedang mengetik) -->
@@ -2319,78 +2364,215 @@ window.addWorkingHours = function(startMs, hoursToAdd) {
     const lightThemeStyle = document.createElement('style');
     lightThemeStyle.innerHTML = `
         body.light-theme {
-            --bg-main: #f8fafc;
+            --bg-main: #ffffff;
             --panel-bg: #ffffff;
-            --panel-border: #cbd5e1;
-            --input-bg: #f1f5f9;
-            --input-border: #94a3b8;
+            --panel-border: #e2e8f0;
+            --input-bg: #f8fafc;
+            --input-border: #cbd5e1;
             --text-main: #0f172a;
             --text-muted: #475569;
-            --blue-glow: #0284c7; /* Biru Mode Terang */
-            --emerald-glow: #059669; /* Emerald Mode Terang */
-            --purple-glow: #c026d3;
+            --blue-glow: #0284c7;
+            --emerald-glow: #059669;
+            --purple-glow: #7c3aed;
             --warning-glow: #d97706;
             --danger-glow: #e11d48;
             --cyan-glow: #0d9488;
+            background-color: #ffffff !important;
+            background-image: none !important;
+            color: #0f172a !important;
         }
-        
+
+        body.light-theme .panel {
+            background: #ffffff !important;
+            border: 1px solid #e2e8f0 !important;
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06) !important;
+        }
+        body.light-theme .global-filter-bar,
+        body.light-theme .global-search-container {
+            background: #ffffff !important;
+            border: 1px solid #e2e8f0 !important;
+            box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05) !important;
+        }
+
         body.light-theme .welcome-box h2,
         body.light-theme .welcome-box h3,
         body.light-theme .welcome-box p,
         body.light-theme .welcome-box span,
         body.light-theme .maintenance-box p,
         body.light-theme .stat-value,
+        body.light-theme .chart-kpi-card strong,
         body.light-theme .chat-msg,
         body.light-theme .bee-boot-bubble,
         body.light-theme .bee-boot-bubble p,
         body.light-theme .global-search-container input,
         body.light-theme .local-search,
-        body.light-theme .form-group input, 
+        body.light-theme .form-group input,
         body.light-theme .form-group select,
+        body.light-theme .form-group textarea,
         body.light-theme .radio-label,
-        body.light-theme .user-identity span { 
-            color: var(--text-main) !important; 
+        body.light-theme .user-identity span,
+        body.light-theme #chartModeSelector,
+        body.light-theme #chartTypeSelector,
+        body.light-theme #update-modal-body {
+            color: #0f172a !important;
         }
 
-        body.light-theme [style*="color: #fff"], 
-        body.light-theme [style*="color:#fff"], 
-        body.light-theme [style*="color: white"] {
-            color: var(--text-main) !important;
-        }
-body.light-theme .welcome-box {
-            background: var(--panel-bg) !important;
+        body.light-theme .global-search-container input,
+        body.light-theme .local-search,
+        body.light-theme .form-group input,
+        body.light-theme .form-group select,
+        body.light-theme .form-group textarea,
+        body.light-theme #chartModeSelector,
+        body.light-theme #chartTypeSelector,
+        body.light-theme #bee-user-input {
+            background: #f8fafc !important;
+            border-color: #cbd5e1 !important;
+            color: #0f172a !important;
         }
 
-       
-        body.light-theme input[readonly],
-        body.light-theme select[style*="pointer-events: none"],
-        body.light-theme input[style*="pointer-events: none"] {
-            background: #e2e8f0 !important;
+        body.light-theme .global-search-container input:focus,
+        body.light-theme .local-search:focus,
+        body.light-theme .form-group input:focus,
+        body.light-theme .form-group select:focus {
+            background: #ffffff !important;
+            border-color: #0284c7 !important;
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14) !important;
+        }
+
+        body.light-theme .welcome-box,
+        body.light-theme .modal-content,
+        body.light-theme .maintenance-box {
+            background: #ffffff !important;
+            color: #0f172a !important;
+            border-color: #cbd5e1 !important;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2) !important;
+        }
+        body.light-theme .reason-box {
+            background: #f8fafc !important;
+            border-color: #cbd5e1 !important;
+        }
+        body.light-theme .btn-choice {
+            background: #f1f5f9 !important;
             color: #0f172a !important;
             border-color: #cbd5e1 !important;
         }
 
-        body.light-theme .bee-boot-bubble { 
-            background: rgba(255, 255, 255, 0.95) !important; 
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1) !important; 
+        body.light-theme input[readonly],
+        body.light-theme select[style*="pointer-events: none"],
+        body.light-theme input[style*="pointer-events: none"],
+        body.light-theme .input-readonly {
+            background: #e2e8f0 !important;
+            color: #334155 !important;
+            border-color: #cbd5e1 !important;
         }
-        body.light-theme #chat-window { background: #f8fafc !important; }
-        body.light-theme #chat-header { background: #e2e8f0 !important; color: var(--text-main) !important; }
-        body.light-theme .chat-msg { background: #e2e8f0 !important; }
-        body.light-theme .chat-msg.self { background: #d1fae5 !important; }
-        body.light-theme #chat-input { color: var(--text-main) !important; }
 
-        body.light-theme .input-readonly { background: #e2e8f0 !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
-        body.light-theme table th { background: #e2e8f0 !important; color: #0f172a !important; }
-        body.light-theme table td { border-bottom: 1px solid #cbd5e1 !important; color: #0f172a !important; }
-        body.light-theme table { background: #f8fafc !important; color: #0f172a !important; }
-        body.light-theme .stat-box { background: #f8fafc !important; }
-        
-        body.light-theme #main-header { background: linear-gradient(135deg, #ffffff, #f1f5f9) !important; border-color: #cbd5e1 !important; }
-        body.light-theme #main-header h2 { color: #0f172a !important; text-shadow: none !important; }
-        body.light-theme .panel h3 { color: var(--blue-glow) !important; text-shadow: none !important; }
+        body.light-theme .live-deadline-box {
+            background: #f5f3ff !important;
+            color: #5b21b6 !important;
+            border-color: #c4b5fd !important;
+        }
+
+        body.light-theme .stat-box,
+        body.light-theme .chart-kpi-card {
+            background: #f8fafc !important;
+            border: 1px solid #e2e8f0 !important;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+        }
+
+        body.light-theme #target-prod-reason-box {
+            background: #f8fafc !important;
+            border-color: #cbd5e1 !important;
+            color: #0f172a !important;
+        }
+
+        body.light-theme #panel-ranking [style*="rgba(15, 23, 42"] {
+            background: #f8fafc !important;
+        }
+
+        body.light-theme .btn-toggle-matrix,
+        body.light-theme .btn-minimize {
+            background: #f1f5f9 !important;
+            border-color: #cbd5e1 !important;
+            color: #0f172a !important;
+        }
+        body.light-theme .btn-toggle-matrix:hover,
+        body.light-theme .btn-minimize:hover {
+            background: #e2e8f0 !important;
+            border-color: #0284c7 !important;
+            color: #0284c7 !important;
+        }
+
+        body.light-theme .btn-action-trigger {
+            background: #f1f5f9;
+            color: #0f172a;
+            border-color: #cbd5e1;
+        }
+        body.light-theme .btn-action-trigger:hover {
+            background: #e2e8f0;
+            border-color: #0284c7;
+        }
+
+        body.light-theme .bee-boot-bubble {
+            background: rgba(255, 255, 255, 0.98) !important;
+            border-color: #0284c7 !important;
+            box-shadow: 0 12px 35px rgba(15, 23, 42, 0.16) !important;
+        }
+        body.light-theme #chat-window {
+            background: #ffffff !important;
+            border-color: #10b981 !important;
+            box-shadow: 0 12px 35px rgba(15, 23, 42, 0.18) !important;
+        }
+        body.light-theme #chat-header { background: #f1f5f9 !important; color: #0f172a !important; border-bottom-color: #e2e8f0 !important; }
+        body.light-theme .chat-msg { background: #f1f5f9 !important; color: #0f172a !important; }
+        body.light-theme .chat-msg.self { background: #dcfce7 !important; color: #064e3b !important; }
+        body.light-theme #chat-input { color: #0f172a !important; }
+
+        body.light-theme .table-container {
+            border: 1px solid #e2e8f0 !important;
+            background: #ffffff !important;
+        }
+        body.light-theme table {
+            background: #ffffff !important;
+            color: #0f172a !important;
+        }
+        body.light-theme table th,
+        body.light-theme .table-container thead th {
+            background: #f1f5f9 !important;
+            color: #0f172a !important;
+            border-bottom: 2px solid #cbd5e1 !important;
+            box-shadow: 0 2px 4px rgba(15, 23, 42, 0.06) !important;
+        }
+        body.light-theme table td {
+            border-bottom: 1px solid #e2e8f0 !important;
+            color: #0f172a !important;
+        }
+        body.light-theme table tbody tr:hover {
+            background: #f8fafc !important;
+        }
+
+        body.light-theme .panel h3 {
+            color: var(--blue-glow) !important;
+            text-shadow: none !important;
+            border-bottom-color: #e2e8f0 !important;
+        }
+
+        /* Pastikan teks tombol berwarna tetap putih bersih di mode terang */
+        body.light-theme button.btn-prod,
+        body.light-theme button.btn-spp,
+        body.light-theme button.btn-shipment,
+        body.light-theme button.btn-spl,
+        body.light-theme button.btn-wa,
+        body.light-theme button.btn-logout,
+        body.light-theme button.btn-search-trigger,
+        body.light-theme button.action-btn,
+        body.light-theme button#chat-send,
+        body.light-theme button.bee-btn-yes,
+        body.light-theme button.bee-btn-no,
+        body.light-theme button#modal-close-btn {
+            color: #ffffff !important;
+        }
     `;
-    document.head.appendChild(lightThemeStyle);   
+    document.head.appendChild(lightThemeStyle);
 
     function setupThemeToggle() {
         if(!document.getElementById('theme-toggle-btn')) {
@@ -2399,21 +2581,26 @@ body.light-theme .welcome-box {
                 const themeBtn = document.createElement('button');
                 themeBtn.id = 'theme-toggle-btn';
                 themeBtn.className = 'btn-action-trigger';
-                themeBtn.style.background = '#e2e8f0';
-                themeBtn.style.color = '#000';
                 themeBtn.style.fontWeight = 'bold';
-                themeBtn.innerHTML = '☀️ Mode Terang';
-                themeBtn.onclick = function() {
-                    document.body.classList.toggle('light-theme');
+
+                const syncBtnState = () => {
                     if(document.body.classList.contains('light-theme')) {
                         themeBtn.innerHTML = '🌙 Mode Gelap';
-                        themeBtn.style.background = '#1e293b';
-                        themeBtn.style.color = '#fff';
+                        themeBtn.style.background = '#0f172a';
+                        themeBtn.style.color = '#ffffff';
+                        themeBtn.style.borderColor = '#0f172a';
                     } else {
-                        themeBtn.innerHTML = '☀️ Mode Terang';
-                        themeBtn.style.background = '#e2e8f0';
-                        themeBtn.style.color = '#000';
+                        themeBtn.innerHTML = '☀️ Putih Bersih';
+                        themeBtn.style.background = '#ffffff';
+                        themeBtn.style.color = '#0f172a';
+                        themeBtn.style.borderColor = '#cbd5e1';
                     }
+                };
+                syncBtnState();
+
+                themeBtn.onclick = function() {
+                    document.body.classList.toggle('light-theme');
+                    syncBtnState();
                     if(window.globalLineChartInstance) {
                         window.refreshAnalyticsAndChart();
                     }
@@ -2426,8 +2613,8 @@ body.light-theme .welcome-box {
         }
     }
     document.addEventListener('DOMContentLoaded', () => {
-    setupThemeToggle();
-});
+        setupThemeToggle();
+    });
     setTimeout(() => { window.isTVModeReady = true; }, 5000); 
 
     window.setupUserPresence = function(roleName) {
@@ -3685,7 +3872,8 @@ if (adminBpmpPanel) {
         window.updateConditionDropdown(null);
 
         document.getElementById('spl-history-head').innerHTML = `<th>No. SPL</th><th>Tanggal Rilis</th><th>Nama Produk</th><th>Penanggung Jawab</th><th>Penerima Tugas</th><th>Target Terkunci</th><th>Urgensi</th><th>Status Terkini</th>${isDev ? '<th>Aksi</th>' : ''}`;
-        document.getElementById('shipment-history-head').innerHTML = `<th>Keberangkatan</th><th>Produk</th><th>No. SPP Asal</th><th>Operator Logistik</th><th>Customer</th><th>Status</th>${isDev ? '<th>Aksi</th>' : ''}`;
+        const canEditShipment = (isDev || isAdmin || isGudang);
+        document.getElementById('shipment-history-head').innerHTML = `<th>Keberangkatan</th><th>Produk</th><th>No. SPP Asal</th><th>Operator Logistik</th><th>Customer</th><th>Status</th>${canEditShipment ? '<th>Aksi</th>' : ''}`;
 
         document.getElementById('operator-history-head').innerHTML = `<th>Nama Operator</th><th>Aktivitas Kegiatan</th><th>Kondisi Progres</th><th>Tahap Produksi</th><th>Waktu Input</th><th>Sisa Waktu Pekerjaan</th><th>Target Deadline</th><th>Status Hasil</th><th>Keterangan / Poin Tambahan</th>${isDev ? '<th>Aksi</th>' : ''}`;
         document.getElementById('internal-history-head').innerHTML = `<th>Waktu Pengambilan</th><th>Komponen</th><th>No. SPP Asal</th><th>Tujuan Produk</th><th>Status</th>${isDev ? '<th>Aksi</th>' : ''}`;
@@ -5284,8 +5472,8 @@ window.globalLineChartInstance = new Chart(ctx, { type: 'line', data: { labels: 
                     responsive: true,
                     maintainAspectRatio: false,
                     scales: {
-                        x: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#cbd5e1', font: { size: 11, weight: 'bold' } } },
-                        y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.08)' }, ticks: { color: '#94a3b8', stepSize: 1 } }
+                        x: { grid: { color: document.body.classList.contains('light-theme') ? 'rgba(15,23,42,0.07)' : 'rgba(255,255,255,0.05)' }, ticks: { color: document.body.classList.contains('light-theme') ? '#1e293b' : '#cbd5e1', font: { size: 11, weight: 'bold' } } },
+                        y: { beginAtZero: true, grid: { color: document.body.classList.contains('light-theme') ? 'rgba(15,23,42,0.09)' : 'rgba(255,255,255,0.08)' }, ticks: { color: document.body.classList.contains('light-theme') ? '#475569' : '#94a3b8', stepSize: 1 } }
                     },
                     plugins: { legend: { labels: { color: legendColor, font: { size: 12, weight: 'bold' } } } }
                 }
@@ -5347,8 +5535,8 @@ window.globalLineChartInstance = new Chart(ctx, { type: 'line', data: { labels: 
                     maintainAspectRatio: false,
                     interaction: { mode: 'index', intersect: false },
                     scales: {
-                        x: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#cbd5e1', font: { weight: 'bold' } } },
-                        y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.08)' }, ticks: { color: '#94a3b8', stepSize: 1 } }
+                        x: { grid: { color: document.body.classList.contains('light-theme') ? 'rgba(15,23,42,0.07)' : 'rgba(255,255,255,0.05)' }, ticks: { color: document.body.classList.contains('light-theme') ? '#1e293b' : '#cbd5e1', font: { weight: 'bold' } } },
+                        y: { beginAtZero: true, grid: { color: document.body.classList.contains('light-theme') ? 'rgba(15,23,42,0.09)' : 'rgba(255,255,255,0.08)' }, ticks: { color: document.body.classList.contains('light-theme') ? '#475569' : '#94a3b8', stepSize: 1 } }
                     },
                     plugins: { legend: { labels: { color: legendColor, font: { size: 12, weight: 'bold' } } } }
                 }
@@ -7666,31 +7854,162 @@ window.renderInternalStockTable = function() {
     };
 
 window.renderShipmentTable = function() {
-        const tbody = document.getElementById('shipment-history-body'); tbody.innerHTML = ""; 
+        const tbody = document.getElementById('shipment-history-body');
+        if (!tbody) return;
+        tbody.innerHTML = "";
         let filteredShips = window.databaseShipment.filter(ship => window.isWithinTimeframe(ship.rawTimestampMs, document.getElementById('global-time-filter').value));
-        const isDev = (window.currentUserRole.toUpperCase() === "RANDI");
-        
-        filteredShips.sort((a,b) => b.rawTimestampMs - a.rawTimestampMs);
+
+        const roleUpper = (window.currentUserRole || "").toUpperCase();
+        const isDev = (roleUpper === "RANDI" || roleUpper === "FEBRI");
+        const isAdmin = (window.currentUserRole === "Admin" || window.currentUserRole === "Septi Utami");
+        const isGudang = (window.currentUserAccess === "gudang");
+        const canEditShipment = (isDev || isAdmin || isGudang);
+
+        const theadRow = document.getElementById('shipment-history-head');
+        if (theadRow) {
+            theadRow.innerHTML = `<th>Keberangkatan</th><th>Produk</th><th>No. SPP Asal</th><th>Operator Logistik</th><th>Customer</th><th>Status</th>${canEditShipment ? '<th>Aksi</th>' : ''}`;
+        }
+
+        filteredShips.sort((a,b) => (b.rawTimestampMs || 0) - (a.rawTimestampMs || 0));
         let displayShips = window.isShipmentMinimized ? filteredShips.slice(0, 5) : filteredShips;
 
-        if (displayShips.length === 0) { tbody.innerHTML = `<tr><td colspan="${isDev ? '7' : '6'}" style="text-align:center; color:var(--text-muted); padding: 30px;">Belum ada riwayat keberangkatan.</td></tr>`; return; }
-        
+        if (displayShips.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="${canEditShipment ? '7' : '6'}" style="text-align:center; color:var(--text-muted); padding: 30px;">Belum ada riwayat keberangkatan.</td></tr>`;
+            return;
+        }
+
         displayShips.forEach(item => {
+            let amanProduct = window.sanitizeHTML(item.product);
+            let amanSpp = window.sanitizeHTML(item.spp);
             let amanCarrier = window.sanitizeHTML(item.carrier);
             let amanCustomer = window.sanitizeHTML(item.customer);
+            let escapedKey = String(item.firebaseKey || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+            let escapedSpp = String(item.spp || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 
-            let statusText = item.status || "Dalam Perjalanan";             
+            let statusText = item.status || "Dalam Perjalanan";
             let badgeHTML = "";
             if (statusText === "Terkirim") {
                 badgeHTML = `<span class="badge bg-reguler" style="background:#d1fae5; color:#059669; border-color:#34d399;">Terkirim ✅</span>`;
             } else {
-                badgeHTML = `<span class="badge bg-reguler" style="background:#ccfbf1; color:var(--emerald-glow); border-color:#5eead4; margin-bottom: 5px; display: inline-block;">Dalam Perjalanan 🚚</span><br>
-                <button class="btn-action-trigger" style="background:var(--emerald-glow); color:#fff; font-size:10px; padding:4px 8px; border:none;" onclick="markShipmentTerkirim('${item.firebaseKey}')">✔️ Set Terkirim</button>`;
+                badgeHTML = `<span class="badge bg-reguler" style="background:#ccfbf1; color:#0f766e; border-color:#5eead4; margin-bottom: 5px; display: inline-block;">Dalam Perjalanan 🚚</span><br>
+                <button type="button" class="btn-action-trigger" style="background:var(--emerald-glow); color:#fff; font-size:10px; padding:4px 8px; border:none;" onclick="markShipmentTerkirim('${escapedKey}')">✔️ Set Terkirim</button>`;
             }
 
-            let delBtn = isDev ? `<td><button class="btn-action-trigger" style="background:var(--warning-glow); color:#000; margin-right:5px;" onclick="editShipment('${item.firebaseKey}')">✏️ Edit</button> <button class="btn-delete" onclick="deleteShipment('${item.firebaseKey}', '${item.spp}')">Hapus</button></td>` : '';
-            
-            tbody.innerHTML += `<tr style="border-left: 4px solid var(--blue-glow);"><td>${item.time}</td><td><strong style="color: var(--text-main);">${item.product}</strong></td><td><code style="color: var(--warning-glow); font-weight:800;">${item.spp}</code></td><td><b>🚚 ${amanCarrier}</b></td><td><span style="color: var(--blue-glow); font-weight:700;">🏢 ${amanCustomer}</span></td><td>${badgeHTML}</td>${delBtn}</tr>`;
+            let actionCell = '';
+            if (canEditShipment) {
+                let editBtnHtml = `<button type="button" class="btn-action-trigger" style="background:var(--warning-glow); color:#000; border:none; margin-right:5px; min-width:65px;" onclick="editShipment('${escapedKey}')">✏️ Edit</button>`;
+                let delBtnHtml = isDev ? `<button type="button" class="btn-delete" onclick="deleteShipment('${escapedKey}', '${escapedSpp}')">Hapus</button>` : '';
+                actionCell = `<td style="white-space:nowrap;">${editBtnHtml}${delBtnHtml}</td>`;
+            }
+
+            tbody.innerHTML += `<tr style="border-left: 4px solid var(--blue-glow);"><td>${window.sanitizeHTML(item.time)}</td><td><strong style="color: var(--text-main);">${amanProduct}</strong></td><td><code style="color: var(--warning-glow); font-weight:800;">${amanSpp}</code></td><td><b>🚚 ${amanCarrier}</b></td><td><span style="color: var(--blue-glow); font-weight:700;">🏢 ${amanCustomer}</span></td><td>${badgeHTML}</td>${actionCell}</tr>`;
+        });
+    };
+
+    window.editShipment = function(firebaseKey) {
+        const item = window.databaseShipment.find(s => s.firebaseKey === firebaseKey);
+        if (!item) {
+            alert("❌ Data pengiriman tidak ditemukan!");
+            return;
+        }
+
+        const modal = document.getElementById('edit-shipment-modal');
+        if (!modal) {
+            alert("❌ Modal edit pengiriman tidak ditemukan di halaman.");
+            return;
+        }
+
+        document.getElementById('edit-ship-key').value = firebaseKey;
+        document.getElementById('edit-ship-old-spp').value = item.spp || '';
+        document.getElementById('edit-ship-product').value = item.product || '';
+        document.getElementById('edit-ship-spp').value = item.spp || '';
+        document.getElementById('edit-ship-customer').value = item.customer || '';
+        document.getElementById('edit-ship-status').value = (item.status === 'Terkirim') ? 'Terkirim' : 'Dalam Perjalanan';
+
+        // Format waktu ke datetime-local (waktu lokal browser)
+        const dObj = item.rawTimestampMs ? new Date(item.rawTimestampMs) : new Date();
+        const localDate = new Date(dObj.getTime() - dObj.getTimezoneOffset() * 60000);
+        document.getElementById('edit-ship-datetime').value = localDate.toISOString().slice(0, 16);
+
+        // Set dropdown carrier atau fallback ke input manual
+        const carrierSelect = document.getElementById('edit-ship-carrier');
+        const carrierManual = document.getElementById('edit-ship-carrier-manual');
+        const currentCarrier = (item.carrier || '').trim();
+        const stdOptions = Array.from(carrierSelect.options).map(o => o.value).filter(v => v !== 'other');
+
+        if (stdOptions.includes(currentCarrier)) {
+            carrierSelect.value = currentCarrier;
+            carrierManual.style.display = 'none';
+            carrierManual.value = '';
+        } else {
+            carrierSelect.value = 'other';
+            carrierManual.style.display = 'block';
+            carrierManual.value = currentCarrier;
+        }
+
+        modal.style.display = 'flex';
+    };
+
+    window.closeEditShipmentModal = function() {
+        const modal = document.getElementById('edit-shipment-modal');
+        if (modal) modal.style.display = 'none';
+    };
+
+    window.submitEditShipment = function() {
+        const firebaseKey = document.getElementById('edit-ship-key').value;
+        const oldSpp = (document.getElementById('edit-ship-old-spp').value || '').trim();
+        const dtVal = document.getElementById('edit-ship-datetime').value;
+        const product = document.getElementById('edit-ship-product').value.trim();
+        const newSpp = document.getElementById('edit-ship-spp').value.trim();
+        const customer = document.getElementById('edit-ship-customer').value.trim();
+        const status = document.getElementById('edit-ship-status').value;
+        const carrierSel = document.getElementById('edit-ship-carrier').value;
+        const carrier = (carrierSel === 'other')
+            ? (document.getElementById('edit-ship-carrier-manual').value.trim() || 'Logistik Manual')
+            : carrierSel;
+
+        if (!firebaseKey) return;
+        if (!dtVal || !product || !newSpp || !customer) {
+            alert("⚠️ Harap lengkapi Waktu Keberangkatan, Nama Produk, No. SPP Asal, dan Customer!");
+            return;
+        }
+
+        const rawTime = new Date(dtVal);
+        if (isNaN(rawTime.getTime())) {
+            alert("❌ Format waktu keberangkatan tidak valid!");
+            return;
+        }
+
+        const updates = {
+            time: window.formatDateToString(rawTime),
+            rawTimestampMs: rawTime.getTime(),
+            product: product,
+            spp: newSpp,
+            carrier: carrier,
+            customer: customer,
+            status: status
+        };
+
+        firebase.database().ref('shipments/' + firebaseKey).update(updates).then(() => {
+            // Sinkronkan status isShipped pada Master SPP jika No. SPP Asal diubah
+            if (oldSpp && newSpp && oldSpp !== newSpp) {
+                if (oldSpp !== 'MANUAL_STOK') {
+                    const stillUsed = window.databaseShipment.some(sh => sh.firebaseKey !== firebaseKey && sh.spp === oldSpp);
+                    if (!stillUsed) {
+                        const oldMatched = window.databaseMasterSPP.find(s => s.no === oldSpp);
+                        if (oldMatched) window.dbUpdateSPP(oldMatched.firebaseKey, { isShipped: false });
+                    }
+                }
+                if (newSpp !== 'MANUAL_STOK') {
+                    const newMatched = window.databaseMasterSPP.find(s => s.no === newSpp);
+                    if (newMatched) window.dbUpdateSPP(newMatched.firebaseKey, { isShipped: true });
+                }
+            }
+
+            window.closeEditShipmentModal();
+            alert("✅ Data Riwayat Pengiriman berhasil diperbarui!");
+        }).catch(err => {
+            alert("❌ Gagal menyimpan perubahan pengiriman: " + err.message);
         });
     };
 
@@ -10428,176 +10747,100 @@ window.exportDokumenAdminCSV = function() {
 </script>
 
 <!-- ============================================================ -->
-<!-- TEMA NATAL CERIA: LAMPU HIAS, BUIH SALJU & BONEKA SALJU -->
+<!-- TEMA TAHUN BARU 2027: BACKGROUND PUTIH BERSIH & KEMBANG API -->
 <!-- ============================================================ -->
-<style id="christmas-theme-override">
-    :root {
-        --bg-main: #0a1c16;
-        --panel-bg: rgba(13, 35, 27, 0.9);
-        --panel-border: rgba(251, 191, 36, 0.35);
-        --input-bg: #102a21;
-        --input-border: rgba(248, 113, 113, 0.45);
-        --text-main: #fffdf7;
-        --text-muted: #cbd5e1;
-        --cyan-glow: #38bdf8;
-        --blue-glow: #fbbf24;      /* Emas Natal hangat */
-        --purple-glow: #f472b6;    /* Aksen pita ceria */
-        --success-glow: #22c55e;   /* Hijau cemara cerah */
-        --warning-glow: #fde047;
-        --danger-glow: #ef4444;    /* Merah Natal */
-        --emerald-glow: #22c55e;
-        --gold-glow: #ffd700;
-    }
-
-    body {
-        background-color: #091a15 !important;
+<style id="newyear-theme-override">
+    /* Mode Gelap (Opsional saat user klik tombol Mode Gelap) */
+    body:not(.light-theme) {
+        --bg-main: #060b19;
+        --panel-bg: rgba(13, 21, 42, 0.92);
+        --panel-border: rgba(251, 191, 36, 0.32);
+        --input-bg: #0f1b36;
+        --input-border: rgba(56, 189, 248, 0.42);
+        --text-main: #f8fafc;
+        --text-muted: #94a3b8;
+        --blue-glow: #38bdf8;
+        --emerald-glow: #10b981;
+        --warning-glow: #fbbf24;
+        --danger-glow: #f43f5e;
+        background-color: #060b19 !important;
         background-image:
-            radial-gradient(circle at 12% 15%, rgba(220, 38, 38, 0.24) 0%, transparent 42%),
-            radial-gradient(circle at 88% 20%, rgba(22, 163, 74, 0.24) 0%, transparent 45%),
-            radial-gradient(circle at 50% 85%, rgba(251, 191, 36, 0.14) 0%, transparent 55%),
-            radial-gradient(circle at 20% 80%, rgba(186, 230, 253, 0.12) 0%, transparent 40%) !important;
-        background-size: 100% 100% !important;
+            radial-gradient(circle at 15% 18%, rgba(56, 189, 248, 0.16) 0%, transparent 42%),
+            radial-gradient(circle at 85% 22%, rgba(236, 72, 153, 0.15) 0%, transparent 44%),
+            radial-gradient(circle at 50% 85%, rgba(251, 191, 36, 0.12) 0%, transparent 52%) !important;
         background-attachment: fixed !important;
     }
 
-    /* Mode Terang Bertema Salju & Natal Ceria */
+    /* Mode Default: PUTIH BERSIH 100% + Aksen Tahun Baru 2027 */
     body.light-theme {
-        --bg-main: #f0f9ff;
-        --panel-bg: rgba(255, 255, 255, 0.94);
-        --panel-border: rgba(220, 38, 38, 0.28);
-        --input-bg: #fef2f2;
-        --input-border: #fca5a5;
-        --blue-glow: #b91c1c;
-        --emerald-glow: #15803d;
-        background-color: #eff6ff !important;
-        background-image:
-            radial-gradient(circle at 10% 15%, rgba(254, 202, 202, 0.5) 0%, transparent 40%),
-            radial-gradient(circle at 90% 85%, rgba(187, 247, 208, 0.5) 0%, transparent 45%),
-            radial-gradient(circle at 50% 0%, rgba(254, 249, 195, 0.6) 0%, transparent 50%) !important;
+        background-color: #ffffff !important;
+        background-image: none !important;
     }
 
     #main-app {
-        padding-top: 28px;
+        padding-top: 20px;
     }
 
-    /* Panel dengan efek salju halus di tepi atas */
-    .panel {
-        position: relative;
-        background: var(--panel-bg);
-        border: 1px solid var(--panel-border);
-        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.22);
-        backdrop-filter: blur(8px);
+    /* Login Screen Bersih Bernuansa Tahun Baru 2027 */
+    body.light-theme #login-screen {
+        background: #ffffff !important;
     }
-
-    .panel h3 {
-        color: var(--blue-glow) !important;
-        border-bottom-color: rgba(251, 191, 36, 0.28) !important;
-        text-shadow: 0 0 12px rgba(251, 191, 36, 0.35);
+    body.light-theme .login-box {
+        background: #ffffff !important;
+        border: 2px solid #f59e0b !important;
+        box-shadow: 0 18px 50px rgba(15, 23, 42, 0.12), 0 0 0 4px rgba(245, 158, 11, 0.12) !important;
+        color: #0f172a !important;
     }
-
-    .global-filter-bar,
-    .global-search-container {
-        background: var(--panel-bg);
-        border-color: var(--panel-border);
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), inset 0 2px 0 rgba(255, 255, 255, 0.18);
-    }
-
-    .btn-search-trigger,
-    .login-box button {
-        background: linear-gradient(135deg, #dc2626, #ef4444, #f59e0b) !important;
-        box-shadow: 0 4px 16px rgba(220, 38, 38, 0.45) !important;
-    }
-
-    /* Login Screen Nuansa Natal */
-    #login-screen {
-        background: radial-gradient(circle at 50% 25%, #14532d 0%, #450a0a 55%, #071410 100%) !important;
-    }
-    .login-box {
-        background: rgba(15, 32, 26, 0.92) !important;
-        border: 2px solid #fbbf24 !important;
-        box-shadow: 0 0 45px rgba(220, 38, 38, 0.45), 0 0 25px rgba(251, 191, 36, 0.25) !important;
-        position: relative;
-    }
-    .login-box::before {
-        content: "🎄 ❄️ ⛄ ❄️ 🎄";
+    body.light-theme .login-box::before {
+        content: "🎆 ✨ 2027 ✨ 🎇";
         display: block;
         font-size: 20px;
-        letter-spacing: 6px;
+        font-weight: 900;
+        color: #d97706;
+        letter-spacing: 5px;
         margin-bottom: 12px;
     }
-    .login-robot-bubble {
-        border-color: #fbbf24 !important;
-        box-shadow: 0 0 18px rgba(251, 191, 36, 0.35) !important;
+    body.light-theme .login-robot-bubble {
+        background: #f8fafc !important;
+        color: #0f172a !important;
+        border-color: #f59e0b !important;
+        box-shadow: 0 4px 16px rgba(245, 158, 11, 0.18) !important;
     }
-    .login-robot-bubble::before {
-        border-color: transparent transparent #fbbf24 transparent !important;
+    body.light-theme .login-robot-bubble::before {
+        border-color: transparent transparent #f59e0b transparent !important;
+    }
+    body.light-theme .login-box input {
+        background: #f8fafc !important;
+        border: 1.5px solid #cbd5e1 !important;
+        color: #0f172a !important;
+    }
+    body.light-theme .login-box button,
+    .login-box button {
+        background: linear-gradient(135deg, #0284c7, #6366f1, #f59e0b) !important;
+        color: #ffffff !important;
+        box-shadow: 0 6px 18px rgba(2, 132, 199, 0.3) !important;
     }
 
-    /* Sticky table header serasi warna cemara */
-    .table-container thead th {
-        background: #0d261d !important;
-        color: #fef08a !important;
-    }
-    body.light-theme .table-container thead th {
-        background: #fee2e2 !important;
-        color: #7f1d1d !important;
-    }
-
-    /* Bar Lampu Natal Kelap-Kelip di Atas Layar */
-    .christmas-lights-bar {
+    /* Garis Sparkle Tahun Baru Tipis di Paling Atas Layar */
+    .newyear-sparkle-bar {
         position: fixed;
         top: 0;
         left: 0;
         width: 100%;
-        height: 30px;
-        display: flex;
-        justify-content: space-around;
-        align-items: flex-start;
+        height: 4px;
+        background: linear-gradient(90deg, #f59e0b, #ec4899, #2563eb, #10b981, #f59e0b);
+        background-size: 240% 100%;
+        animation: nyRibbonShift 4s linear infinite;
         pointer-events: none;
         z-index: 10003;
-        overflow: hidden;
     }
-    .christmas-lights-bar::before {
-        content: "";
-        position: absolute;
-        top: 4px;
-        left: 0;
-        width: 100%;
-        height: 2px;
-        background: #14532d;
-        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
-    }
-    .xmas-bulb {
-        position: relative;
-        width: 12px;
-        height: 18px;
-        border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
-        margin-top: 6px;
-        animation: twinkleBulb 1.8s ease-in-out infinite alternate;
-    }
-    .xmas-bulb::before {
-        content: "";
-        position: absolute;
-        top: -4px;
-        left: 3px;
-        width: 6px;
-        height: 5px;
-        background: #334155;
-        border-radius: 2px;
-    }
-    .xmas-bulb.red    { background: #ef4444; box-shadow: 0 0 14px #ef4444; animation-delay: 0s; }
-    .xmas-bulb.gold   { background: #fde047; box-shadow: 0 0 14px #fde047; animation-delay: 0.4s; }
-    .xmas-bulb.green  { background: #22c55e; box-shadow: 0 0 14px #22c55e; animation-delay: 0.8s; }
-    .xmas-bulb.blue   { background: #38bdf8; box-shadow: 0 0 14px #38bdf8; animation-delay: 1.2s; }
-    .xmas-bulb.pink   { background: #f472b6; box-shadow: 0 0 14px #f472b6; animation-delay: 1.5s; }
-
-    @keyframes twinkleBulb {
-        0%   { opacity: 0.45; transform: scale(0.92); filter: brightness(0.85); }
-        100% { opacity: 1;    transform: scale(1.08); filter: brightness(1.3); }
+    @keyframes nyRibbonShift {
+        0% { background-position: 0% 50%; }
+        100% { background-position: 240% 50%; }
     }
 
-    /* Canvas Buih-Buih Salju */
-    #christmas-snow-canvas {
+    /* Canvas Ledakan Kembang Api Layar Penuh */
+    #newyear-fireworks-canvas {
         position: fixed;
         top: 0;
         left: 0;
@@ -10607,267 +10850,463 @@ window.exportDokumenAdminCSV = function() {
         z-index: 10002;
     }
 
-    /* Widget Boneka Salju Menggemaskan (Pojok Bawah, Aman dari Chat & BEE-BOOT) */
-    #cute-snowman-widget {
+    /* Widget Peluncur Kembang Api 2027 Interaktif (Pojok Bawah, Aman dari Chat & BEE-BOOT) */
+    #newyear-fireworks-widget {
         position: fixed;
-        bottom: 18px;
-        right: 120px;
+        bottom: 24px;
+        right: 118px;
         z-index: 998;
         display: flex;
         flex-direction: column;
         align-items: center;
-        cursor: pointer;
         user-select: none;
-        transition: transform 0.25s ease;
     }
-    #cute-snowman-widget:hover {
-        transform: translateY(-6px) scale(1.06);
-    }
-    #snowman-speech {
-        background: rgba(185, 28, 28, 0.95);
-        color: #fffdf7;
-        border: 1.5px solid #fde047;
+    #ny-speech {
+        background: linear-gradient(135deg, #0f172a, #1e1b4b);
+        color: #fef08a !important;
+        border: 1.5px solid #f59e0b;
         border-radius: 14px;
-        padding: 8px 13px;
+        padding: 8px 14px;
         font-size: 12px;
         font-weight: 700;
-        max-width: 220px;
+        max-width: 245px;
         text-align: center;
         margin-bottom: 8px;
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
         opacity: 0;
         transform: translateY(8px);
         transition: all 0.3s ease;
         pointer-events: none;
     }
-    #snowman-speech.show {
+    #ny-speech.show {
         opacity: 1;
         transform: translateY(0);
     }
-    .floating-snowman-svg {
-        width: 74px;
-        height: 82px;
-        filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55));
-        animation: snowmanBob 3s ease-in-out infinite;
+    .ny-widget-controls {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: #ffffff;
+        border: 1.5px solid #f59e0b;
+        border-radius: 999px;
+        padding: 5px 10px 5px 12px;
+        box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14);
+    }
+    body:not(.light-theme) .ny-widget-controls {
+        background: rgba(15, 23, 42, 0.92);
+    }
+    .ny-fire-btn {
+        background: linear-gradient(135deg, #f59e0b, #ec4899);
+        color: #ffffff !important;
+        border: none;
+        border-radius: 999px;
+        padding: 6px 13px;
+        font-size: 12px;
+        font-weight: 800;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .ny-fire-btn:hover {
+        transform: scale(1.06);
+        box-shadow: 0 4px 14px rgba(236, 72, 153, 0.4);
+    }
+    .ny-toggle-fw-btn {
+        background: #f1f5f9;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        font-size: 13px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.2s;
+    }
+    .ny-toggle-fw-btn:hover {
+        background: #e2e8f0;
+        border-color: #f59e0b;
     }
 
     @media (max-width: 768px) {
-        #cute-snowman-widget { display: none; }
-        .xmas-bulb:nth-child(even) { display: none; }
+        #newyear-fireworks-widget { bottom: 16px; right: 112px; }
+        #ny-speech { display: none; }
     }
 
-    /* Sembunyikan dekorasi & salju saat Cetak Laporan PDF agar dokumen tetap bersih */
+    /* Sembunyikan kembang api & dekorasi saat Cetak Laporan PDF */
     @media print {
-        #christmas-snow-canvas,
-        .christmas-lights-bar,
-        #cute-snowman-widget {
+        #newyear-fireworks-canvas,
+        #header-fireworks-canvas,
+        .newyear-sparkle-bar,
+        #newyear-fireworks-widget {
             display: none !important;
         }
     }
 </style>
 
-<!-- Bar Lampu Natal Kelap-Kelip -->
-<div class="christmas-lights-bar" id="christmas-lights-bar" aria-hidden="true"></div>
+<!-- Garis Sparkle Tahun Baru di Atas Layar -->
+<div class="newyear-sparkle-bar" aria-hidden="true"></div>
 
-<!-- Canvas Animasi Buih-Buih Salju -->
-<canvas id="christmas-snow-canvas" aria-hidden="true"></canvas>
+<!-- Canvas Animasi Ledakan Kembang Api Layar Penuh -->
+<canvas id="newyear-fireworks-canvas" aria-hidden="true"></canvas>
 
-<!-- Boneka Salju Menggemaskan Interaktif -->
-<div id="cute-snowman-widget" title="Klik aku untuk ucapan Natal & hujan salju! ⛄">
-    <div id="snowman-speech">Ho ho ho! Selamat Natal! 🎄</div>
-    <svg class="floating-snowman-svg" viewBox="0 0 100 112" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-            <radialGradient id="floatSnowHead" cx="35%" cy="28%" r="72%">
-                <stop offset="0%" stop-color="#ffffff"/>
-                <stop offset="72%" stop-color="#e0f2fe"/>
-                <stop offset="100%" stop-color="#bae6fd"/>
-            </radialGradient>
-            <radialGradient id="floatSnowBody" cx="35%" cy="28%" r="75%">
-                <stop offset="0%" stop-color="#ffffff"/>
-                <stop offset="70%" stop-color="#e0f2fe"/>
-                <stop offset="100%" stop-color="#93c5fd"/>
-            </radialGradient>
-        </defs>
-        <!-- Gundukan Salju Mini -->
-        <ellipse cx="50" cy="103" rx="34" ry="7" fill="rgba(224,242,254,0.85)"/>
-        <!-- Tangan -->
-        <path d="M27 72 L10 60 M16 64 L13 56" stroke="#78350f" stroke-width="3" stroke-linecap="round" fill="none"/>
-        <g class="snowman-arm-right">
-            <path d="M73 72 L91 56 M85 61 L89 53" stroke="#78350f" stroke-width="3" stroke-linecap="round" fill="none"/>
-        </g>
-        <!-- Badan -->
-        <ellipse cx="50" cy="82" rx="25" ry="22" fill="url(#floatSnowBody)"/>
-        <!-- Kancing -->
-        <circle cx="50" cy="76" r="2.6" fill="#15803d"/>
-        <circle cx="50" cy="85" r="2.6" fill="#dc2626"/>
-        <circle cx="50" cy="94" r="2.6" fill="#15803d"/>
-        <!-- Kepala -->
-        <circle cx="50" cy="48" r="18.5" fill="url(#floatSnowHead)"/>
-        <!-- Syal Hijau-Merah -->
-        <path d="M33 61 Q50 69 67 61 Q68 66 64 68 Q50 74 36 68 Q32 66 33 61 Z" fill="#16a34a"/>
-        <path d="M38 66 L33 82 L41 83 L45 68 Z" fill="#16a34a"/>
-        <path d="M36 73 L43 74 M34 78 L41 79" stroke="#ef4444" stroke-width="2.5"/>
-        <!-- Pipi Merona -->
-        <ellipse cx="38" cy="51" rx="3.8" ry="2.4" fill="#fb7185" opacity="0.7"/>
-        <ellipse cx="62" cy="51" rx="3.8" ry="2.4" fill="#fb7185" opacity="0.7"/>
-        <!-- Mata -->
-        <g class="snowman-eye">
-            <circle cx="43" cy="45" r="2.7" fill="#0f172a"/>
-            <circle cx="42.2" cy="44" r="0.9" fill="#ffffff"/>
-            <circle cx="57" cy="45" r="2.7" fill="#0f172a"/>
-            <circle cx="56.2" cy="44" r="0.9" fill="#ffffff"/>
-        </g>
-        <!-- Hidung Wortel -->
-        <polygon points="49,48 63,50.5 49,53" fill="#f97316"/>
-        <!-- Senyum -->
-        <path d="M43 55 Q50 60.5 57 55" stroke="#0f172a" stroke-width="2" stroke-linecap="round" fill="none"/>
-        <!-- Topi Beanie Natal -->
-        <path d="M32 35 C34 15, 66 15, 68 35 Z" fill="#dc2626"/>
-        <path d="M33 28 Q50 24 67 28" stroke="#fde047" stroke-width="2.4" stroke-dasharray="4 3" fill="none"/>
-        <rect x="30" y="31" width="40" height="7" rx="3.5" fill="#ffffff"/>
-        <circle cx="50" cy="14" r="5.2" fill="#ffffff"/>
-    </svg>
+<!-- Widget Peluncur Kembang Api 2027 Interaktif -->
+<div id="newyear-fireworks-widget">
+    <div id="ny-speech">🎆 Selamat Tahun Baru 2027! Target Tembus 100%!</div>
+    <div class="ny-widget-controls">
+        <button type="button" class="ny-fire-btn" onclick="triggerFireworksShow()" title="Ledakkan 5 Kembang Api Tahun Baru 2027!">🎆 Kembang Api 2027</button>
+        <button type="button" id="ny-pause-fw-btn" class="ny-toggle-fw-btn" onclick="toggleFireworksPause()" title="Jeda / Nyalakan Kembang Api">⏸️</button>
+    </div>
 </div>
 
 <script>
-(function initChristmasTheme() {
-    // 1. Pasang Lampu Natal Warna-Warni Otomatis di Atas Layar
-    const lightsBar = document.getElementById('christmas-lights-bar');
-    if (lightsBar) {
-        const bulbColors = ['red', 'gold', 'green', 'blue', 'pink'];
-        const bulbCount = Math.max(16, Math.floor(window.innerWidth / 58));
-        let html = '';
-        for (let i = 0; i < bulbCount; i++) {
-            html += `<span class="xmas-bulb ${bulbColors[i % bulbColors.length]}"></span>`;
-        }
-        lightsBar.innerHTML = html;
-    }
-
-    // 2. Animasi Buih-Buih Salju & Kristal Halus (60fps Canvas)
-    const canvas = document.getElementById('christmas-snow-canvas');
+(function initNewYearFireworks2027() {
+    const canvas = document.getElementById('newyear-fireworks-canvas');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
 
     let W = canvas.width = window.innerWidth;
     let H = canvas.height = window.innerHeight;
-    window.addEventListener('resize', () => {
+
+    const headerCanvas = document.getElementById('header-fireworks-canvas');
+    const hCtx = headerCanvas ? headerCanvas.getContext('2d') : null;
+    let HW = 0, HH = 0;
+
+    function resizeCanvases() {
         W = canvas.width = window.innerWidth;
         H = canvas.height = window.innerHeight;
-    });
-
-    const FLAKE_COUNT = window.innerWidth < 768 ? 55 : 105;
-    const flakes = [];
-
-    function createFlake(startTop = false) {
-        const isCrystal = Math.random() < 0.16;
-        return {
-            x: Math.random() * W,
-            y: startTop ? -12 - Math.random() * 60 : Math.random() * H,
-            r: isCrystal ? (3.8 + Math.random() * 3.2) : (1.8 + Math.random() * 4.2),
-            speedY: 0.45 + Math.random() * 1.25,
-            swayAmp: 0.4 + Math.random() * 1.1,
-            swaySpeed: 0.008 + Math.random() * 0.018,
-            angle: Math.random() * Math.PI * 2,
-            opacity: 0.45 + Math.random() * 0.5,
-            isCrystal: isCrystal,
-            rot: Math.random() * Math.PI * 2,
-            rotSpeed: (Math.random() - 0.5) * 0.02
-        };
-    }
-
-    for (let i = 0; i < FLAKE_COUNT; i++) {
-        flakes.push(createFlake(false));
-    }
-
-    function drawCrystal(x, y, r, rot, opacity) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.rotate(rot);
-        ctx.strokeStyle = `rgba(255, 255, 255, ${opacity})`;
-        ctx.lineWidth = 1.1;
-        for (let i = 0; i < 6; i++) {
-            ctx.beginPath();
-            ctx.moveTo(0, 0);
-            ctx.lineTo(0, -r);
-            ctx.stroke();
-            ctx.rotate(Math.PI / 3);
+        if (headerCanvas && headerCanvas.parentElement) {
+            HW = headerCanvas.width = headerCanvas.parentElement.clientWidth || window.innerWidth;
+            HH = headerCanvas.height = headerCanvas.parentElement.clientHeight || 180;
         }
-        ctx.restore();
     }
+    resizeCanvases();
+    window.addEventListener('resize', resizeCanvases);
+    setTimeout(resizeCanvases, 600);
 
-    function animateSnow() {
-        ctx.clearRect(0, 0, W, H);
-        const isLight = document.body.classList.contains('light-theme');
-
-        for (let i = 0; i < flakes.length; i++) {
-            const f = flakes[i];
-            f.angle += f.swaySpeed;
-            f.y += f.speedY;
-            f.x += Math.sin(f.angle) * f.swayAmp;
-            f.rot += f.rotSpeed;
-
-            if (f.y > H + 15) {
-                Object.assign(f, createFlake(true));
-            }
-            if (f.x > W + 15) f.x = -10;
-            if (f.x < -15) f.x = W + 10;
-
-            if (f.isCrystal) {
-                drawCrystal(f.x, f.y, f.r, f.rot, isLight ? f.opacity * 0.75 : f.opacity);
-            } else {
-                // Efek buih salju lembut bercahaya
-                const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r);
-                if (isLight) {
-                    grad.addColorStop(0, `rgba(186, 230, 253, ${f.opacity})`);
-                    grad.addColorStop(0.55, `rgba(224, 242, 254, ${f.opacity * 0.7})`);
-                    grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-                } else {
-                    grad.addColorStop(0, `rgba(255, 255, 255, ${f.opacity})`);
-                    grad.addColorStop(0.5, `rgba(224, 242, 254, ${f.opacity * 0.65})`);
-                    grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-                }
-                ctx.fillStyle = grad;
-                ctx.beginPath();
-                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-                ctx.fill();
-            }
-        }
-        requestAnimationFrame(animateSnow);
-    }
-    animateSnow();
-
-    // 3. Interaksi Boneka Salju: Ucapan Natal Ceria + Semburan Salju Ekstra
-    const greetings = [
-        "Ho ho ho! Selamat Hari Natal! Tetap semangat produksi ya! 🎄✨",
-        "Buih saljunya cantik ya? Semoga target hari ini tembus 100%! ⛄🎯",
-        "Merry Christmas! Jangan lupa safety first & jaga kesehatan! 🎅💪",
-        "Waktunya menyebar kebahagiaan Natal di seluruh workshop! 🎁❄️"
+    // Palet warna tajam & kontras tinggi agar kembang api sangat jelas di background PUTIH BERSIH maupun GELAP
+    const LIGHT_PALETTES = [
+        ['#e11d48', '#f43f5e', '#fb7185'], // Crimson Merah Mawar
+        ['#d97706', '#f59e0b', '#ea580c'], // Emas Amber Menyala
+        ['#2563eb', '#0284c7', '#06b6d4'], // Biru Elektrik & Cyan
+        ['#7c3aed', '#9333ea', '#db2777'], // Ungu Royal & Magenta
+        ['#059669', '#10b981', '#0d9488'], // Hijau Emerald Cerah
+        ['#dc2626', '#d97706', '#2563eb']  // Multi-Warna Pesta
     ];
-    let greetIdx = 0;
-    let hideSpeechTimer = null;
+    const DARK_PALETTES = [
+        ['#fde047', '#fbbf24', '#fb923c'],
+        ['#38bdf8', '#22d3ee', '#818cf8'],
+        ['#f472b6', '#ec4899', '#c084fc'],
+        ['#34d399', '#10b981', '#a3e635'],
+        ['#fb7185', '#fde047', '#38bdf8']
+    ];
 
-    window.triggerSnowBurst = function() {
-        for (let i = 0; i < 28; i++) {
-            const extra = createFlake(true);
-            extra.speedY = 1.6 + Math.random() * 1.8;
-            flakes.push(extra);
+    let isPaused = false;
+    const rockets = [];
+    const particles = [];
+    const headerSparks = [];
+
+    function pickPalette() {
+        const isLight = document.body.classList.contains('light-theme');
+        const arr = isLight ? LIGHT_PALETTES : DARK_PALETTES;
+        return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function launchRocket(targetX, targetY) {
+        const palette = pickPalette();
+        const startX = (targetX !== undefined) ? targetX + (Math.random() - 0.5) * 80 : (W * 0.12 + Math.random() * W * 0.76);
+        const destX = (targetX !== undefined) ? targetX : startX + (Math.random() - 0.5) * 110;
+        const destY = (targetY !== undefined) ? targetY : (H * 0.12 + Math.random() * H * 0.36);
+
+        const dx = destX - startX;
+        const dy = destY - H;
+        const dist = Math.hypot(dx, dy);
+        const speed = 11 + Math.random() * 4.5;
+
+        rockets.push({
+            x: startX,
+            y: H + 8,
+            vx: (dx / dist) * speed,
+            vy: (dy / dist) * speed,
+            destY: destY,
+            color: palette[0],
+            palette: palette,
+            trail: [],
+            style: Math.floor(Math.random() * 3) // 0: Chrysanthemum, 1: Double Ring, 2: Willow Sparkle
+        });
+    }
+
+    function explodeFirework(x, y, palette, style) {
+        const isMobile = W < 768;
+        const count = style === 1 ? (isMobile ? 38 : 64) : (isMobile ? 42 : 76);
+
+        // Kilatan inti ledakan (flash ring)
+        particles.push({
+            isRing: true,
+            x, y,
+            radius: 4,
+            maxRadius: 34 + Math.random() * 24,
+            alpha: 0.9,
+            color: palette[0]
+        });
+
+        for (let i = 0; i < count; i++) {
+            const angle = (style === 1)
+                ? (Math.PI * 2 * i) / count
+                : Math.random() * Math.PI * 2;
+
+            let speed;
+            if (style === 1) {
+                speed = (i % 2 === 0) ? (4.8 + Math.random() * 0.6) : (2.7 + Math.random() * 0.5);
+            } else if (style === 2) {
+                speed = 1.5 + Math.random() * 4.8;
+            } else {
+                speed = 2.0 + Math.random() * 5.2;
+            }
+
+            particles.push({
+                isRing: false,
+                x: x,
+                y: y,
+                prevX: x,
+                prevY: y,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed,
+                gravity: style === 2 ? 0.085 : 0.055,
+                drag: style === 2 ? 0.965 : 0.955,
+                alpha: 1,
+                decay: 0.013 + Math.random() * 0.012,
+                size: 2.0 + Math.random() * 2.2,
+                color: palette[i % palette.length],
+                twinkle: Math.random() < 0.45
+            });
         }
-        if (flakes.length > 180) flakes.splice(0, flakes.length - 180);
+    }
 
-        const speech = document.getElementById('snowman-speech');
+    function spawnHeaderBurst() {
+        if (!hCtx || HW <= 0 || HH <= 0) return;
+        const cx = HW * (0.1 + Math.random() * 0.8);
+        const cy = HH * (0.18 + Math.random() * 0.64);
+        const pal = DARK_PALETTES[Math.floor(Math.random() * DARK_PALETTES.length)];
+        const count = 24;
+        for (let i = 0; i < count; i++) {
+            const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+            const sp = 1.2 + Math.random() * 2.8;
+            headerSparks.push({
+                x: cx, y: cy,
+                vx: Math.cos(a) * sp,
+                vy: Math.sin(a) * sp,
+                alpha: 1,
+                decay: 0.02 + Math.random() * 0.015,
+                size: 1.5 + Math.random() * 1.6,
+                color: pal[i % pal.length]
+            });
+        }
+    }
+
+    let lastAutoLaunch = 0;
+    let lastHeaderBurst = 0;
+
+    function animateFireworks(ts) {
+        if (!isPaused) {
+            // Bersihkan layar penuh secara transparan agar background putih bersih tidak pernah kotor/berbekas
+            ctx.clearRect(0, 0, W, H);
+
+            // Peluncuran otomatis berkala setiap ~2.3 detik
+            if (ts - lastAutoLaunch > 2300) {
+                lastAutoLaunch = ts;
+                if (rockets.length < 4 && particles.length < 280) {
+                    launchRocket();
+                }
+            }
+
+            // Update & gambar roket naik
+            for (let i = rockets.length - 1; i >= 0; i--) {
+                const r = rockets[i];
+                r.trail.push({ x: r.x, y: r.y });
+                if (r.trail.length > 8) r.trail.shift();
+
+                r.x += r.vx;
+                r.y += r.vy;
+                r.vy += 0.08;
+
+                // Gambar ekor roket
+                for (let t = 0; t < r.trail.length; t++) {
+                    const pt = r.trail[t];
+                    const ratio = (t + 1) / r.trail.length;
+                    ctx.beginPath();
+                    ctx.arc(pt.x, pt.y, 1.5 + ratio * 1.8, 0, Math.PI * 2);
+                    ctx.fillStyle = r.color;
+                    ctx.globalAlpha = ratio * 0.7;
+                    ctx.fill();
+                }
+
+                // Kepala roket
+                ctx.beginPath();
+                ctx.arc(r.x, r.y, 3, 0, Math.PI * 2);
+                ctx.fillStyle = r.color;
+                ctx.globalAlpha = 1;
+                ctx.fill();
+
+                if (r.y <= r.destY || r.vy >= -0.8) {
+                    explodeFirework(r.x, r.y, r.palette, r.style);
+                    rockets.splice(i, 1);
+                }
+            }
+
+            // Update & gambar partikel ledakan kembang api
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                if (p.isRing) {
+                    p.radius += (p.maxRadius - p.radius) * 0.18;
+                    p.alpha -= 0.055;
+                    if (p.alpha <= 0) {
+                        particles.splice(i, 1);
+                        continue;
+                    }
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.strokeStyle = p.color;
+                    ctx.lineWidth = 2.2;
+                    ctx.globalAlpha = Math.max(0, p.alpha * 0.65);
+                    ctx.stroke();
+                    ctx.restore();
+                    continue;
+                }
+
+                p.prevX = p.x;
+                p.prevY = p.y;
+                p.vx *= p.drag;
+                p.vy *= p.drag;
+                p.vy += p.gravity;
+                p.x += p.vx;
+                p.y += p.vy;
+                p.alpha -= p.decay;
+
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+
+                const flicker = p.twinkle ? (0.55 + Math.random() * 0.45) : 1;
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, p.alpha * flicker);
+
+                // Garis percikan (spark streak)
+                ctx.beginPath();
+                ctx.moveTo(p.prevX, p.prevY);
+                ctx.lineTo(p.x, p.y);
+                ctx.strokeStyle = p.color;
+                ctx.lineWidth = p.size;
+                ctx.lineCap = 'round';
+                ctx.stroke();
+
+                // Titik cahaya di ujung percikan
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size * 0.65, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.fill();
+                ctx.restore();
+            }
+
+            // Animasi kembang api mini di dalam Header Tahun Baru
+            if (hCtx && HW > 0 && HH > 0) {
+                hCtx.clearRect(0, 0, HW, HH);
+                if (ts - lastHeaderBurst > 1600) {
+                    lastHeaderBurst = ts;
+                    if (headerSparks.length < 90) spawnHeaderBurst();
+                }
+                for (let i = headerSparks.length - 1; i >= 0; i--) {
+                    const s = headerSparks[i];
+                    s.vx *= 0.96;
+                    s.vy *= 0.96;
+                    s.vy += 0.03;
+                    s.x += s.vx;
+                    s.y += s.vy;
+                    s.alpha -= s.decay;
+                    if (s.alpha <= 0) {
+                        headerSparks.splice(i, 1);
+                        continue;
+                    }
+                    hCtx.save();
+                    hCtx.globalAlpha = Math.max(0, s.alpha);
+                    hCtx.beginPath();
+                    hCtx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+                    hCtx.fillStyle = s.color;
+                    hCtx.fill();
+                    hCtx.restore();
+                }
+            }
+        }
+
+        requestAnimationFrame(animateFireworks);
+    }
+
+    // Ledakan pembuka meriah saat halaman dimuat
+    setTimeout(() => {
+        if (!isPaused) {
+            launchRocket(W * 0.25, H * 0.22);
+            setTimeout(() => launchRocket(W * 0.72, H * 0.20), 280);
+            setTimeout(() => launchRocket(W * 0.50, H * 0.16), 550);
+        }
+    }, 600);
+
+    requestAnimationFrame(animateFireworks);
+
+    // Interaksi Grand Salvo & Ucapan Tahun Baru 2027
+    const nyGreetings = [
+        "🎆 Selamat Tahun Baru 2027! Semangat baru, target tembus 100%! 🚀",
+        "🎇 Boom! Semoga produksi PT. Tirta Teknosys makin melesat di 2027! 🏆",
+        "🥂 Happy New Year 2027! Safety first, solid teamwork & zero defect! 💪",
+        "✨ Tahun baru, pencapaian baru! Ayo cetak rekor Grade A bersama! 🎯"
+    ];
+    let nyGreetIdx = 0;
+    let nySpeechTimer = null;
+
+    window.triggerFireworksShow = function() {
+        if (isPaused) window.toggleFireworksPause();
+        const spots = [
+            [W * 0.18, H * 0.24],
+            [W * 0.36, H * 0.18],
+            [W * 0.52, H * 0.15],
+            [W * 0.68, H * 0.20],
+            [W * 0.84, H * 0.25]
+        ];
+        spots.forEach(([sx, sy], idx) => {
+            setTimeout(() => launchRocket(sx, sy), idx * 180);
+        });
+        spawnHeaderBurst();
+        setTimeout(spawnHeaderBurst, 300);
+
+        const speech = document.getElementById('ny-speech');
         if (speech) {
-            speech.innerText = greetings[greetIdx % greetings.length];
-            greetIdx++;
+            speech.innerText = nyGreetings[nyGreetIdx % nyGreetings.length];
+            nyGreetIdx++;
             speech.classList.add('show');
-            clearTimeout(hideSpeechTimer);
-            hideSpeechTimer = setTimeout(() => speech.classList.remove('show'), 4500);
+            clearTimeout(nySpeechTimer);
+            nySpeechTimer = setTimeout(() => speech.classList.remove('show'), 4500);
         }
     };
 
-    const snowmanWidget = document.getElementById('cute-snowman-widget');
-    if (snowmanWidget) {
-        snowmanWidget.addEventListener('click', window.triggerSnowBurst);
-    }
+    window.toggleFireworksPause = function() {
+        isPaused = !isPaused;
+        const btn = document.getElementById('ny-pause-fw-btn');
+        if (btn) {
+            btn.innerHTML = isPaused ? '▶️' : '⏸️';
+            btn.title = isPaused ? 'Nyalakan Kembang Api' : 'Jeda Kembang Api';
+        }
+        if (isPaused) {
+            ctx.clearRect(0, 0, W, H);
+            if (hCtx) hCtx.clearRect(0, 0, HW, HH);
+        } else {
+            launchRocket(W * 0.5, H * 0.2);
+        }
+    };
 })();
 </script>
 
