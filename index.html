@@ -1016,6 +1016,97 @@ onclick="aktifkanNotifikasiManual()">🔔 AKTIFKAN NOTIF</button>
                 <div class="chart-panel-box" style="height: 320px;"><canvas id="sppTrendLineChart"></canvas></div>
             </div>
 
+            <!-- 1B. PENCAPAIAN TARGET PRODUKSI (MODEL 2 - FAIR EDITION 100%) -->
+            <div class="panel" id="panel-target-produksi" style="border-color: var(--emerald-glow);">
+                <div class="header-flex" style="margin-bottom: 15px;">
+                    <h3 style="color: var(--emerald-glow) !important; margin: 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                        🎯 Pencapaian Target Produksi (Model 2 — 100%)
+                        <span id="target-prod-mode-badge" class="badge bg-reguler" style="font-size: 10px;">Mode: Top 10</span>
+                    </h3>
+                    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                        <input type="text" id="search-target-produksi" class="local-search" placeholder="Cari No. SPP / Produk / Operator..." onkeyup="window.renderProductionTargetTable()">
+                        <select id="filter-status-target-prod" class="local-search" style="min-width: 175px; border-color: var(--emerald-glow); font-weight: bold;" onchange="window.renderProductionTargetTable()">
+                            <option value="all" selected>📋 Semua Status Target</option>
+                            <option value="achieved">✅ Tercapai 100% (Awal / Tepat)</option>
+                            <option value="late">⚠️ Lewat Target (Telat)</option>
+                            <option value="active">🔄 Berjalan / Antrean</option>
+                            <option value="bottleneck">🚨 Ada Kendala (Internal / Eksternal)</option>
+                        </select>
+                        <button type="button" class="btn-toggle-matrix" style="padding: 8px 14px; font-size: 11px;" onclick="toggleProductionTargetView()">🔄 Semua / Top 10</button>
+                        <button type="button" class="btn-minimize" onclick="togglePanel('table-target-produksi-container', this)">➖ Minimize</button>
+                        <button type="button" class="btn-export" onclick="exportProductionTargetToExcel()">📥 Export Excel</button>
+                        <button type="button" class="btn-export" style="background: linear-gradient(135deg, #059669, #10b981); color: #fff; border: none;" onclick="printPDF('production-target-table', 'Laporan Pencapaian Target Produksi (Model 2 - 100%)')">🖨️ Cetak PDF</button>
+                    </div>
+                </div>
+
+                <!-- 4 Kartu Ringkasan Skor Pencapaian Target Produksi (Model 2 Adil) -->
+                <div class="chart-kpi-strip" style="margin-bottom: 14px;">
+                    <div class="chart-kpi-card" style="border-left-color: var(--emerald-glow);">
+                        <span>🎯 Skor Target Produksi (100%)</span>
+                        <strong id="target-prod-overall-score" style="font-size: 20px; color: var(--emerald-glow);">0%</strong>
+                        <small id="target-prod-overall-grade">Belum ada data</small>
+                    </div>
+                    <div class="chart-kpi-card" style="border-left-color: var(--blue-glow);">
+                        <span>⏱️ OTD Produksi (Bobot 50%)</span>
+                        <strong id="target-prod-otd-score">0 / 50</strong>
+                        <small id="target-prod-otd-sub">0 / 0 SPP Capai 100%</small>
+                    </div>
+                    <div class="chart-kpi-card" style="border-left-color: var(--cyan-glow);">
+                        <span>📦 Completion Rate Adil (30%)</span>
+                        <strong id="target-prod-comp-score">0 / 30</strong>
+                        <small id="target-prod-comp-sub">0 Selesai | 0 Overdue | 0 On-Track</small>
+                    </div>
+                    <div class="chart-kpi-card" style="border-left-color: var(--warning-glow);">
+                        <span>🛡️ Zero Bottleneck Adil (20%)</span>
+                        <strong id="target-prod-bottle-score">0 / 20</strong>
+                        <small id="target-prod-bottle-sub">0 Internal | 0 Eksternal (Aman)</small>
+                    </div>
+                </div>
+
+                <!-- Progress Bar Keseluruhan + Penjelasan Mekanisme Adil -->
+                <div style="margin-bottom: 16px; padding: 10px 14px; background: rgba(16, 185, 129, 0.08); border: 1px dashed rgba(16, 185, 129, 0.35); border-radius: 8px;">
+                    <div style="display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 800; color: var(--text-muted); margin-bottom: 6px; flex-wrap: wrap; gap: 6px;">
+                        <span>📊 Indeks Pencapaian Target Produksi (OTD 50% + Completion 30% + Zero Bottleneck 20%)</span>
+                        <span id="target-prod-bar-label" style="color: var(--emerald-glow);">0%</span>
+                    </div>
+                    <div style="width: 100%; height: 9px; background: rgba(0,0,0,0.45); border-radius: 5px; overflow: hidden; border: 1px solid var(--panel-border); margin-bottom: 8px;">
+                        <div id="target-prod-progress-bar" style="height: 100%; width: 0%; background: linear-gradient(90deg, var(--blue-glow), var(--emerald-glow)); transition: width 0.7s ease-in-out;"></div>
+                    </div>
+                    <div style="font-size: 11px; color: var(--text-muted); line-height: 1.5;">
+                        ⚖️ <b style="color: var(--emerald-glow);">Aturan Adil Antar Tim:</b>
+                        (1) <b>OTD 50%</b> berbobot jam standar produk &amp; proporsional jika telat (min. 40%);
+                        (2) <b>Completion 30%</b> hanya membandingkan SPP Selesai vs Jatuh Tempo (SPP baru <i>On-Track</i> tidak mengurangi skor);
+                        (3) <b>Zero Bottleneck 20%</b> hanya menghitung kendala internal (kendala eksternal seperti tunggu material/gudang/revisi <b>bebas penalti</b>).
+                    </div>
+                </div>
+
+                <!-- Tabel Detail Pencapaian Target per SPP -->
+                <div class="table-container" id="table-target-produksi-container">
+                    <table id="production-target-table">
+                        <thead>
+                            <tr id="production-target-head">
+                                <th>No. SPP</th>
+                                <th>Nama Produk &amp; QTY</th>
+                                <th>Tim Operator</th>
+                                <th>Target Waktu</th>
+                                <th>Aktual Pengerjaan</th>
+                                <th>Selisih &amp; Kendala</th>
+                                <th>Status</th>
+                                <th style="min-width: 145px;">Pencapaian (%)</th>
+                                <th>Grade</th>
+                            </tr>
+                        </thead>
+                        <tbody id="production-target-body">
+                            <tr><td colspan="9" style="text-align:center; color:var(--text-muted); padding: 20px;">Memuat data pencapaian target produksi...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="toggle-matrix-container">
+                    <button type="button" id="btn-toggle-target-prod" class="btn-toggle-matrix" onclick="toggleProductionTargetView()">🔍 Tampilkan Semua Target SPP</button>
+                </div>
+            </div>
+
             <!-- 2. RINGKASAN MASTER SPP & STATUS INVENTARIS AKHIR -->
             <div class="panel">
                 <h3>📈 Ringkasan Master SPP</h3>
@@ -2405,6 +2496,14 @@ window.databaseKPIAdjustments = {};
             window.databaseKPIAdjustments = snap.val() || {};
             if (window.currentUserRole !== "Guest" && typeof window.calculateAndRenderRanking === 'function') {
                 window.calculateAndRenderRanking();
+            }
+        });
+
+        window.databaseTargetProdAdj = {};
+        db.ref('targetProdAdjustments').on('value', snap => {
+            window.databaseTargetProdAdj = snap.val() || {};
+            if (window.currentUserRole !== "Guest" && typeof window.renderProductionTargetTable === 'function') {
+                window.renderProductionTargetTable();
             }
         });
 
@@ -5686,6 +5785,7 @@ window.applyGlobalFilter = function() {
 
     // Jalankan semua fungsi render agar tabel ter-update
     window.refreshAnalyticsAndChart(); 
+    if (typeof window.renderProductionTargetTable === 'function') window.renderProductionTargetTable();
     window.renderProductActualMatrix(); 
     window.renderMasterTable(); 
     window.renderSPLTable();
@@ -9201,6 +9301,637 @@ window.exportDokumenAdminCSV = function() {
         `);
         printWin.document.close();
         setTimeout(() => { printWin.print(); }, 500);
+    };
+
+    // =========================================================================
+    // 4. PENCAPAIAN TARGET PRODUKSI KESELURUHAN (MODEL 2 - FAIR EDITION 100%)
+    //    Bobot: OTD Produksi (50%) + Completion Rate Adil (30%) + Zero Bottleneck Adil (20%)
+    // =========================================================================
+    window.isTargetProdMinimized = true;
+    window.EXTERNAL_BOTTLENECK_KEYWORDS = [
+        'material', 'bahan', 'kosong', 'habis', 'supplier', 'vendor',
+        'gudang', 'purchasing', 'customer', 'klien', 'revisi', 'listrik',
+        'pln', 'mati lampu', 'tunggu barang', 'menunggu barang',
+        'menunggu part', 'sparepart', 'spare part', 'indent', 'belum datang',
+        'belum dikirim', 'stok kosong', 'stock kosong'
+    ];
+
+    window.formatWorkingHoursReadable = function(hours) {
+        if (hours === null || hours === undefined || isNaN(hours)) return '-';
+        const absH = Math.max(0, Math.round(hours * 10) / 10);
+        if (absH === 0) return '0 Jam';
+        if (absH < 8) {
+            return `${absH} Jam`;
+        }
+        const days = Math.floor(absH / 8);
+        const remHours = Math.round((absH - days * 8) * 10) / 10;
+        if (remHours === 0) {
+            return `${days} Hari (${absH} Jam)`;
+        }
+        return `${days} Hari ${remHours} Jam (${absH} Jam)`;
+    };
+
+    window.formatDeltaReadable = function(diffHours) {
+        const absH = Math.round(Math.abs(diffHours) * 10) / 10;
+        if (absH < 0.1) return '✅ Tepat Waktu';
+        let durTxt = '';
+        if (absH >= 8) {
+            const d = Math.floor(absH / 8);
+            const r = Math.round((absH - d * 8) * 10) / 10;
+            durTxt = r > 0 ? `${d} Hari ${r} Jam` : `${d} Hari`;
+        } else {
+            durTxt = `${absH} Jam`;
+        }
+        return diffHours > 0 ? `⚡ Cepat ${durTxt}` : `⚠️ Telat ${durTxt}`;
+    };
+
+    window.detectExternalBottleneckText = function(text) {
+        if (!text) return false;
+        const lower = String(text).toLowerCase();
+        return window.EXTERNAL_BOTTLENECK_KEYWORDS.some(kw => lower.includes(kw));
+    };
+
+    window.computeProductionTargetData = function() {
+        const filteredSPP = window.getFilteredNonSPLSPP ? window.getFilteredNonSPLSPP() : [];
+        const allLogs = window.databaseLogOperator || [];
+        const adjDB = window.databaseTargetProdAdj || {};
+        const nowMs = Date.now();
+
+        const logsBySPP = {};
+        allLogs.forEach(log => {
+            if (!log.noSPP) return;
+            const key = log.noSPP.trim().toLowerCase();
+            if (!logsBySPP[key]) logsBySPP[key] = [];
+            logsBySPP[key].push(log);
+        });
+
+        let rows = [];
+        let weightedOtdNumerator = 0;
+        let weightedOtdDenominator = 0;
+
+        let completedSPPCount = 0;
+        let achieved100SPPCount = 0;
+        let lateCompletedSPPCount = 0;
+
+        let completedUnits = 0;
+        let overdueActiveUnits = 0;
+        let onTrackActiveUnits = 0;
+        let totalUnitsInPeriod = 0;
+
+        let totalWorkedSPP = 0;
+        let internalBottleneckSPP = 0;
+        let externalBottleneckSPP = 0;
+
+        filteredSPP.forEach(spp => {
+            const sppKey = (spp.no || '').trim().toLowerCase();
+            const safeKey = window.safeKPIKey ? window.safeKPIKey(spp.no) : sppKey.replace(/[.#$\[\]\/]/g, '_');
+            const adj = adjDB[safeKey] || {};
+            const sppLogs = logsBySPP[sppKey] || [];
+            const qty = parseInt(spp.qty) || 1;
+            totalUnitsInPeriod += qty;
+
+            const isDone = ['Selesai', 'Selesai Awal', 'Telat Selesai'].includes(spp.status);
+            const isPaused = ['Idle Time', 'Stoppage', 'Takeover', 'Lanjutkan Besok'].includes(spp.status);
+
+            const opsList = [...new Set(
+                sppLogs
+                    .map(l => l.operator)
+                    .filter(op => op && !op.toLowerCase().includes('dev'))
+            )];
+            const opsText = opsList.length > 0 ? opsList.join(', ') : '-';
+
+            let targetHours = 8;
+            if (typeof PRODUCT_DICTIONARY !== 'undefined' && PRODUCT_DICTIONARY[spp.product]) {
+                targetHours = PRODUCT_DICTIONARY[spp.product].hours;
+            } else if (parseFloat(spp.splTargetHours) > 0) {
+                targetHours = parseFloat(spp.splTargetHours);
+            } else if (spp.isLocked && spp.startTimeObjectMs && spp.deadlineRawObjectMs) {
+                const diffT = Math.abs(window.getWorkingTimeDiff(spp.startTimeObjectMs, spp.deadlineRawObjectMs)) / 3600000;
+                targetHours = Math.max(1, Math.round(diffT * 10) / 10);
+            }
+            const weightHours = Math.max(1, targetHours * qty);
+
+            const bottleneckLogs = sppLogs.filter(l =>
+                ['Stoppage', 'Idle Time', 'Takeover'].includes(l.status) ||
+                ['Stoppage', 'Idle Time', 'Takeover'].includes(l.condition)
+            );
+            const hasBottleneckStatus = ['Stoppage', 'Idle Time', 'Takeover'].includes(spp.status);
+            const hasBottleneck = bottleneckLogs.length > 0 || hasBottleneckStatus;
+
+            let bottleneckReasons = bottleneckLogs
+                .map(l => (l.reason && l.reason !== '-' ? `${l.status}: ${l.reason}` : l.status))
+                .filter(Boolean);
+            bottleneckReasons = [...new Set(bottleneckReasons)];
+            const reasonSummary = bottleneckReasons.join('; ');
+
+            let bottleneckType = 'none';
+            if (hasBottleneck) {
+                if (adj.bottleneckOverride === 'eksternal') {
+                    bottleneckType = 'eksternal';
+                } else if (adj.bottleneckOverride === 'internal') {
+                    bottleneckType = 'internal';
+                } else {
+                    bottleneckType = window.detectExternalBottleneckText(reasonSummary) ? 'eksternal' : 'internal';
+                }
+            }
+
+            if (isDone || spp.isLocked) {
+                totalWorkedSPP++;
+                if (bottleneckType === 'internal') internalBottleneckSPP++;
+                else if (bottleneckType === 'eksternal') externalBottleneckSPP++;
+            }
+
+            let actualHours = null;
+            let diffHours = 0;
+            let achievementPct = null;
+            let stateCategory = 'active';
+            let grade = 'LIVE';
+            let gradeColor = '#38bdf8';
+
+            if (isDone) {
+                completedSPPCount++;
+                completedUnits += qty;
+
+                if (spp.isLocked && spp.deadlineRawObjectMs && spp.lastInputTimeMs) {
+                    const diffMs = window.getWorkingTimeDiff(spp.lastInputTimeMs, spp.deadlineRawObjectMs);
+                    diffHours = Math.round((diffMs / 3600000) * 10) / 10;
+                    actualHours = Math.max(0.5, Math.round((targetHours - diffHours) * 10) / 10);
+                } else {
+                    let maxLateMs = 0;
+                    sppLogs.forEach(l => {
+                        if (l.msTerlambat && Math.abs(l.msTerlambat) > Math.abs(maxLateMs)) {
+                            maxLateMs = l.msTerlambat;
+                        }
+                    });
+                    if (spp.status === 'Telat Selesai') {
+                        const lateH = maxLateMs > 0 ? Math.max(1, Math.round((maxLateMs / 3600000) * 10) / 10) : Math.max(1, Math.round(targetHours * 0.25 * 10) / 10);
+                        diffHours = -lateH;
+                        actualHours = Math.round((targetHours + lateH) * 10) / 10;
+                    } else {
+                        diffHours = spp.status === 'Selesai Awal' ? Math.max(0.5, Math.round((Math.abs(maxLateMs) / 3600000) * 10) / 10) : 0;
+                        actualHours = Math.max(0.5, Math.round((targetHours - diffHours) * 10) / 10);
+                    }
+                }
+
+                if (spp.status !== 'Telat Selesai' && diffHours >= -0.05) {
+                    achievementPct = 100;
+                    achieved100SPPCount++;
+                    stateCategory = 'achieved';
+                    grade = 'A';
+                    gradeColor = '#10b981';
+                } else {
+                    const rawPct = actualHours > 0 ? (targetHours / actualHours) * 100 : 40;
+                    achievementPct = Math.round(Math.max(40, Math.min(99.9, rawPct)) * 10) / 10;
+                    lateCompletedSPPCount++;
+                    stateCategory = 'late';
+
+                    if (achievementPct >= 90) { grade = 'A'; gradeColor = '#10b981'; }
+                    else if (achievementPct >= 80) { grade = 'B'; gradeColor = '#38bdf8'; }
+                    else if (achievementPct >= 70) { grade = 'C'; gradeColor = '#fbbf24'; }
+                    else { grade = 'D'; gradeColor = '#f43f5e'; }
+                }
+
+                weightedOtdNumerator += achievementPct * weightHours;
+                weightedOtdDenominator += weightHours;
+            } else {
+                let isOverdueNow = false;
+                if (spp.isLocked && spp.deadlineRawObjectMs) {
+                    const refMs = isPaused ? (spp.lastInputTimeMs || nowMs) : nowMs;
+                    const remMs = window.getWorkingTimeDiff(refMs, spp.deadlineRawObjectMs);
+                    diffHours = Math.round((remMs / 3600000) * 10) / 10;
+                    actualHours = Math.max(0, Math.round((targetHours - diffHours) * 10) / 10);
+                    if (remMs < 0) isOverdueNow = true;
+                }
+
+                if (isOverdueNow) {
+                    overdueActiveUnits += qty;
+                    stateCategory = 'active_overdue';
+                    grade = 'OVERDUE';
+                    gradeColor = '#f43f5e';
+                } else {
+                    onTrackActiveUnits += qty;
+                    stateCategory = 'active_ontrack';
+                    grade = spp.isLocked ? 'ON TRACK' : 'ANTREAN';
+                    gradeColor = spp.isLocked ? '#38bdf8' : '#94a3b8';
+                }
+            }
+
+            rows.push({
+                spp,
+                noSPP: spp.no,
+                noProd: typeof window.getLockedNoProd === 'function' ? window.getLockedNoProd(spp, null) : '-',
+                product: spp.product,
+                qty,
+                priority: spp.priority || 'Reguler',
+                datetime: spp.datetime || '-',
+                opsText,
+                targetHours,
+                weightHours,
+                actualHours,
+                diffHours,
+                status: spp.status,
+                isShipped: !!spp.isShipped,
+                isDone,
+                achievementPct,
+                stateCategory,
+                bottleneckType,
+                reasonSummary,
+                auditNote: adj.note || '',
+                grade,
+                gradeColor
+            });
+        });
+
+        const otdAvgPct = weightedOtdDenominator > 0 ? (weightedOtdNumerator / weightedOtdDenominator) : 0;
+        const otdScore = completedSPPCount > 0 ? Math.round(((otdAvgPct / 100) * 50) * 10) / 10 : 0;
+
+        const dueUnits = completedUnits + overdueActiveUnits;
+        const compPct = dueUnits > 0 ? (completedUnits / dueUnits) * 100 : 0;
+        const compScore = dueUnits > 0 ? Math.round(((compPct / 100) * 30) * 10) / 10 : 0;
+
+        const internalRatio = totalWorkedSPP > 0 ? (internalBottleneckSPP / totalWorkedSPP) : 0;
+        const bottleneckScore = totalWorkedSPP > 0 ? Math.round(Math.max(0, 20 * (1 - internalRatio)) * 10) / 10 : 0;
+
+        const hasEvaluatedData = completedSPPCount > 0 || overdueActiveUnits > 0;
+        const totalScore = hasEvaluatedData
+            ? Math.round(Math.min(100, otdScore + compScore + bottleneckScore) * 10) / 10
+            : 0;
+
+        let overallGrade = '-', overallPredikat = 'Belum ada SPP selesai / jatuh tempo', overallColor = '#94a3b8';
+        if (hasEvaluatedData) {
+            if (totalScore >= 90) { overallGrade = 'A'; overallPredikat = 'Sangat Optimal (Target Tercapai Penuh)'; overallColor = '#10b981'; }
+            else if (totalScore >= 80) { overallGrade = 'B'; overallPredikat = 'Optimal (Target Produksi Tercapai)'; overallColor = '#38bdf8'; }
+            else if (totalScore >= 70) { overallGrade = 'C'; overallPredikat = 'Stabil (Perlu Percepatan)'; overallColor = '#fbbf24'; }
+            else { overallGrade = 'D'; overallPredikat = 'Di Bawah Target (Evaluasi Lini)'; overallColor = '#f43f5e'; }
+        }
+
+        rows.sort((a, b) => (b.spp.lastInputTimeMs || b.spp.rawTimestampMs || 0) - (a.spp.lastInputTimeMs || a.spp.rawTimestampMs || 0));
+
+        return {
+            rows,
+            summary: {
+                hasEvaluatedData,
+                totalSPP: filteredSPP.length,
+                totalUnitsInPeriod,
+                completedSPPCount,
+                achieved100SPPCount,
+                lateCompletedSPPCount,
+                completedUnits,
+                overdueActiveUnits,
+                onTrackActiveUnits,
+                totalWorkedSPP,
+                internalBottleneckSPP,
+                externalBottleneckSPP,
+                otdAvgPct: Math.round(otdAvgPct * 10) / 10,
+                otdScore,
+                compPct: Math.round(compPct * 10) / 10,
+                compScore,
+                bottleneckScore,
+                totalScore,
+                overallGrade,
+                overallPredikat,
+                overallColor
+            }
+        };
+    };
+
+    window.toggleProductionTargetView = function() {
+        window.isTargetProdMinimized = !window.isTargetProdMinimized;
+        const btn = document.getElementById('btn-toggle-target-prod');
+        const badge = document.getElementById('target-prod-mode-badge');
+        if (btn) btn.innerHTML = window.isTargetProdMinimized ? '🔍 Tampilkan Semua Target SPP' : '🗜️ Sembunyikan Detail (Top 10)';
+        if (badge) {
+            badge.innerHTML = window.isTargetProdMinimized ? 'Mode: Top 10' : 'Mode: Semua Data';
+            badge.className = window.isTargetProdMinimized ? 'badge bg-reguler' : 'badge bg-buffer';
+        }
+        window.renderProductionTargetTable();
+    };
+
+    window.renderProductionTargetTable = function() {
+        const tbody = document.getElementById('production-target-body');
+        if (!tbody) return;
+
+        const isAuditor = ["RANDI", "FEBRI", "ADMIN", "SEPTI UTAMI", "MANAGER WAREHOUSE"].includes((window.currentUserRole || "").toUpperCase());
+        const headRow = document.getElementById('production-target-head');
+        if (headRow) {
+            headRow.innerHTML = `
+                <th>No. SPP</th>
+                <th>Nama Produk &amp; QTY</th>
+                <th>Tim Operator</th>
+                <th>Target Waktu</th>
+                <th>Aktual Pengerjaan</th>
+                <th>Selisih &amp; Kendala</th>
+                <th>Status</th>
+                <th style="min-width: 145px;">Pencapaian (%)</th>
+                <th>Grade</th>
+                ${isAuditor ? '<th style="text-align:center;">Verifikasi</th>' : ''}
+            `;
+        }
+
+        const { rows, summary } = window.computeProductionTargetData();
+
+        const scoreEl = document.getElementById('target-prod-overall-score');
+        const gradeEl = document.getElementById('target-prod-overall-grade');
+        const otdEl = document.getElementById('target-prod-otd-score');
+        const otdSubEl = document.getElementById('target-prod-otd-sub');
+        const compEl = document.getElementById('target-prod-comp-score');
+        const compSubEl = document.getElementById('target-prod-comp-sub');
+        const botEl = document.getElementById('target-prod-bottle-score');
+        const botSubEl = document.getElementById('target-prod-bottle-sub');
+        const barEl = document.getElementById('target-prod-progress-bar');
+        const barLblEl = document.getElementById('target-prod-bar-label');
+
+        if (scoreEl) {
+            scoreEl.innerText = summary.hasEvaluatedData ? `${summary.totalScore}%` : '-';
+            scoreEl.style.color = summary.overallColor;
+        }
+        if (gradeEl) {
+            gradeEl.innerText = summary.hasEvaluatedData ? `Grade ${summary.overallGrade} • ${summary.overallPredikat}` : summary.overallPredikat;
+            gradeEl.style.color = summary.overallColor;
+        }
+        if (otdEl) otdEl.innerText = `${summary.otdScore} / 50`;
+        if (otdSubEl) otdSubEl.innerText = `${summary.achieved100SPPCount} / ${summary.completedSPPCount} SPP Capai 100% (Avg ${summary.otdAvgPct}%)`;
+        if (compEl) compEl.innerText = `${summary.compScore} / 30`;
+        if (compSubEl) compSubEl.innerText = `${summary.completedUnits} Selesai | ${summary.overdueActiveUnits} Overdue | ${summary.onTrackActiveUnits} On-Track`;
+        if (botEl) botEl.innerText = `${summary.bottleneckScore} / 20`;
+        if (botSubEl) botSubEl.innerText = `${summary.internalBottleneckSPP} Internal | ${summary.externalBottleneckSPP} Eksternal (Aman)`;
+
+        if (barEl) {
+            barEl.style.width = `${Math.min(100, summary.totalScore)}%`;
+            barEl.style.background = `linear-gradient(90deg, var(--blue-glow), ${summary.overallColor})`;
+        }
+        if (barLblEl) {
+            barLblEl.innerText = summary.hasEvaluatedData ? `${summary.totalScore}% (Grade ${summary.overallGrade})` : 'Menunggu SPP Selesai';
+            barLblEl.style.color = summary.overallColor;
+        }
+
+        const q = (document.getElementById('search-target-produksi')?.value || '').toLowerCase().trim();
+        const statusFilter = document.getElementById('filter-status-target-prod')?.value || 'all';
+
+        let filteredRows = rows.filter(r => {
+            if (statusFilter === 'achieved' && r.stateCategory !== 'achieved') return false;
+            if (statusFilter === 'late' && r.stateCategory !== 'late' && r.stateCategory !== 'active_overdue') return false;
+            if (statusFilter === 'active' && r.isDone) return false;
+            if (statusFilter === 'bottleneck' && r.bottleneckType === 'none') return false;
+
+            if (q !== '') {
+                const hay = `${r.noSPP} ${r.noProd} ${r.product} ${r.opsText} ${r.status} ${r.reasonSummary}`.toLowerCase();
+                if (!hay.includes(q)) return false;
+            }
+            return true;
+        });
+
+        const colSpan = isAuditor ? 10 : 9;
+        if (filteredRows.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="${colSpan}" style="text-align:center; color:var(--text-muted); padding: 22px;">Tidak ada data target produksi sesuai filter saat ini.</td></tr>`;
+            return;
+        }
+
+        const displayRows = window.isTargetProdMinimized ? filteredRows.slice(0, 10) : filteredRows;
+
+        let html = '';
+        displayRows.forEach(r => {
+            let prioClass = r.priority === 'Urgent' ? 'bg-urgent' : (r.priority === 'Buffer Stok' ? 'bg-buffer' : 'bg-reguler');
+            let targetTxt = window.formatWorkingHoursReadable(r.targetHours);
+
+            let actualTxt = '-';
+            let deltaHtml = '<span style="color:var(--text-muted);">Belum dimulai</span>';
+
+            if (r.isDone) {
+                actualTxt = window.formatWorkingHoursReadable(r.actualHours);
+                const dColor = r.diffHours >= -0.05 ? 'var(--emerald-glow)' : 'var(--danger-glow)';
+                deltaHtml = `<span style="color:${dColor}; font-weight:700;">${window.formatDeltaReadable(r.diffHours)}</span>`;
+            } else if (r.spp.isLocked) {
+                actualTxt = `Berjalan: ${window.formatWorkingHoursReadable(r.actualHours)}`;
+                if (r.diffHours >= 0) {
+                    deltaHtml = `<span style="color:var(--cyan-glow); font-weight:700;">⏳ Sisa ${window.formatWorkingHoursReadable(r.diffHours)}</span>`;
+                } else {
+                    deltaHtml = `<span style="color:var(--danger-glow); font-weight:800;">🚨 Lewat ${window.formatWorkingHoursReadable(Math.abs(r.diffHours))}</span>`;
+                }
+            }
+
+            let bottleneckBadge = '';
+            if (r.bottleneckType === 'eksternal') {
+                bottleneckBadge = `<div style="margin-top:4px;"><span class="badge bg-reguler" style="font-size:10px; border-color:var(--cyan-glow); color:var(--cyan-glow);" title="${window.sanitizeHTML(r.reasonSummary)}">🛡️ Kendala Eksternal (Bebas Penalti)</span></div>`;
+            } else if (r.bottleneckType === 'internal') {
+                bottleneckBadge = `<div style="margin-top:4px;"><span class="badge status-stoppage" style="font-size:10px;" title="${window.sanitizeHTML(r.reasonSummary)}">🚨 Kendala Internal</span></div>`;
+            }
+            if (r.auditNote) {
+                bottleneckBadge += `<div style="font-size:10px; color:var(--text-muted); margin-top:2px;">📝 ${window.sanitizeHTML(r.auditNote)}</div>`;
+            }
+
+            let pctHtml = '';
+            if (r.isDone && r.achievementPct !== null) {
+                pctHtml = `
+                    <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:800; color:${r.gradeColor};">
+                        <span>${r.achievementPct}%</span>
+                        <span style="font-size:10px; color:var(--text-muted);">Bobot ${r.weightHours}j</span>
+                    </div>
+                    <div style="width:100%; height:7px; background:rgba(0,0,0,0.45); border-radius:4px; overflow:hidden; margin-top:4px; border:1px solid var(--panel-border);">
+                        <div style="height:100%; width:${Math.min(100, r.achievementPct)}%; background:${r.gradeColor};"></div>
+                    </div>
+                `;
+            } else if (r.stateCategory === 'active_overdue') {
+                pctHtml = `<span class="badge status-telat">⚠️ Overdue (Menunggu Selesai)</span>`;
+            } else {
+                pctHtml = `<span class="badge bg-reguler" style="opacity:0.85;">🔄 On Track (Belum Jatuh Tempo)</span>`;
+            }
+
+            const statusBadge = r.isShipped
+                ? `${window.getStatusBadge(r.status)}<div style="font-size:10px; color:var(--cyan-glow); margin-top:3px; font-weight:700;">🚚 Terkirim</div>`
+                : window.getStatusBadge(r.status);
+
+            const escapedNo = String(r.noSPP).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+            const actionCell = isAuditor
+                ? `<td style="text-align:center;"><button type="button" class="btn-action-trigger" style="background:rgba(56,189,248,0.18); color:var(--blue-glow); border-color:var(--blue-glow); min-width:85px;" onclick="verifyProductionTargetSPP('${escapedNo}')">🛡️ Verifikasi</button></td>`
+                : '';
+
+            html += `
+                <tr>
+                    <td>
+                        <strong style="color:var(--blue-glow);">${window.sanitizeHTML(r.noSPP)}</strong>
+                        <div style="margin-top:4px;"><span class="badge ${prioClass}" style="font-size:9.5px; padding:2px 6px;">${r.priority}</span></div>
+                    </td>
+                    <td style="white-space: normal; min-width: 180px;">
+                        <strong>${window.sanitizeHTML(r.product)}</strong>
+                        <div style="font-size:11px; color:var(--warning-glow); font-weight:700;">QTY: ${r.qty} Unit</div>
+                    </td>
+                    <td style="white-space: normal; max-width: 160px; font-size:12px;">${window.sanitizeHTML(r.opsText)}</td>
+                    <td><strong style="color:var(--cyan-glow);">${targetTxt}</strong></td>
+                    <td>${actualTxt}</td>
+                    <td style="white-space: normal; min-width: 165px;">${deltaHtml}${bottleneckBadge}</td>
+                    <td>${statusBadge}</td>
+                    <td>${pctHtml}</td>
+                    <td><span class="badge" style="background:${r.gradeColor}22; color:${r.gradeColor}; border:1px solid ${r.gradeColor};">${r.isDone ? 'Grade ' + r.grade : r.grade}</span></td>
+                    ${actionCell}
+                </tr>
+            `;
+        });
+
+        tbody.innerHTML = html;
+    };
+
+    window.verifyProductionTargetSPP = function(sppNo) {
+        const safeKey = window.safeKPIKey ? window.safeKPIKey(sppNo) : sppNo.trim().replace(/[.#$\[\]\/]/g, '_');
+        const curr = (window.databaseTargetProdAdj && window.databaseTargetProdAdj[safeKey]) ? window.databaseTargetProdAdj[safeKey] : {};
+
+        const choice = prompt(
+            `Verifikasi Keadilan Target Produksi — SPP: ${sppNo}\n\n` +
+            `Status klasifikasi kendala saat ini: ${curr.bottleneckOverride ? curr.bottleneckOverride.toUpperCase() : 'OTOMATIS (Berdasarkan Keterangan Log)'}\n` +
+            `Catatan audit: ${curr.note || '-'}\n\n` +
+            `Pilih tindakan:\n` +
+            `1. 🛡️ Tandai Kendala EKSTERNAL (Material/Gudang/Customer — Bebas Penalti)\n` +
+            `2. 🚨 Tandai Kendala INTERNAL (Tanggung Jawab Produksi — Kena Penalti)\n` +
+            `3. 📝 Tambah / Ubah Catatan Audit\n` +
+            `4. 🔄 Kembalikan ke Deteksi Otomatis (Reset)`
+        );
+        if (!choice) return;
+
+        const ref = firebase.database().ref('targetProdAdjustments/' + safeKey);
+        const c = choice.trim();
+
+        if (c === '1') {
+            const note = prompt("Alasan kendala eksternal (misal: Menunggu material dari gudang / PO supplier):", curr.note || "Kendala eksternal (bebas penalti)");
+            ref.update({ bottleneckOverride: 'eksternal', note: note !== null ? note.trim() : (curr.note || '') })
+                .then(() => alert(`✅ SPP ${sppNo} ditandai sebagai Kendala Eksternal (Bebas Penalti).`));
+        } else if (c === '2') {
+            const note = prompt("Catatan kendala internal (opsional):", curr.note || "");
+            ref.update({ bottleneckOverride: 'internal', note: note !== null ? note.trim() : (curr.note || '') })
+                .then(() => alert(`✅ SPP ${sppNo} ditandai sebagai Kendala Internal.`));
+        } else if (c === '3') {
+            const note = prompt("Masukkan catatan audit untuk SPP ini:", curr.note || "");
+            if (note !== null) {
+                ref.update({ note: note.trim() }).then(() => alert("✅ Catatan audit berhasil disimpan!"));
+            }
+        } else if (c === '4') {
+            ref.remove().then(() => alert(`🔄 Verifikasi SPP ${sppNo} dikembalikan ke mode deteksi otomatis.`));
+        } else {
+            alert("Pilihan tidak valid.");
+        }
+    };
+
+    window.exportProductionTargetToExcel = function() {
+        const { rows, summary } = window.computeProductionTargetData();
+        const filterEl = document.getElementById('global-time-filter');
+        const filterLabel = filterEl ? filterEl.options[filterEl.selectedIndex].text : 'Semua Data';
+        const exportDateStr = new Date().toLocaleString('id-ID');
+        const esc = (v) => window.sanitizeHTML ? window.sanitizeHTML(String(v === null || v === undefined ? '-' : v)) : String(v);
+
+        let htmlTable = `
+            <h2 style="margin-bottom:4px;">LAPORAN PENCAPAIAN TARGET PRODUKSI (MODEL 2 — FAIR EDITION 100%)</h2>
+            <p style="margin-top:0;"><b>PT. TIRTA TEKNOSYS</b> | Periode Filter: <b>${esc(filterLabel)}</b> | Dicetak: ${esc(exportDateStr)}</p>
+
+            <h3>1. RINGKASAN SKOR PENCAPAIAN TARGET PRODUKSI (100%)</h3>
+            <table border="1" cellspacing="0" cellpadding="6">
+                <thead>
+                    <tr style="background-color:#1e3a5f; color:#ffffff; font-weight:bold;">
+                        <th>Komponen Penilaian</th>
+                        <th>Bobot Maksimal</th>
+                        <th>Skor Tercapai</th>
+                        <th>Persentase Pilar</th>
+                        <th>Keterangan / Aturan Keadilan</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><b>1. OTD Produksi (Ketepatan Target Waktu)</b></td>
+                        <td align="center">50%</td>
+                        <td align="center"><b>${summary.otdScore}</b></td>
+                        <td align="center">${summary.otdAvgPct}%</td>
+                        <td>Berbobot jam standar produk; telat dihitung proporsional (min. 40%). (${summary.achieved100SPPCount}/${summary.completedSPPCount} SPP capai 100%)</td>
+                    </tr>
+                    <tr>
+                        <td><b>2. Completion Rate Adil</b></td>
+                        <td align="center">30%</td>
+                        <td align="center"><b>${summary.compScore}</b></td>
+                        <td align="center">${summary.compPct}%</td>
+                        <td>Unit Selesai (${summary.completedUnits}) vs Jatuh Tempo (${summary.completedUnits + summary.overdueActiveUnits}). ${summary.onTrackActiveUnits} Unit On-Track bebas penalti.</td>
+                    </tr>
+                    <tr>
+                        <td><b>3. Zero Bottleneck Adil</b></td>
+                        <td align="center">20%</td>
+                        <td align="center"><b>${summary.bottleneckScore}</b></td>
+                        <td align="center">${summary.totalWorkedSPP > 0 ? Math.round((summary.bottleneckScore / 20) * 1000) / 10 : 0}%</td>
+                        <td>Kendala Internal: ${summary.internalBottleneckSPP} SPP | Kendala Eksternal (Bebas Penalti): ${summary.externalBottleneckSPP} SPP dari ${summary.totalWorkedSPP} SPP dikerjakan.</td>
+                    </tr>
+                    <tr style="background-color:#d1fae5; font-weight:bold;">
+                        <td>TOTAL PENCAPAIAN TARGET PRODUKSI</td>
+                        <td align="center">100%</td>
+                        <td align="center">${summary.totalScore}%</td>
+                        <td align="center">Grade ${summary.overallGrade}</td>
+                        <td>${esc(summary.overallPredikat)}</td>
+                    </tr>
+                </tbody>
+            </table>
+            <br>
+            <h3>2. RINCIAN PENCAPAIAN TARGET PER SPP (${rows.length} DOKUMEN)</h3>
+            <table border="1" cellspacing="0" cellpadding="6">
+                <thead>
+                    <tr style="background-color:#1e3a5f; color:#ffffff; font-weight:bold;">
+                        <th>No</th>
+                        <th>No. SPP</th>
+                        <th>No. Produksi</th>
+                        <th>Nama Produk</th>
+                        <th>QTY</th>
+                        <th>Urgensi</th>
+                        <th>Tim Operator</th>
+                        <th>Target (Jam)</th>
+                        <th>Target (Hari Kerja)</th>
+                        <th>Aktual (Jam)</th>
+                        <th>Selisih (Jam)</th>
+                        <th>Status Terkini</th>
+                        <th>Klasifikasi Kendala</th>
+                        <th>Keterangan Kendala / Audit</th>
+                        <th>Pencapaian (%)</th>
+                        <th>Grade</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${rows.map((r, idx) => {
+                        const kendalaLabel = r.bottleneckType === 'eksternal'
+                            ? 'Eksternal (Bebas Penalti)'
+                            : (r.bottleneckType === 'internal' ? 'Internal (Kena Penalti)' : 'Tidak Ada');
+                        const ketGabung = [r.reasonSummary, r.auditNote].filter(Boolean).join(' | ') || '-';
+                        const pencapaianVal = r.isDone && r.achievementPct !== null
+                            ? `${r.achievementPct}%`
+                            : (r.stateCategory === 'active_overdue' ? 'Overdue' : 'On Track');
+                        const bgRow = r.stateCategory === 'achieved' ? '#ecfdf5'
+                            : (r.stateCategory === 'late' || r.stateCategory === 'active_overdue' ? '#fff1f2' : '#ffffff');
+                        return `
+                        <tr style="background-color:${bgRow};">
+                            <td align="center">${idx + 1}</td>
+                            <td><b>${esc(r.noSPP)}</b></td>
+                            <td>${esc(r.noProd)}</td>
+                            <td>${esc(r.product)}</td>
+                            <td align="center">${r.qty}</td>
+                            <td align="center">${esc(r.priority)}</td>
+                            <td>${esc(r.opsText)}</td>
+                            <td align="center">${r.targetHours}</td>
+                            <td align="center">${esc(window.formatWorkingHoursReadable(r.targetHours))}</td>
+                            <td align="center">${r.actualHours !== null ? r.actualHours : '-'}</td>
+                            <td align="center">${r.isDone || r.spp.isLocked ? r.diffHours : '-'}</td>
+                            <td align="center">${esc(r.isShipped ? r.status + ' (Terkirim)' : r.status)}</td>
+                            <td align="center">${kendalaLabel}</td>
+                            <td>${esc(ketGabung)}</td>
+                            <td align="center"><b>${pencapaianVal}</b></td>
+                            <td align="center"><b>${r.isDone ? 'Grade ' + r.grade : r.grade}</b></td>
+                        </tr>`;
+                    }).join('')}
+                </tbody>
+            </table>
+        `;
+
+        const template = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="UTF-8"></head><body>${htmlTable}</body></html>`;
+        const blob = new Blob([template], { type: 'application/vnd.ms-excel;charset=utf-8' });
+        const url = window.URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        const todayTag = new Date().toISOString().slice(0, 10);
+        link.download = `Laporan_Pencapaian_Target_Produksi_Model2_${todayTag}.xls`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        window.URL.revokeObjectURL(url);
     };
 
 </script>
