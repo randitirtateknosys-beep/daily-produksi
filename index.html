@@ -1466,23 +1466,32 @@ onclick="aktifkanNotifikasiManual()">🔔 AKTIFKAN NOTIF</button>
         </div>
 
 <div class="panel" id="panel-ranking">
-            <div class="header-flex" style="margin-bottom: 15px;">
-                <h3 style="margin: 0;">🏆 Dashboard Analisa Produktivitas & KPI Operator (100%)
-                    <span id="ranking-status-badge" class="badge bg-reguler" style="margin-left: 10px; font-size: 10px;">Mode: Top 5</span>
+            <div class="header-flex" style="margin-bottom: 12px;">
+                <h3 style="margin: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                    🏆 Dashboard Analisa Produktivitas &amp; KPI Operator (100%)
+                    <span id="kpi-period-badge" class="badge bg-buffer" style="font-size: 10px;">Periode: Bulan Ini</span>
+                    <span id="ranking-status-badge" class="badge bg-reguler" style="font-size: 10px;">Mode: Top 5</span>
                 </h3>
                 <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-                    <select id="kpi-period-mode" onchange="onKPIPeriodModeChange()" class="local-search" style="min-width: 145px; border-color: var(--emerald-glow); font-weight: bold;">
-                        <option value="bulanan" selected>📅 Bulanan</option>
-                        <option value="harian">📆 Harian</option>
-                        <option value="tahunan">🗓️ Tahunan</option>
+                    <select id="kpi-period-mode" onchange="onKPIPeriodModeChange()" class="local-search" style="min-width: 155px; border-color: var(--warning-glow); font-weight: bold;">
+                        <option value="bulanan" selected>📅 Per Bulan</option>
+                        <option value="harian">📆 Per Tanggal (Harian)</option>
+                        <option value="tahunan">🗓️ Per Tahun</option>
+                        <option value="custom">🗓️ Rentang Tanggal</option>
+                        <option value="all">🌐 Semua Waktu</option>
                     </select>
 
-                    <input type="month" id="kpi-month-picker" onchange="calculateAndRenderRanking()" class="local-search" style="min-width: 150px;">
-                    <input type="date" id="kpi-date-picker" onchange="calculateAndRenderRanking()" class="local-search" style="min-width: 150px; display: none;">
-                    <select id="kpi-year-picker" onchange="calculateAndRenderRanking()" class="local-search" style="min-width: 110px; display: none; font-weight: bold;"></select>
+                    <input type="month" id="kpi-month-picker" onchange="calculateAndRenderRanking()" class="local-search" style="min-width: 150px; border-color: var(--emerald-glow); font-weight: bold;">
+                    <input type="date" id="kpi-date-picker" onchange="calculateAndRenderRanking()" class="local-search" style="min-width: 150px; border-color: var(--emerald-glow); font-weight: bold; display: none;">
+                    <select id="kpi-year-picker" onchange="calculateAndRenderRanking()" class="local-search" style="min-width: 115px; border-color: var(--emerald-glow); font-weight: bold; display: none;"></select>
+                    <div id="kpi-custom-range" style="display: none; align-items: center; gap: 6px; flex-wrap: wrap;">
+                        <input type="date" id="kpi-start-date" onchange="calculateAndRenderRanking()" class="local-search" style="min-width: 135px;">
+                        <span style="color: var(--text-muted); font-size: 12px; font-weight: bold;">s/d</span>
+                        <input type="date" id="kpi-end-date" onchange="calculateAndRenderRanking()" class="local-search" style="min-width: 135px;">
+                    </div>
 
                     <select id="kpi-chart-operator-filter" onchange="calculateAndRenderRanking()" class="local-search" style="min-width: 185px; border-color: var(--blue-glow); font-weight: bold;">
-                        <option value="team_top3" selected>📈 Grafik: Rata-Rata Divisi & Top</option>
+                        <option value="team_top3" selected>📈 Grafik: Rata-Rata Divisi &amp; Top</option>
                         <option value="all_ops">👥 Grafik: Semua Operator Divisi</option>
                     </select>
 
@@ -1490,24 +1499,42 @@ onclick="aktifkanNotifikasiManual()">🔔 AKTIFKAN NOTIF</button>
                 </div>
             </div>
 
-            <!-- Pilihan Fokus 3 Divisi untuk 4 Kartu Ringkasan & Grafik Tren Naik/Turun -->
+            <!-- Baris Pencarian, Filter Grade & Export Gabungan (Sama dengan Pencapaian Target Produksi) -->
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom: 15px; padding-bottom: 12px; border-bottom: 1px dashed rgba(234, 179, 8, 0.35);">
+                <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; flex:1;">
+                    <input type="text" id="search-kpi-operator" class="local-search" placeholder="Cari Nama Operator / Penyebab / Saran..." onkeyup="calculateAndRenderRanking()">
+                    <select id="filter-grade-kpi" class="local-search" style="min-width: 175px; border-color: var(--warning-glow); font-weight: bold;" onchange="calculateAndRenderRanking()">
+                        <option value="all" selected>📋 Semua Grade KPI</option>
+                        <option value="A">🟢 Grade A (≥ 90%)</option>
+                        <option value="B">🔵 Grade B (80% – 89.9%)</option>
+                        <option value="C">🟡 Grade C (70% – 79.9%)</option>
+                        <option value="D">🔴 Grade D (&lt; 70% • Evaluasi)</option>
+                    </select>
+                </div>
+                <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                    <button type="button" class="btn-export" onclick="exportDivisionKPIToExcel('all')" title="Unduh Excel lengkap seluruh 3 divisi + analisa penyebab &amp; saran perbaikan">📥 Export Semua Divisi (Excel)</button>
+                    <button type="button" class="btn-export" style="background: linear-gradient(135deg, #d97706, #f59e0b); color: #fff; border: none;" onclick="printDivisionKPIPDF('all')" title="Cetak PDF lengkap seluruh 3 divisi + saran perbaikan">🖨️ Cetak Semua (PDF)</button>
+                </div>
+            </div>
+
+            <!-- Pilihan Fokus 3 Divisi untuk 4 Kartu Ringkasan, Analisa & Grafik Tren Naik/Turun -->
             <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom: 16px;">
                 <button type="button" id="btn-kpi-div-elektrikal" onclick="setActiveKPIDivision('elektrikal')" class="btn-action-trigger" style="flex:1; min-width:200px; padding:10px 14px; background:linear-gradient(135deg,#0284c7,#38bdf8); color:#fff; border:1px solid var(--blue-glow); font-size:12px;">
-                    ⚡ Grafik: Divisi Elektrikal (4 Ops)
+                    ⚡ Fokus: Divisi Elektrikal (4 Ops)
                 </button>
                 <button type="button" id="btn-kpi-div-plumbing" onclick="setActiveKPIDivision('plumbing')" class="btn-action-trigger" style="flex:1; min-width:200px; padding:10px 14px; background:rgba(30,41,59,0.6); color:#e2e8f0; border:1px solid #334155; font-size:12px;">
-                    🔧 Grafik: Divisi Plumbing (Budi & Arliston)
+                    🔧 Fokus: Divisi Plumbing (Budi &amp; Arliston)
                 </button>
                 <button type="button" id="btn-kpi-div-welding" onclick="setActiveKPIDivision('welding')" class="btn-action-trigger" style="flex:1; min-width:200px; padding:10px 14px; background:rgba(30,41,59,0.6); color:#e2e8f0; border:1px solid #334155; font-size:12px;">
-                    🔥 Grafik: Welding & Painting (Ngatiyo & Khairuddin)
+                    🔥 Fokus: Welding &amp; Painting (Ngatiyo &amp; Khairuddin)
                 </button>
             </div>
 
             <!-- 4 Kartu Ringkasan KPI & Indikator Naik/Turun (Mengikuti Divisi Terpilih) -->
-            <div class="chart-kpi-strip" style="margin-bottom: 18px;">
+            <div class="chart-kpi-strip" style="margin-bottom: 14px;">
                 <div class="chart-kpi-card" style="border-left-color: var(--emerald-glow);">
                     <span id="kpi-avg-label">📊 Rata-Rata KPI Divisi</span>
-                    <strong id="kpi-avg-team">0%</strong>
+                    <strong id="kpi-avg-team" style="font-size: 20px;">0%</strong>
                     <small id="kpi-avg-grade">Belum ada data</small>
                 </div>
                 <div class="chart-kpi-card" style="border-left-color: var(--warning-glow);">
@@ -1521,10 +1548,34 @@ onclick="aktifkanNotifikasiManual()">🔔 AKTIFKAN NOTIF</button>
                     <small id="kpi-trend-sub">Perbandingan otomatis</small>
                 </div>
                 <div class="chart-kpi-card" style="border-left-color: var(--purple-glow);">
-                    <span>🎯 Target & Output Divisi</span>
+                    <span>🎯 Target &amp; Output Divisi</span>
                     <strong id="kpi-target-info">120 Jam / Bln</strong>
                     <small id="kpi-spp-count">0 SPP Selesai</small>
                 </div>
+            </div>
+
+            <!-- Progress Bar Divisi + Aturan Adil (Sinkron dengan Pencapaian Target Produksi) -->
+            <div style="margin-bottom: 14px; padding: 10px 14px; background: rgba(234, 179, 8, 0.08); border: 1px dashed rgba(234, 179, 8, 0.4); border-radius: 8px;">
+                <div style="display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 800; color: var(--text-muted); margin-bottom: 6px; flex-wrap: wrap; gap: 6px;">
+                    <span id="kpi-div-bar-title">📊 Indeks KPI Divisi (OTD 40% + Output 30% + Disiplin 15% + QC 15%)</span>
+                    <span id="kpi-div-bar-label" style="color: var(--emerald-glow);">0%</span>
+                </div>
+                <div style="width: 100%; height: 9px; background: rgba(0,0,0,0.45); border-radius: 5px; overflow: hidden; border: 1px solid var(--panel-border); margin-bottom: 8px;">
+                    <div id="kpi-div-progress-bar" style="height: 100%; width: 0%; background: linear-gradient(90deg, var(--blue-glow), var(--emerald-glow)); transition: width 0.7s ease-in-out;"></div>
+                </div>
+                <div style="font-size: 11px; color: var(--text-muted); line-height: 1.5;">
+                    ⚖️ <b style="color: var(--emerald-glow);">Aturan Adil KPI Operator (Sinkron Target Produksi):</b>
+                    (1) <b>OTD 40%</b> berbobot jam standar &amp; proporsional jika telat (min. 40%);
+                    (2) <b>Output 30%</b> dibagi adil per man-hour tim &amp; mendukung prorata cuti/sakit;
+                    (3) <b>Disiplin 15%</b> bebas penalti untuk kendala eksternal (material/gudang/revisi/PLN);
+                    (4) <b>QC 15%</b> sesuai hasil pemeriksaan kualitas.
+                </div>
+            </div>
+
+            <!-- Kotak Analisa Otomatis: Kenapa Rata-Rata KPI Divisi Menjadi XX% + Saran Perbaikan Divisi -->
+            <div id="kpi-division-reason-box" style="margin-bottom: 18px; padding: 12px 15px; background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(56, 189, 248, 0.35); border-left: 4px solid var(--blue-glow); border-radius: 8px; font-size: 12px; line-height: 1.6;">
+                <div style="font-weight: 800; color: var(--blue-glow); margin-bottom: 4px;">🔎 Analisa Penyebab Nilai KPI &amp; Saran Perbaikan Divisi:</div>
+                <div style="color: var(--text-muted);">Memuat analisa otomatis...</div>
             </div>
 
             <!-- Grafik Progres KPI Naik / Turun -->
@@ -1549,23 +1600,24 @@ onclick="aktifkanNotifikasiManual()">🔔 AKTIFKAN NOTIF</button>
                         ⚡ Kategori 1: Divisi Elektrikal (Ramadan, Dhema, Rizki, Suhendra)
                     </h4>
                     <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                        <button type="button" class="btn-export" onclick="exportTableToCSV('operator-ranking-table', 'KPI_Divisi_Elektrikal.csv')">📥 Export Excel</button>
-                        <button type="button" class="btn-export" style="background: linear-gradient(135deg, #0284c7, #38bdf8); color: #fff; border: none;" onclick="printPDF('operator-ranking-table', 'Laporan KPI Divisi Elektrikal (100%)')">🖨️ Cetak PDF</button>
+                        <button type="button" class="btn-export" onclick="exportDivisionKPIToExcel('elektrikal')">📥 Export Excel (Semua)</button>
+                        <button type="button" class="btn-export" style="background: linear-gradient(135deg, #0284c7, #38bdf8); color: #fff; border: none;" onclick="printDivisionKPIPDF('elektrikal')">🖨️ Cetak PDF (Semua)</button>
                     </div>
                 </div>
                 <div class="table-container">
                     <table id="operator-ranking-table">
                         <thead>
                             <tr id="operator-ranking-head">
-                                <th style="width: 100px;">Rank</th>
+                                <th style="width: 90px;">Rank</th>
                                 <th>Nama Operator</th>
                                 <th>OTD (40%)</th>
                                 <th>Output (30%)</th>
                                 <th>Disiplin (15%)</th>
                                 <th>QC (15%)</th>
-                                <th>Total Poin</th>
-                                <th style="min-width: 150px;">Nilai KPI (%)</th>
-                                <th>Grade & Status</th>
+                                <th style="min-width: 145px;">Nilai KPI (%)</th>
+                                <th>Grade</th>
+                                <th style="min-width: 240px;">🔎 Keterangan Penyebab Nilai</th>
+                                <th style="min-width: 240px;">💡 Saran Perbaikan Operator</th>
                             </tr>
                         </thead>
                         <tbody id="operator-ranking-body"></tbody>
@@ -1583,23 +1635,24 @@ onclick="aktifkanNotifikasiManual()">🔔 AKTIFKAN NOTIF</button>
                         🔧 Kategori 2: Divisi Plumbing (Perbandingan Khusus Budi vs Arliston)
                     </h4>
                     <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                        <button type="button" class="btn-export" style="background: rgba(45, 212, 191, 0.15); color: #2dd4bf; border-color: #5eead4;" onclick="exportTableToCSV('operator-ranking-plumbing-table', 'KPI_Divisi_Plumbing.csv')">📥 Export Excel</button>
-                        <button type="button" class="btn-export" style="background: linear-gradient(135deg, #0d9488, #2dd4bf); color: #fff; border: none;" onclick="printPDF('operator-ranking-plumbing-table', 'Laporan KPI Divisi Plumbing (100%)')">🖨️ Cetak PDF</button>
+                        <button type="button" class="btn-export" style="background: rgba(45, 212, 191, 0.15); color: #0f766e; border-color: #5eead4;" onclick="exportDivisionKPIToExcel('plumbing')">📥 Export Excel (Semua)</button>
+                        <button type="button" class="btn-export" style="background: linear-gradient(135deg, #0d9488, #2dd4bf); color: #fff; border: none;" onclick="printDivisionKPIPDF('plumbing')">🖨️ Cetak PDF (Semua)</button>
                     </div>
                 </div>
                 <div class="table-container">
                     <table id="operator-ranking-plumbing-table">
                         <thead>
                             <tr id="operator-ranking-plumbing-head">
-                                <th style="width: 100px;">Rank</th>
+                                <th style="width: 90px;">Rank</th>
                                 <th>Nama Operator</th>
                                 <th>OTD (40%)</th>
                                 <th>Output (30%)</th>
                                 <th>Disiplin (15%)</th>
                                 <th>QC (15%)</th>
-                                <th>Total Poin</th>
-                                <th style="min-width: 150px;">Nilai KPI (%)</th>
-                                <th>Grade & Status</th>
+                                <th style="min-width: 145px;">Nilai KPI (%)</th>
+                                <th>Grade</th>
+                                <th style="min-width: 240px;">🔎 Keterangan Penyebab Nilai</th>
+                                <th style="min-width: 240px;">💡 Saran Perbaikan Operator</th>
                             </tr>
                         </thead>
                         <tbody id="operator-ranking-plumbing-body"></tbody>
@@ -1611,26 +1664,27 @@ onclick="aktifkanNotifikasiManual()">🔔 AKTIFKAN NOTIF</button>
             <div>
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px dashed rgba(249,115,22,0.45);">
                     <h4 style="margin:0; color:#fb923c; font-size:14px; text-transform:uppercase;">
-                        🔥 Kategori 3: Divisi Welding & Painting (Perbandingan Khusus Ngatiyo vs Khairuddin)
+                        🔥 Kategori 3: Divisi Welding &amp; Painting (Perbandingan Khusus Ngatiyo vs Khairuddin)
                     </h4>
                     <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                        <button type="button" class="btn-export" style="background: rgba(234, 88, 12, 0.15); color: #f97316; border-color: #fb923c;" onclick="exportTableToCSV('operator-ranking-welding-table', 'KPI_Divisi_Welding_Painting.csv')">📥 Export Excel</button>
-                        <button type="button" class="btn-export" style="background: linear-gradient(135deg, #ea580c, #f59e0b); color: #fff; border: none;" onclick="printPDF('operator-ranking-welding-table', 'Laporan KPI Divisi Welding & Painting (100%)')">🖨️ Cetak PDF</button>
+                        <button type="button" class="btn-export" style="background: rgba(234, 88, 12, 0.15); color: #c2410c; border-color: #fb923c;" onclick="exportDivisionKPIToExcel('welding')">📥 Export Excel (Semua)</button>
+                        <button type="button" class="btn-export" style="background: linear-gradient(135deg, #ea580c, #f59e0b); color: #fff; border: none;" onclick="printDivisionKPIPDF('welding')">🖨️ Cetak PDF (Semua)</button>
                     </div>
                 </div>
                 <div class="table-container">
                     <table id="operator-ranking-welding-table">
                         <thead>
                             <tr id="operator-ranking-welding-head">
-                                <th style="width: 100px;">Rank</th>
+                                <th style="width: 90px;">Rank</th>
                                 <th>Nama Operator</th>
                                 <th>OTD (40%)</th>
                                 <th>Output (30%)</th>
                                 <th>Disiplin (15%)</th>
                                 <th>QC (15%)</th>
-                                <th>Total Poin</th>
-                                <th style="min-width: 150px;">Nilai KPI (%)</th>
-                                <th>Grade & Status</th>
+                                <th style="min-width: 145px;">Nilai KPI (%)</th>
+                                <th>Grade</th>
+                                <th style="min-width: 240px;">🔎 Keterangan Penyebab Nilai</th>
+                                <th style="min-width: 240px;">💡 Saran Perbaikan Operator</th>
                             </tr>
                         </thead>
                         <tbody id="operator-ranking-welding-body"></tbody>
@@ -2724,8 +2778,9 @@ window.databaseKPIAdjustments = {};
         window.databaseTargetProdAdj = {};
         db.ref('targetProdAdjustments').on('value', snap => {
             window.databaseTargetProdAdj = snap.val() || {};
-            if (window.currentUserRole !== "Guest" && typeof window.renderProductionTargetTable === 'function') {
-                window.renderProductionTargetTable();
+            if (window.currentUserRole !== "Guest") {
+                if (typeof window.renderProductionTargetTable === 'function') window.renderProductionTargetTable();
+                if (typeof window.calculateAndRenderRanking === 'function') window.calculateAndRenderRanking();
             }
         });
 
@@ -6177,10 +6232,14 @@ window.toggleOperatorRankingView = function() {
         const monthEl = document.getElementById('kpi-month-picker');
         const dateEl = document.getElementById('kpi-date-picker');
         const yearEl = document.getElementById('kpi-year-picker');
+        const startEl = document.getElementById('kpi-start-date');
+        const endEl = document.getElementById('kpi-end-date');
         const opFilterEl = document.getElementById('kpi-chart-operator-filter');
 
         if (monthEl && !monthEl.value) monthEl.value = `${yyyy}-${mm}`;
         if (dateEl && !dateEl.value) dateEl.value = `${yyyy}-${mm}-${dd}`;
+        if (startEl && !startEl.value) startEl.value = `${yyyy}-${mm}-01`;
+        if (endEl && !endEl.value) endEl.value = `${yyyy}-${mm}-${dd}`;
 
         if (yearEl) {
             const savedYear = yearEl.value;
@@ -6230,10 +6289,12 @@ window.toggleOperatorRankingView = function() {
         const monthEl = document.getElementById('kpi-month-picker');
         const dateEl = document.getElementById('kpi-date-picker');
         const yearEl = document.getElementById('kpi-year-picker');
+        const customEl = document.getElementById('kpi-custom-range');
 
         if (monthEl) monthEl.style.display = (mode === 'bulanan') ? 'inline-block' : 'none';
         if (dateEl) dateEl.style.display = (mode === 'harian') ? 'inline-block' : 'none';
         if (yearEl) yearEl.style.display = (mode === 'tahunan') ? 'inline-block' : 'none';
+        if (customEl) customEl.style.display = (mode === 'custom') ? 'flex' : 'none';
 
         window.calculateAndRenderRanking();
     };
@@ -6246,10 +6307,13 @@ window.toggleOperatorRankingView = function() {
             return adjDB[periodKey][safeOp];
         }
 
-        if (mode === 'tahunan') {
+        if (mode === 'tahunan' || mode === 'all') {
             let sumQC = 0, sumDis = 0, countMonths = 0;
             Object.keys(adjDB).forEach(k => {
-                if (k.startsWith(periodKey + '-') && k.length === 7 && adjDB[k][safeOp]) {
+                const matchKey = (mode === 'all')
+                    ? (k.length === 7 && k.includes('-'))
+                    : (k.startsWith(periodKey + '-') && k.length === 7);
+                if (matchKey && adjDB[k][safeOp]) {
                     sumQC += parseFloat(adjDB[k][safeOp].potonganQC) || 0;
                     sumDis += parseFloat(adjDB[k][safeOp].potonganDisiplin) || 0;
                     countMonths++;
@@ -6266,18 +6330,35 @@ window.toggleOperatorRankingView = function() {
         return {};
     };
 
-    // Mesin hitung KPI 100% untuk rentang waktu [startMs, endMs] terpisah 3 divisi
+    // Helper: Deteksi apakah kendala log termasuk Eksternal (sinkron dengan Pencapaian Target Produksi)
+    window.isExternalKPIBottleneck = function(sppNo, reasonText) {
+        const adjDB = window.databaseTargetProdAdj || {};
+        const safeKey = window.safeKPIKey ? window.safeKPIKey(sppNo) : String(sppNo || '').trim().replace(/[.#$\[\]\/]/g, '_');
+        if (adjDB[safeKey]) {
+            if (adjDB[safeKey].bottleneckOverride === 'eksternal') return true;
+            if (adjDB[safeKey].bottleneckOverride === 'internal') return false;
+        }
+        if (typeof window.detectExternalBottleneckText === 'function') {
+            return window.detectExternalBottleneckText(reasonText);
+        }
+        return false;
+    };
+
+    // Mesin hitung KPI 100% Fair Edition (Sinkron Pencapaian Target Produksi) + Keterangan Penyebab & Saran Perbaikan
     window.computeOperatorKPIForRange = function(startMs, endMs, targetHoursDefault, periodKey, mode) {
         const allSPP = window.databaseMasterSPP || [];
         const allLogs = window.databaseLogOperator || [];
+        const isAllTime = (mode === 'all' || startMs === null || endMs === null);
 
-        const logsInRange = allLogs.filter(l =>
-            l.timestampMs >= startMs && l.timestampMs <= endMs &&
-            l.operator && !l.operator.toLowerCase().includes('dev')
-        );
+        const logsInRange = allLogs.filter(l => {
+            if (!l.operator || l.operator.toLowerCase().includes('dev')) return false;
+            if (isAllTime) return true;
+            return l.timestampMs >= startMs && l.timestampMs <= endMs;
+        });
 
         const completedSPPInRange = allSPP.filter(spp => {
             if (!['Selesai', 'Selesai Awal', 'Telat Selesai'].includes(spp.status)) return false;
+            if (isAllTime) return true;
             const finishMs = spp.lastInputTimeMs || spp.rawTimestampMs;
             return finishMs >= startMs && finishMs <= endMs;
         });
@@ -6298,11 +6379,16 @@ window.toggleOperatorRankingView = function() {
                 opStats[name] = {
                     nama: name,
                     division: window.getOperatorDivision(name),
-                    otdScores: [],
+                    weightedOtdNum: 0,
+                    weightedOtdDen: 0,
+                    achieved100Count: 0,
+                    lateDetails: [],
                     jamKontribusi: 0,
                     sppSelesai: 0,
                     sppMissingNoProd: new Set(),
-                    takeoverCount: 0,
+                    takeoverInternalCount: 0,
+                    takeoverInternalSPPs: [],
+                    externalExemptCount: 0,
                     logCount: 0,
                     legacyXP: 0
                 };
@@ -6314,7 +6400,17 @@ window.toggleOperatorRankingView = function() {
             const st = ensureOp(log.operator);
             st.logCount++;
             st.legacyXP += (log.processPoints || 0);
-            if (log.status === 'Takeover') st.takeoverCount++;
+
+            if (log.status === 'Takeover') {
+                if (window.isExternalKPIBottleneck(log.noSPP, log.reason)) {
+                    st.externalExemptCount++;
+                } else {
+                    st.takeoverInternalCount++;
+                    if (log.noSPP && !st.takeoverInternalSPPs.includes(log.noSPP)) {
+                        st.takeoverInternalSPPs.push(log.noSPP);
+                    }
+                }
+            }
 
             const validNoProd = typeof window.isValidNoProd === 'function'
                 ? window.isValidNoProd(log.noProd)
@@ -6334,26 +6430,50 @@ window.toggleOperatorRankingView = function() {
             if (validLogs.length === 0) return;
 
             const involvedOps = [...new Set(validLogs.map(l => l.operator))];
-            let msTerlambat = 0;
-            validLogs.forEach(l => {
-                if (l.msTerlambat !== undefined && Math.abs(l.msTerlambat) > Math.abs(msTerlambat)) {
-                    msTerlambat = l.msTerlambat;
-                }
-            });
-
-            let sppOtdScore = 100;
-            if (spp.status === 'Selesai Awal' && msTerlambat < 0) {
-                const jamAwal = Math.floor(Math.abs(msTerlambat) / 3600000);
-                sppOtdScore = 100 + Math.min(jamAwal * 5, 10);
-            } else if (spp.status === 'Telat Selesai' && msTerlambat > 0) {
-                const jamTelat = Math.floor(msTerlambat / 3600000);
-                sppOtdScore = Math.max(40, 100 - (10 + jamTelat * 5));
-            }
-
             const dict = PRODUCT_DICTIONARY[spp.product];
             const targetOps = dict ? dict.ops : 1;
-            const targetHours = dict ? dict.hours : (parseFloat(spp.splTargetHours) || 8);
+            let targetHours = dict ? dict.hours : (parseFloat(spp.splTargetHours) || 8);
+            if (!dict && !(parseFloat(spp.splTargetHours) > 0) && spp.isLocked && spp.startTimeObjectMs && spp.deadlineRawObjectMs) {
+                const diffT = Math.abs(window.getWorkingTimeDiff(spp.startTimeObjectMs, spp.deadlineRawObjectMs)) / 3600000;
+                targetHours = Math.max(1, Math.round(diffT * 10) / 10);
+            }
             const qty = parseInt(spp.qty) || 1;
+            const weightHours = Math.max(1, targetHours * qty);
+
+            // Hitung OTD Proporsional Berbobot Jam Standar (SAMA PERSIS dengan Pencapaian Target Produksi!)
+            let diffHours = 0;
+            let actualHours = targetHours;
+            if (spp.isLocked && spp.deadlineRawObjectMs && spp.lastInputTimeMs) {
+                const diffMs = window.getWorkingTimeDiff(spp.lastInputTimeMs, spp.deadlineRawObjectMs);
+                diffHours = Math.round((diffMs / 3600000) * 10) / 10;
+                actualHours = Math.max(0.5, Math.round((targetHours - diffHours) * 10) / 10);
+            } else {
+                let msTerlambat = 0;
+                validLogs.forEach(l => {
+                    if (l.msTerlambat !== undefined && Math.abs(l.msTerlambat) > Math.abs(msTerlambat)) {
+                        msTerlambat = l.msTerlambat;
+                    }
+                });
+                if (spp.status === 'Telat Selesai') {
+                    const lateH = msTerlambat > 0 ? Math.max(1, Math.round((msTerlambat / 3600000) * 10) / 10) : Math.max(1, Math.round(targetHours * 0.25 * 10) / 10);
+                    diffHours = -lateH;
+                    actualHours = Math.round((targetHours + lateH) * 10) / 10;
+                } else {
+                    diffHours = (spp.status === 'Selesai Awal' && msTerlambat < 0) ? Math.max(0.5, Math.round((Math.abs(msTerlambat) / 3600000) * 10) / 10) : 0;
+                    actualHours = Math.max(0.5, Math.round((targetHours - diffHours) * 10) / 10);
+                }
+            }
+
+            let sppOtdPct = 100;
+            let isLateSPP = false;
+            if (spp.status !== 'Telat Selesai' && diffHours >= -0.05) {
+                sppOtdPct = 100;
+            } else {
+                isLateSPP = true;
+                const rawPct = actualHours > 0 ? (targetHours / actualHours) * 100 : 40;
+                sppOtdPct = Math.round(Math.max(40, Math.min(99.9, rawPct)) * 10) / 10;
+            }
+
             const totalManHours = targetHours * targetOps * qty;
             const shareJamPerOp = totalManHours / involvedOps.length;
 
@@ -6362,7 +6482,20 @@ window.toggleOperatorRankingView = function() {
 
             involvedOps.forEach(op => {
                 const st = ensureOp(op);
-                st.otdScores.push(sppOtdScore);
+                st.weightedOtdNum += sppOtdPct * weightHours;
+                st.weightedOtdDen += weightHours;
+                if (!isLateSPP) {
+                    st.achieved100Count++;
+                } else {
+                    st.lateDetails.push({
+                        noSPP: spp.no,
+                        product: spp.product,
+                        pct: sppOtdPct,
+                        lateHrs: Math.round(Math.abs(diffHours) * 10) / 10,
+                        targetHours,
+                        actualHours
+                    });
+                }
                 st.jamKontribusi += shareJamPerOp;
                 st.sppSelesai++;
                 sppCountByDiv[st.division].add(sppKey);
@@ -6373,33 +6506,144 @@ window.toggleOperatorRankingView = function() {
         const results = Object.values(opStats).map(st => {
             const adj = window.getKPIPeriodAdjustment(periodKey, st.nama, mode);
 
-            let avgOtdPct = 0;
-            if (st.otdScores.length > 0) {
-                const sumOtd = st.otdScores.reduce((a, b) => a + b, 0);
-                avgOtdPct = Math.min(100, sumOtd / st.otdScores.length);
-            }
-            const poinOTD = Math.round(((avgOtdPct / 100) * 40) * 10) / 10;
+            // 1. OTD (Maks 40 Poin) — Berbobot jam standar & proporsional
+            const avgOtdPct = st.weightedOtdDen > 0 ? Math.min(100, st.weightedOtdNum / st.weightedOtdDen) : 0;
+            const poinOTD = st.sppSelesai > 0 ? Math.round(((avgOtdPct / 100) * 40) * 10) / 10 : 0;
+            const otdLoss = Math.round(Math.max(0, 40 - poinOTD) * 10) / 10;
 
+            // 2. Output Jam Kerja (Maks 30 Poin)
             const targetJamOp = (adj.customTargetHours && parseFloat(adj.customTargetHours) > 0)
                 ? parseFloat(adj.customTargetHours)
                 : Math.max(1, targetHoursDefault);
-            const outputRatio = Math.min(1, st.jamKontribusi / targetJamOp);
+            const jamKontribusiR = Math.round(st.jamKontribusi * 10) / 10;
+            const targetJamOpR = Math.round(targetJamOp * 10) / 10;
+            const outputRatio = Math.min(1, jamKontribusiR / targetJamOpR);
             const poinOutput = Math.round((outputRatio * 30) * 10) / 10;
+            const outputLoss = Math.round(Math.max(0, 30 - poinOutput) * 10) / 10;
+            const kurangJam = Math.round(Math.max(0, targetJamOpR - jamKontribusiR) * 10) / 10;
 
+            // 3. Disiplin & Kelancaran Kerja (Maks 15 Poin) — Kendala eksternal bebas penalti
             const autoPotMissing = Math.min(4, st.sppMissingNoProd.size * 1);
-            const autoPotTakeover = Math.min(6, st.takeoverCount * 2);
+            const autoPotTakeover = Math.min(6, st.takeoverInternalCount * 2);
             const manualPotDis = parseFloat(adj.potonganDisiplin) || 0;
             const poinDisiplin = Math.round(Math.max(0, 15 - autoPotMissing - autoPotTakeover - manualPotDis) * 10) / 10;
+            const disiplinLoss = Math.round(Math.max(0, 15 - poinDisiplin) * 10) / 10;
 
+            // 4. Kualitas / QC (Maks 15 Poin)
             const manualPotQC = parseFloat(adj.potonganQC) || 0;
             const poinQC = Math.round(Math.max(0, 15 - manualPotQC) * 10) / 10;
+            const qcLoss = Math.round(Math.max(0, 15 - poinQC) * 10) / 10;
 
             const totalPoin = Math.round(Math.min(100, poinOTD + poinOutput + poinDisiplin + poinQC) * 10) / 10;
+            const totalLoss = Math.round(Math.max(0, 100 - totalPoin) * 10) / 10;
 
             let grade = 'D', statusText = 'Butuh Bimbingan / Evaluasi', color = '#f43f5e';
             if (totalPoin >= 90) { grade = 'A'; statusText = 'Elite Master (Sangat Efisien)'; color = '#10b981'; }
             else if (totalPoin >= 80) { grade = 'B'; statusText = 'Super Efisien (Capai Target)'; color = '#38bdf8'; }
             else if (totalPoin >= 70) { grade = 'C'; statusText = 'Stabil (Perlu Peningkatan)'; color = '#fbbf24'; }
+
+            // === BANGUN KETERANGAN PENYEBAB NILAI & SARAN PERBAIKAN PER OPERATOR ===
+            const reasonBullets = [];
+            const adviceCandidates = []; // { priorityLoss, text }
+
+            if (otdLoss > 0) {
+                if (st.sppSelesai === 0) {
+                    reasonBullets.push({
+                        pilar: 'OTD',
+                        loss: otdLoss,
+                        text: `Belum ada SPP selesai tercatat pada periode ini (baru ${st.logCount} log aktivitas berjalan).`
+                    });
+                    adviceCandidates.push({
+                        loss: otdLoss,
+                        text: `Pastikan pekerjaan berjalan ditutup dengan status Selesai tepat waktu agar poin OTD (40%) masuk.`
+                    });
+                } else {
+                    const topLate = st.lateDetails.slice(0, 3).map(d => `${d.noSPP} (${d.pct}%, telat ${d.lateHrs}j)`).join(', ');
+                    const moreL = st.lateDetails.length > 3 ? ` +${st.lateDetails.length - 3} SPP lain` : '';
+                    reasonBullets.push({
+                        pilar: 'OTD',
+                        loss: otdLoss,
+                        text: `${st.lateDetails.length}/${st.sppSelesai} SPP telat (OTD berbobot ${Math.round(avgOtdPct * 10) / 10}%): ${topLate}${moreL}.`
+                    });
+                    const worstSPP = st.lateDetails.slice().sort((a, b) => b.lateHrs - a.lateHrs)[0];
+                    adviceCandidates.push({
+                        loss: otdLoss,
+                        text: `Perkuat manajemen waktu terutama pada unit sejenis ${worstSPP ? worstSPP.noSPP : 'berdurasi panjang'}; laporkan hambatan sebelum sisa waktu < 2 jam.`
+                    });
+                }
+            }
+
+            if (outputLoss > 0) {
+                const pctOut = Math.round((outputRatio * 100) * 10) / 10;
+                reasonBullets.push({
+                    pilar: 'Output',
+                    loss: outputLoss,
+                    text: `Kontribusi ${jamKontribusiR}/${targetJamOpR} jam (${pctOut}%, kurang ${kurangJam} jam dari target).`
+                });
+                adviceCandidates.push({
+                    loss: outputLoss,
+                    text: `Tingkatkan beban/kecepatan output sebesar +${kurangJam} jam kerja (atau ajukan prorata jam ke Admin jika ada cuti/sakit/tugas luar).`
+                });
+            }
+
+            if (disiplinLoss > 0) {
+                const subDis = [];
+                if (autoPotMissing > 0) subDis.push(`${st.sppMissingNoProd.size} SPP tanpa No. Prod (-${autoPotMissing}p)`);
+                if (autoPotTakeover > 0) subDis.push(`${st.takeoverInternalCount}x Takeover internal (-${autoPotTakeover}p)`);
+                if (manualPotDis > 0) subDis.push(`Catatan disiplin manual (-${manualPotDis}p)`);
+                reasonBullets.push({
+                    pilar: 'Disiplin',
+                    loss: disiplinLoss,
+                    text: subDis.join('; ') + '.'
+                });
+
+                if (autoPotMissing > 0) {
+                    adviceCandidates.push({
+                        loss: autoPotMissing + 0.5,
+                        text: `Selalu input No. Produksi sejak laporan awal pekerjaan agar tidak terkena potongan disiplin (-1 poin/SPP).`
+                    });
+                }
+                if (autoPotTakeover > 0) {
+                    adviceCandidates.push({
+                        loss: autoPotTakeover + 0.5,
+                        text: `Kurangi Takeover internal (${st.takeoverInternalSPPs.slice(0, 2).join(', ')}); koordinasikan pembagian tugas & kesiapan alat di awal shift.`
+                    });
+                }
+                if (manualPotDis > 0) {
+                    adviceCandidates.push({
+                        loss: manualPotDis,
+                        text: `Jaga konsistensi update progres & closing laporan harian sebelum jam pulang kerja.`
+                    });
+                }
+            }
+
+            if (qcLoss > 0) {
+                reasonBullets.push({
+                    pilar: 'QC',
+                    loss: qcLoss,
+                    text: `Potongan kualitas/rework QC sebesar -${manualPotQC} poin${adj.catatan ? ' (' + adj.catatan + ')' : ''}.`
+                });
+                adviceCandidates.push({
+                    loss: qcLoss + 1,
+                    text: `Terapkan self-check / checklist QC mandiri sebelum tahap Running Test & Packing agar rework nol (0 temuan).`
+                });
+            }
+
+            // Urutkan saran berdasarkan pengurangan poin terbesar (maks 3 saran paling berdampak)
+            adviceCandidates.sort((a, b) => b.loss - a.loss);
+            let adviceList = adviceCandidates.slice(0, 3).map(a => a.text);
+
+            if (adviceList.length === 0) {
+                adviceList = [`Pertahankan konsistensi ketepatan waktu, output, disiplin & kualitas 0 defect; siap menjadi mentor/teladan divisi.`];
+            } else if (totalPoin >= 90 && adviceList.length === 1) {
+                adviceList.push(`Performa sudah Grade A — pertahankan ritme kerja dan bantu rekan satu divisi jika kapasitas memungkinkan.`);
+            }
+
+            const reasonPlainText = (totalLoss <= 0.05)
+                ? `Sempurna 100%: Semua ${st.sppSelesai} SPP tepat waktu/awal, target ${targetJamOpR} jam tercapai, disiplin & QC 0 temuan.`
+                : `Berkurang -${totalLoss}% dari 100%: ` + reasonBullets.map(b => `[-${b.loss}p ${b.pilar}] ${b.text}`).join(' | ');
+
+            const advicePlainText = adviceList.map((a, idx) => `${idx + 1}. ${a}`).join(' ');
 
             return {
                 nama: st.nama,
@@ -6408,16 +6652,30 @@ window.toggleOperatorRankingView = function() {
                 poinOutput,
                 poinDisiplin,
                 poinQC,
+                otdLoss,
+                outputLoss,
+                disiplinLoss,
+                qcLoss,
+                totalLoss,
+                avgOtdPct: Math.round(avgOtdPct * 10) / 10,
+                achieved100Count: st.achieved100Count,
+                lateCount: st.lateDetails.length,
+                externalExemptCount: st.externalExemptCount,
                 totalPoin,
                 persenKPI: totalPoin,
-                jamKontribusi: Math.round(st.jamKontribusi * 10) / 10,
-                targetJamOp: Math.round(targetJamOp * 10) / 10,
+                jamKontribusi: jamKontribusiR,
+                targetJamOp: targetJamOpR,
+                kurangJam,
                 sppSelesai: st.sppSelesai,
                 legacyXP: st.legacyXP,
                 grade,
                 statusText,
                 color,
-                catatan: adj.catatan || ''
+                catatan: adj.catatan || '',
+                reasonBullets,
+                reasonPlainText,
+                adviceList,
+                advicePlainText
             };
         });
 
@@ -6436,6 +6694,74 @@ window.toggleOperatorRankingView = function() {
             ? Math.round((arr.reduce((s, r) => s + r.totalPoin, 0) / arr.length) * 10) / 10
             : 0;
 
+        const buildDivisionDiagnosis = (arr, avgVal) => {
+            if (!arr || arr.length === 0) {
+                return {
+                    hasData: false,
+                    totalLoss: 0,
+                    avgOtd: 0, avgOut: 0, avgDis: 0, avgQc: 0,
+                    bullets: [],
+                    topAdvice: 'Belum ada aktivitas operator pada periode ini.',
+                    formulaText: 'Menunggu data aktivitas operator'
+                };
+            }
+            const avgOtd = Math.round((arr.reduce((s, r) => s + r.poinOTD, 0) / arr.length) * 10) / 10;
+            const avgOut = Math.round((arr.reduce((s, r) => s + r.poinOutput, 0) / arr.length) * 10) / 10;
+            const avgDis = Math.round((arr.reduce((s, r) => s + r.poinDisiplin, 0) / arr.length) * 10) / 10;
+            const avgQc  = Math.round((arr.reduce((s, r) => s + r.poinQC, 0) / arr.length) * 10) / 10;
+
+            const otdLoss = Math.round(Math.max(0, 40 - avgOtd) * 10) / 10;
+            const outLoss = Math.round(Math.max(0, 30 - avgOut) * 10) / 10;
+            const disLoss = Math.round(Math.max(0, 15 - avgDis) * 10) / 10;
+            const qcLoss  = Math.round(Math.max(0, 15 - avgQc) * 10) / 10;
+            const totalLoss = Math.round(Math.max(0, 100 - avgVal) * 10) / 10;
+
+            const bullets = [];
+            if (otdLoss > 0) {
+                const lateOps = arr.filter(r => r.otdLoss > 0).map(r => `${r.nama} (-${r.otdLoss}p)`).join(', ');
+                bullets.push({ label: 'Ketepatan Waktu / OTD (40%)', loss: otdLoss, text: `Rata-rata OTD ${avgOtd}/40. Operator berdampak: ${lateOps}.` });
+            }
+            if (outLoss > 0) {
+                const outOps = arr.filter(r => r.outputLoss > 0).map(r => `${r.nama} (${r.jamKontribusi}/${r.targetJamOp}j)`).join(', ');
+                bullets.push({ label: 'Output Jam Kerja (30%)', loss: outLoss, text: `Rata-rata Output ${avgOut}/30. Kontribusi belum penuh: ${outOps}.` });
+            }
+            if (disLoss > 0) {
+                const disOps = arr.filter(r => r.disiplinLoss > 0).map(r => `${r.nama} (-${r.disiplinLoss}p)`).join(', ');
+                bullets.push({ label: 'Disiplin Pelaporan (15%)', loss: disLoss, text: `Rata-rata Disiplin ${avgDis}/15. Perlu perbaikan: ${disOps}.` });
+            }
+            if (qcLoss > 0) {
+                const qcOps = arr.filter(r => r.qcLoss > 0).map(r => `${r.nama} (-${r.qcLoss}p)`).join(', ');
+                bullets.push({ label: 'Kualitas / QC (15%)', loss: qcLoss, text: `Rata-rata QC ${avgQc}/15. Ada temuan rework pada: ${qcOps}.` });
+            }
+
+            const totalExempt = arr.reduce((s, r) => s + (r.externalExemptCount || 0), 0);
+            const sortedLosses = [
+                { key: 'otd', v: otdLoss, msg: 'Fokus utama divisi: perketat kontrol deadline & percepat eskalasi kendala sebelum melewati target waktu.' },
+                { key: 'out', v: outLoss, msg: 'Fokus utama divisi: ratakan distribusi beban SPP antar operator agar seluruh anggota mencapai target jam kerja.' },
+                { key: 'dis', v: disLoss, msg: 'Fokus utama divisi: wajibkan pengisian No. Produksi di input pertama dan tekan Takeover internal.' },
+                { key: 'qc',  v: qcLoss,  msg: 'Fokus utama divisi: terapkan peer-check / checklist QC mandiri sebelum unit masuk tahap Running Test.' }
+            ].sort((a, b) => b.v - a.v);
+
+            const topAdvice = (totalLoss <= 0.05)
+                ? 'Kinerja divisi sempurna 100%! Pertahankan standar kerja dan jadikan benchmark lintas divisi.'
+                : sortedLosses[0].msg;
+
+            return {
+                hasData: true,
+                totalLoss,
+                avgOtd, avgOut, avgDis, avgQc,
+                otdLoss, outLoss, disLoss, qcLoss,
+                bullets,
+                totalExempt,
+                topAdvice,
+                formulaText: `OTD ${avgOtd}/40 + Output ${avgOut}/30 + Disiplin ${avgDis}/15 + QC ${avgQc}/15 = ${avgVal}%`
+            };
+        };
+
+        const avgElk = calcAvg(elektrikalResults);
+        const avgPlm = calcAvg(plumbingResults);
+        const avgWld = calcAvg(weldingResults);
+
         return {
             results,
             avgTeam: calcAvg(results),
@@ -6443,18 +6769,21 @@ window.toggleOperatorRankingView = function() {
             byDivision: {
                 elektrikal: {
                     results: elektrikalResults,
-                    avg: calcAvg(elektrikalResults),
-                    sppCount: sppCountByDiv.elektrikal.size
+                    avg: avgElk,
+                    sppCount: sppCountByDiv.elektrikal.size,
+                    diagnosis: buildDivisionDiagnosis(elektrikalResults, avgElk)
                 },
                 plumbing: {
                     results: plumbingResults,
-                    avg: calcAvg(plumbingResults),
-                    sppCount: sppCountByDiv.plumbing.size
+                    avg: avgPlm,
+                    sppCount: sppCountByDiv.plumbing.size,
+                    diagnosis: buildDivisionDiagnosis(plumbingResults, avgPlm)
                 },
                 welding: {
                     results: weldingResults,
-                    avg: calcAvg(weldingResults),
-                    sppCount: sppCountByDiv.welding.size
+                    avg: avgWld,
+                    sppCount: sppCountByDiv.welding.size,
+                    diagnosis: buildDivisionDiagnosis(weldingResults, avgWld)
                 }
             }
         };
@@ -6463,7 +6792,61 @@ window.toggleOperatorRankingView = function() {
     window.getSelectedKPIWindow = function() {
         const mode = document.getElementById('kpi-period-mode')?.value || 'bulanan';
         const monthlyTarget = (window.kpiConfig && window.kpiConfig.monthlyTargetHours) ? window.kpiConfig.monthlyTargetHours : 120;
+        const dailyTarget = Math.round((monthlyTarget / 22) * 10) / 10;
         const now = new Date();
+        const monthNames = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+        const monthShort = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+
+        if (mode === 'all') {
+            const allSPP = window.databaseMasterSPP || [];
+            const monthsActiveSet = new Set();
+            allSPP.forEach(s => {
+                const ms = s.lastInputTimeMs || s.rawTimestampMs;
+                if (ms) {
+                    const dt = new Date(ms);
+                    monthsActiveSet.add(`${dt.getFullYear()}-${dt.getMonth() + 1}`);
+                }
+            });
+            const mCount = Math.max(1, monthsActiveSet.size);
+            const allTarget = Math.round(monthlyTarget * mCount * 10) / 10;
+            return {
+                mode: 'all', periodKey: 'all', label: 'Semua Waktu', fileTag: 'Semua_Waktu',
+                startMs: null, endMs: null, targetHours: allTarget, targetLabel: `${allTarget} Jam (${mCount} Bln Aktif)`,
+                prevStartMs: null, prevEndMs: null, prevKey: null, prevTargetHours: allTarget, prevLabel: '-',
+                year: now.getFullYear(), month: now.getMonth() + 1
+            };
+        }
+
+        if (mode === 'custom') {
+            const sVal = document.getElementById('kpi-start-date')?.value || `${now.getFullYear()}-${("0" + (now.getMonth() + 1)).slice(-2)}-01`;
+            const eVal = document.getElementById('kpi-end-date')?.value || now.toISOString().slice(0, 10);
+            const startMs = new Date(sVal + 'T00:00:00').getTime();
+            const endMs = new Date(eVal + 'T23:59:59.999').getTime();
+
+            // Hitung jumlah hari kerja (Senin-Jumat) di rentang custom
+            let workDays = 0;
+            let cur = new Date(startMs);
+            let safeIter = 0;
+            while (cur.getTime() <= endMs && safeIter < 1500) {
+                safeIter++;
+                const day = cur.getDay();
+                if (day !== 0 && day !== 6) workDays++;
+                cur.setDate(cur.getDate() + 1);
+            }
+            workDays = Math.max(1, workDays);
+            const customTarget = Math.round(dailyTarget * workDays * 10) / 10;
+
+            const spanMs = Math.max(86400000, endMs - startMs);
+            const prevEndMs = startMs - 1;
+            const prevStartMs = prevEndMs - spanMs;
+
+            return {
+                mode: 'custom', periodKey: `${sVal}_sd_${eVal}`, label: `Rentang ${sVal} s/d ${eVal}`, fileTag: `Rentang_${sVal}_sd_${eVal}`,
+                startMs, endMs, targetHours: customTarget, targetLabel: `${customTarget} Jam (${workDays} Hr Kerja)`,
+                prevStartMs, prevEndMs, prevKey: 'prev_custom', prevTargetHours: customTarget, prevLabel: 'Rentang Lalu',
+                year: new Date(startMs).getFullYear(), month: new Date(startMs).getMonth() + 1
+            };
+        }
 
         if (mode === 'harian') {
             const val = document.getElementById('kpi-date-picker')?.value || now.toISOString().slice(0, 10);
@@ -6476,9 +6859,8 @@ window.toggleOperatorRankingView = function() {
             const prevEndMs = new Date(prevDate.getFullYear(), prevDate.getMonth(), prevDate.getDate(), 23, 59, 59, 999).getTime();
             const prevKey = `${prevDate.getFullYear()}-${("0" + (prevDate.getMonth() + 1)).slice(-2)}-${("0" + prevDate.getDate()).slice(-2)}`;
 
-            const dailyTarget = Math.round((monthlyTarget / 22) * 10) / 10;
             return {
-                mode, periodKey: val, label: `${("0" + d).slice(-2)}/${("0" + m).slice(-2)}/${y}`,
+                mode, periodKey: val, label: `Tanggal ${("0" + d).slice(-2)} ${monthNames[m - 1]} ${y}`, fileTag: `Tanggal_${val}`,
                 startMs, endMs, targetHours: dailyTarget, targetLabel: `${dailyTarget} Jam / Hari`,
                 prevStartMs, prevEndMs, prevKey, prevTargetHours: dailyTarget, prevLabel: 'Kemarin',
                 year: y, month: m
@@ -6497,7 +6879,7 @@ window.toggleOperatorRankingView = function() {
             const prevEndMs = new Date(prevY, 11, 31, 23, 59, 59, 999).getTime();
 
             return {
-                mode, periodKey: String(y), label: `Tahun ${y}`,
+                mode, periodKey: String(y), label: `Tahun ${y}`, fileTag: `Tahun_${y}`,
                 startMs, endMs, targetHours: yearlyTarget, targetLabel: `${yearlyTarget} Jam (${monthsElapsed} Bln)`,
                 prevStartMs, prevEndMs, prevKey: String(prevY), prevTargetHours: monthlyTarget * 12, prevLabel: `Tahun ${prevY}`,
                 year: y, month: now.getMonth() + 1
@@ -6513,13 +6895,12 @@ window.toggleOperatorRankingView = function() {
         const prevStartMs = new Date(prevD.getFullYear(), prevD.getMonth(), 1, 0, 0, 0, 0).getTime();
         const prevEndMs = new Date(prevD.getFullYear(), prevD.getMonth() + 1, 0, 23, 59, 59, 999).getTime();
         const prevKey = `${prevD.getFullYear()}-${("0" + (prevD.getMonth() + 1)).slice(-2)}`;
-        const monthNames = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
 
         return {
-            mode: 'bulanan', periodKey: val, label: `${monthNames[m - 1]} ${y}`,
+            mode: 'bulanan', periodKey: val, label: `Bulan ${monthNames[m - 1]} ${y}`, fileTag: `Bulan_${val}`,
             startMs, endMs, targetHours: monthlyTarget, targetLabel: `${monthlyTarget} Jam / Bln`,
             prevStartMs, prevEndMs, prevKey, prevTargetHours: monthlyTarget,
-            prevLabel: `${monthNames[prevD.getMonth()]} ${prevD.getFullYear()}`,
+            prevLabel: `${monthShort[prevD.getMonth()]} ${prevD.getFullYear()}`,
             year: y, month: m
         };
     };
@@ -6538,6 +6919,8 @@ window.toggleOperatorRankingView = function() {
         const monthNames = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
 
         const buckets = [];
+        let bucketMode = win.mode;
+
         if (win.mode === 'harian') {
             const daysInMonth = new Date(win.year, win.month, 0).getDate();
             const maxDay = (win.year === now.getFullYear() && win.month === (now.getMonth() + 1)) ? now.getDate() : daysInMonth;
@@ -6548,19 +6931,70 @@ window.toggleOperatorRankingView = function() {
                 buckets.push({ label: `${("0" + d).slice(-2)} ${monthNames[win.month - 1]}`, startMs: sMs, endMs: eMs, target: dailyTarget, key });
             }
             if (titleEl) titleEl.innerText = `📈 Grafik Progres Naik / Turun KPI Harian — ${divLabel} (${monthNames[win.month - 1]} ${win.year})`;
-        } else if (win.mode === 'tahunan') {
-            const yearsSet = new Set([win.year - 2, win.year - 1, win.year]);
-            (window.databaseMasterSPP || []).forEach(s => {
-                const ms = s.lastInputTimeMs || s.rawTimestampMs;
-                if (ms) yearsSet.add(new Date(ms).getFullYear());
-            });
-            Array.from(yearsSet).sort((a, b) => a - b).forEach(yr => {
-                const sMs = new Date(yr, 0, 1, 0, 0, 0, 0).getTime();
-                const eMs = new Date(yr, 11, 31, 23, 59, 59, 999).getTime();
-                const mCount = (yr === now.getFullYear()) ? (now.getMonth() + 1) : 12;
-                buckets.push({ label: `Tahun ${yr}`, startMs: sMs, endMs: eMs, target: monthlyTarget * mCount, key: String(yr) });
-            });
-            if (titleEl) titleEl.innerText = `📈 Grafik Progres Naik / Turun KPI Tahunan — ${divLabel}`;
+        } else if (win.mode === 'custom') {
+            const diffDays = Math.ceil((win.endMs - win.startMs) / 86400000);
+            if (diffDays <= 35) {
+                bucketMode = 'harian';
+                let cur = new Date(win.startMs);
+                let guard = 0;
+                while (cur.getTime() <= win.endMs && guard < 40) {
+                    guard++;
+                    const y = cur.getFullYear(), m = cur.getMonth(), d = cur.getDate();
+                    const sMs = new Date(y, m, d, 0, 0, 0, 0).getTime();
+                    const eMs = new Date(y, m, d, 23, 59, 59, 999).getTime();
+                    const key = `${y}-${("0" + (m + 1)).slice(-2)}-${("0" + d).slice(-2)}`;
+                    buckets.push({ label: `${("0" + d).slice(-2)} ${monthNames[m]}`, startMs: sMs, endMs: eMs, target: dailyTarget, key });
+                    cur.setDate(cur.getDate() + 1);
+                }
+            } else {
+                bucketMode = 'bulanan';
+                let cur = new Date(new Date(win.startMs).getFullYear(), new Date(win.startMs).getMonth(), 1);
+                let guard = 0;
+                while (cur.getTime() <= win.endMs && guard < 24) {
+                    guard++;
+                    const y = cur.getFullYear(), m = cur.getMonth();
+                    const sMs = new Date(y, m, 1, 0, 0, 0, 0).getTime();
+                    const eMs = new Date(y, m + 1, 0, 23, 59, 59, 999).getTime();
+                    const key = `${y}-${("0" + (m + 1)).slice(-2)}`;
+                    buckets.push({ label: `${monthNames[m]} ${y}`, startMs: sMs, endMs: eMs, target: monthlyTarget, key });
+                    cur.setMonth(cur.getMonth() + 1);
+                }
+            }
+            if (titleEl) titleEl.innerText = `📈 Grafik Progres Naik / Turun KPI — ${divLabel} (${win.label})`;
+        } else if (win.mode === 'tahunan' || win.mode === 'all') {
+            if (win.mode === 'all') {
+                bucketMode = 'bulanan';
+                const ymSet = new Set();
+                (window.databaseMasterSPP || []).forEach(s => {
+                    const ms = s.lastInputTimeMs || s.rawTimestampMs;
+                    if (ms) {
+                        const dt = new Date(ms);
+                        ymSet.add(`${dt.getFullYear()}-${("0" + (dt.getMonth() + 1)).slice(-2)}`);
+                    }
+                });
+                const sortedYM = Array.from(ymSet).sort().slice(-12);
+                if (sortedYM.length === 0) sortedYM.push(`${now.getFullYear()}-${("0" + (now.getMonth() + 1)).slice(-2)}`);
+                sortedYM.forEach(ym => {
+                    const [yr, mo] = ym.split('-').map(Number);
+                    const sMs = new Date(yr, mo - 1, 1, 0, 0, 0, 0).getTime();
+                    const eMs = new Date(yr, mo, 0, 23, 59, 59, 999).getTime();
+                    buckets.push({ label: `${monthNames[mo - 1]} ${yr}`, startMs: sMs, endMs: eMs, target: monthlyTarget, key: ym });
+                });
+                if (titleEl) titleEl.innerText = `📈 Grafik Progres Naik / Turun KPI Semua Waktu — ${divLabel}`;
+            } else {
+                const yearsSet = new Set([win.year - 2, win.year - 1, win.year]);
+                (window.databaseMasterSPP || []).forEach(s => {
+                    const ms = s.lastInputTimeMs || s.rawTimestampMs;
+                    if (ms) yearsSet.add(new Date(ms).getFullYear());
+                });
+                Array.from(yearsSet).sort((a, b) => a - b).forEach(yr => {
+                    const sMs = new Date(yr, 0, 1, 0, 0, 0, 0).getTime();
+                    const eMs = new Date(yr, 11, 31, 23, 59, 59, 999).getTime();
+                    const mCount = (yr === now.getFullYear()) ? (now.getMonth() + 1) : 12;
+                    buckets.push({ label: `Tahun ${yr}`, startMs: sMs, endMs: eMs, target: monthlyTarget * mCount, key: String(yr) });
+                });
+                if (titleEl) titleEl.innerText = `📈 Grafik Progres Naik / Turun KPI Tahunan — ${divLabel}`;
+            }
         } else {
             for (let m = 1; m <= 12; m++) {
                 const sMs = new Date(win.year, m - 1, 1, 0, 0, 0, 0).getTime();
@@ -6572,15 +7006,15 @@ window.toggleOperatorRankingView = function() {
         }
 
         const bucketDivCalcs = buckets.map(b =>
-            window.computeOperatorKPIForRange(b.startMs, b.endMs, b.target, b.key, win.mode).byDivision[activeDiv]
+            window.computeOperatorKPIForRange(b.startMs, b.endMs, b.target, b.key, bucketMode).byDivision[activeDiv]
         );
 
         const labels = buckets.map(b => b.label);
         const datasets = [];
         const themeMap = {
-            elektrikal: { avgBorder: '#10b981', avgBg: 'rgba(16, 185, 129, 0.16)', palette: ['#38bdf8', '#fbbf24', '#a855f7', '#f43f5e', '#2dd4bf'] },
-            plumbing:   { avgBorder: '#2dd4bf', avgBg: 'rgba(45, 212, 191, 0.16)', palette: ['#38bdf8', '#a855f7', '#fbbf24'] },
-            welding:    { avgBorder: '#f97316', avgBg: 'rgba(249, 115, 22, 0.16)', palette: ['#fb923c', '#38bdf8', '#a855f7'] }
+            elektrikal: { avgBorder: '#10b981', avgBg: 'rgba(16, 185, 129, 0.16)', palette: ['#0284c7', '#d97706', '#7c3aed', '#e11d48', '#0d9488'] },
+            plumbing:   { avgBorder: '#0d9488', avgBg: 'rgba(13, 148, 136, 0.16)', palette: ['#0284c7', '#7c3aed', '#d97706'] },
+            welding:    { avgBorder: '#ea580c', avgBg: 'rgba(234, 88, 12, 0.16)', palette: ['#f97316', '#0284c7', '#7c3aed'] }
         };
         const t = themeMap[activeDiv] || themeMap.elektrikal;
 
@@ -6598,7 +7032,6 @@ window.toggleOperatorRankingView = function() {
                 spanGaps: true
             });
 
-            // Plumbing & Welding tampilkan keduanya (head-to-head), Elektrikal tampilkan Top 3
             const highlightOps = (activeDiv === 'elektrikal')
                 ? divResults.slice(0, 3).map(r => r.nama)
                 : [...new Set([...divResults.map(r => r.nama), ...bucketDivCalcs.flatMap(bc => bc.results.map(r => r.nama))])].slice(0, 2);
@@ -6645,8 +7078,8 @@ window.toggleOperatorRankingView = function() {
                     const found = bc.results.find(r => r.nama === opFilter);
                     return found ? found.persenKPI : null;
                 }),
-                borderColor: '#38bdf8',
-                backgroundColor: 'rgba(56, 189, 248, 0.18)',
+                borderColor: '#0284c7',
+                backgroundColor: 'rgba(2, 132, 199, 0.16)',
                 borderWidth: 3,
                 pointRadius: 5,
                 pointHoverRadius: 7,
@@ -6657,7 +7090,7 @@ window.toggleOperatorRankingView = function() {
             datasets.push({
                 label: `📊 Rata-Rata ${divLabel} (%)`,
                 data: bucketDivCalcs.map(bc => bc.results.length > 0 ? bc.avg : null),
-                borderColor: '#94a3b8',
+                borderColor: '#64748b',
                 backgroundColor: 'transparent',
                 borderWidth: 1.8,
                 borderDash: [6, 4],
@@ -6671,7 +7104,7 @@ window.toggleOperatorRankingView = function() {
         datasets.push({
             label: '🎯 Standar Min. KPI (80%)',
             data: labels.map(() => 80),
-            borderColor: 'rgba(251, 191, 36, 0.7)',
+            borderColor: 'rgba(217, 119, 6, 0.75)',
             borderWidth: 1.5,
             borderDash: [4, 4],
             pointRadius: 0,
@@ -6728,15 +7161,16 @@ window.toggleOperatorRankingView = function() {
         const theadRow = document.getElementById(theadId);
         if (theadRow) {
             theadRow.innerHTML = `
-                <th style="width: 95px;">Rank</th>
+                <th style="width: 85px;">Rank</th>
                 <th>Nama Operator</th>
                 <th>OTD (40%)</th>
                 <th>Output (30%)</th>
                 <th>Disiplin (15%)</th>
                 <th>QC (15%)</th>
-                <th>Total Poin</th>
-                <th style="min-width: 155px;">Nilai KPI (%)</th>
-                <th>Grade & Status</th>
+                <th style="min-width: 145px;">Nilai KPI (%)</th>
+                <th>Grade</th>
+                <th style="min-width: 245px;">🔎 Keterangan Penyebab Nilai</th>
+                <th style="min-width: 245px;">💡 Saran Perbaikan Operator</th>
                 ${isKPIEditor ? '<th style="text-align:center;">Aksi QC</th>' : ''}
             `;
         }
@@ -6745,21 +7179,35 @@ window.toggleOperatorRankingView = function() {
         if (!tbody) return;
         tbody.innerHTML = "";
 
-        const colSpan = isKPIEditor ? 10 : 9;
-        if (!list || list.length === 0) {
+        const colSpan = isKPIEditor ? 11 : 10;
+
+        // Filter lokal pencarian & grade
+        const q = (document.getElementById('search-kpi-operator')?.value || '').toLowerCase().trim();
+        const gradeFilter = document.getElementById('filter-grade-kpi')?.value || 'all';
+
+        const filteredList = (list || []).filter(op => {
+            if (gradeFilter !== 'all' && op.grade !== gradeFilter) return false;
+            if (q !== '') {
+                const hay = `${op.nama} ${op.grade} ${op.statusText} ${op.reasonPlainText} ${op.advicePlainText} ${op.catatan}`.toLowerCase();
+                if (!hay.includes(q)) return false;
+            }
+            return true;
+        });
+
+        if (filteredList.length === 0) {
             tbody.innerHTML = `<tr><td colspan="${colSpan}" style="text-align:center; padding: 22px; color: var(--text-muted);">${emptyMsg}</td></tr>`;
             return;
         }
 
-        const displayList = limitTop5 ? list.slice(0, 5) : list;
+        const displayList = limitTop5 ? filteredList.slice(0, 5) : filteredList;
 
         displayList.forEach((op, idx) => {
-            const posisi = idx + 1;
+            const posisi = (list || []).findIndex(x => x.nama === op.nama) + 1 || (idx + 1);
             const rankClass = posisi === 1 ? 'rank-1' : posisi === 2 ? 'rank-2' : posisi === 3 ? 'rank-3' : 'rank-other';
             const trophy = posisi === 1 ? '🥇' : posisi === 2 ? '🥈' : posisi === 3 ? '🥉' : '🏅';
-            const safeEscapedOp = op.nama.replace(/'/g, "\\'");
+            const safeEscapedOp = String(op.nama).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 
-            const prevOp = prevList.find(p => p.nama === op.nama);
+            const prevOp = (prevList || []).find(p => p.nama === op.nama);
             let trendMini = '';
             if (prevOp) {
                 const d = Math.round((op.persenKPI - prevOp.persenKPI) * 10) / 10;
@@ -6767,30 +7215,51 @@ window.toggleOperatorRankingView = function() {
                 else if (d < 0) trendMini = `<span style="color:var(--danger-glow); font-size:11px; margin-left:6px;">▼${d}%</span>`;
             }
 
+            // Kolom Keterangan Penyebab Nilai (Kenapa hasilnya XX%)
+            let reasonHtml = '';
+            if (op.totalLoss <= 0.05) {
+                reasonHtml = `<div style="color:var(--emerald-glow); font-weight:700; font-size:11.5px; line-height:1.45;">✅ Target Sempurna 100%!</div><div style="font-size:11px; color:var(--text-muted); line-height:1.4;">Seluruh ${op.sppSelesai} SPP tepat waktu/awal, target jam penuh, disiplin &amp; QC 0 temuan.</div>`;
+            } else {
+                const items = op.reasonBullets.map(b =>
+                    `<div style="margin-bottom:3px; line-height:1.35;"><b style="color:var(--danger-glow);">[-${b.loss}p ${window.sanitizeHTML(b.pilar)}]</b> <span style="color:var(--text-main);">${window.sanitizeHTML(b.text)}</span></div>`
+                ).join('');
+                reasonHtml = `<div style="font-size:11px; font-weight:800; color:${op.color}; margin-bottom:4px;">Berkurang -${op.totalLoss}% dari 100%:</div><div style="font-size:11px;">${items}</div>`;
+            }
+            if (op.externalExemptCount > 0) {
+                reasonHtml += `<div style="margin-top:4px; font-size:10.5px; color:var(--cyan-glow); font-weight:700;">🛡️ ${op.externalExemptCount} kendala eksternal bebas penalti</div>`;
+            }
+
+            // Kolom Saran Perbaikan Spesifik Operator
+            const adviceHtml = `<ul style="margin:0; padding-left:15px; font-size:11px; line-height:1.45; color:var(--text-main);">` +
+                op.adviceList.map(adv => `<li style="margin-bottom:3px;">${window.sanitizeHTML(adv)}</li>`).join('') +
+                `</ul>`;
+
             const actionCell = isKPIEditor
                 ? `<td style="text-align:center;"><button type="button" class="btn-action-trigger" style="background:var(--warning-glow); color:#000; border:none; min-width:75px;" onclick="editOperatorKPI('${safeEscapedOp}')">✏️ QC / Adj</button></td>`
                 : '';
 
             tbody.innerHTML += `<tr>
                 <td><span class="rank-badge ${rankClass}">${posisi}</span> ${trophy}</td>
-                <td>
+                <td style="white-space: normal; min-width: 155px;">
                     <strong>${window.sanitizeHTML(op.nama)}</strong>
-                    <div style="font-size:11px; color:var(--text-muted);">${op.sppSelesai} SPP • ${op.jamKontribusi}/${op.targetJamOp} Jam${op.catatan ? ` • <i>${window.sanitizeHTML(op.catatan)}</i>` : ''}</div>
+                    <div style="font-size:11px; color:var(--text-muted);">${op.sppSelesai} SPP (${op.achieved100Count} capai 100%)</div>
+                    <div style="font-size:11px; color:var(--text-muted);">${op.jamKontribusi}/${op.targetJamOp} Jam${op.catatan ? ` • <i>${window.sanitizeHTML(op.catatan)}</i>` : ''}</div>
                 </td>
-                <td><b>${op.poinOTD}</b> <span style="color:var(--text-muted); font-size:11px;">/40</span></td>
-                <td><b>${op.poinOutput}</b> <span style="color:var(--text-muted); font-size:11px;">/30</span></td>
-                <td><b>${op.poinDisiplin}</b> <span style="color:var(--text-muted); font-size:11px;">/15</span></td>
-                <td><b>${op.poinQC}</b> <span style="color:var(--text-muted); font-size:11px;">/15</span></td>
-                <td><strong style="color:${op.color}; font-size:15px;">${op.totalPoin}</strong> <span style="color:var(--text-muted); font-size:11px;">/100</span></td>
+                <td><b>${op.poinOTD}</b> <span style="color:var(--text-muted); font-size:11px;">/40</span>${op.otdLoss > 0 ? `<div style="font-size:10px; color:var(--danger-glow); font-weight:700;">-${op.otdLoss}</div>` : ''}</td>
+                <td><b>${op.poinOutput}</b> <span style="color:var(--text-muted); font-size:11px;">/30</span>${op.outputLoss > 0 ? `<div style="font-size:10px; color:var(--danger-glow); font-weight:700;">-${op.outputLoss}</div>` : ''}</td>
+                <td><b>${op.poinDisiplin}</b> <span style="color:var(--text-muted); font-size:11px;">/15</span>${op.disiplinLoss > 0 ? `<div style="font-size:10px; color:var(--danger-glow); font-weight:700;">-${op.disiplinLoss}</div>` : ''}</td>
+                <td><b>${op.poinQC}</b> <span style="color:var(--text-muted); font-size:11px;">/15</span>${op.qcLoss > 0 ? `<div style="font-size:10px; color:var(--danger-glow); font-weight:700;">-${op.qcLoss}</div>` : ''}</td>
                 <td>
-                    <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:800;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; font-size:12.5px; font-weight:800;">
                         <span style="color:${op.color};">${op.persenKPI}%${trendMini}</span>
                     </div>
                     <div style="width:100%; height:7px; background:rgba(0,0,0,0.45); border-radius:4px; overflow:hidden; margin-top:4px; border:1px solid var(--panel-border);">
                         <div style="height:100%; width:${Math.min(100, op.persenKPI)}%; background:${op.color}; transition:width 0.5s ease;"></div>
                     </div>
                 </td>
-                <td><span class="badge" style="background:${op.color}22; color:${op.color}; border:1px solid ${op.color};">Grade ${op.grade}</span><br><span style="font-size:11px; color:${op.color}; font-weight:700;">${op.statusText}</span></td>
+                <td style="white-space: normal; min-width: 110px;"><span class="badge" style="background:${op.color}22; color:${op.color}; border:1px solid ${op.color};">Grade ${op.grade}</span><div style="font-size:10.5px; color:${op.color}; font-weight:700; margin-top:3px;">${op.statusText}</div></td>
+                <td style="white-space: normal; min-width: 245px; max-width: 310px;">${reasonHtml}</td>
+                <td style="white-space: normal; min-width: 245px; max-width: 310px;">${adviceHtml}</td>
                 ${actionCell}
             </tr>`;
         });
@@ -6805,9 +7274,14 @@ window.toggleOperatorRankingView = function() {
 
         const win = window.getSelectedKPIWindow();
         const currentCalc = window.computeOperatorKPIForRange(win.startMs, win.endMs, win.targetHours, win.periodKey, win.mode);
-        const prevCalc = window.computeOperatorKPIForRange(win.prevStartMs, win.prevEndMs, win.prevTargetHours, win.prevKey, win.mode);
+        const prevCalc = (win.prevStartMs !== null && win.prevEndMs !== null)
+            ? window.computeOperatorKPIForRange(win.prevStartMs, win.prevEndMs, win.prevTargetHours, win.prevKey, win.mode)
+            : { byDivision: { elektrikal: { results: [], avg: 0 }, plumbing: { results: [], avg: 0 }, welding: { results: [], avg: 0 } } };
 
-        // Data divisi aktif untuk 4 kartu ringkasan & grafik tren
+        const periodBadgeEl = document.getElementById('kpi-period-badge');
+        if (periodBadgeEl) periodBadgeEl.innerText = `Periode: ${win.label}`;
+
+        // Data divisi aktif untuk 4 kartu ringkasan, kotak analisa & grafik tren
         const activeDiv = ['elektrikal', 'plumbing', 'welding'].includes(window.activeKPIDivision) ? window.activeKPIDivision : 'elektrikal';
         const curDivData = currentCalc.byDivision[activeDiv];
         const prevDivData = prevCalc.byDivision[activeDiv];
@@ -6822,15 +7296,27 @@ window.toggleOperatorRankingView = function() {
         const deltaSubEl = document.getElementById('kpi-trend-sub');
         const targetEl = document.getElementById('kpi-target-info');
         const sppCountEl = document.getElementById('kpi-spp-count');
+        const barTitleEl = document.getElementById('kpi-div-bar-title');
+        const barLblEl = document.getElementById('kpi-div-bar-label');
+        const barEl = document.getElementById('kpi-div-progress-bar');
+        const reasonBoxEl = document.getElementById('kpi-division-reason-box');
+
+        const divColor = curDivData.results.length === 0 ? '#94a3b8'
+            : (curDivData.avg >= 90 ? '#10b981' : (curDivData.avg >= 80 ? '#38bdf8' : (curDivData.avg >= 70 ? '#fbbf24' : '#f43f5e')));
+        const divGrade = curDivData.results.length === 0 ? '-'
+            : (curDivData.avg >= 90 ? 'A' : (curDivData.avg >= 80 ? 'B' : (curDivData.avg >= 70 ? 'C' : 'D')));
 
         if (avgLabelEl) avgLabelEl.innerText = `📊 Rata-Rata ${divLabel}`;
-        if (avgEl) avgEl.innerText = `${curDivData.avg}%`;
+        if (avgEl) {
+            avgEl.innerText = curDivData.results.length > 0 ? `${curDivData.avg}%` : '-';
+            avgEl.style.color = divColor;
+        }
         if (avgGradeEl) {
-            const g = curDivData.results.length === 0 ? 'Belum ada data' :
+            const gTxt = curDivData.results.length === 0 ? 'Belum ada data' :
                 (curDivData.avg >= 90 ? 'Grade A (Sangat Efisien)' :
                  curDivData.avg >= 80 ? 'Grade B (Capai Target)' :
                  curDivData.avg >= 70 ? 'Grade C (Stabil)' : 'Grade D (Perlu Evaluasi)');
-            avgGradeEl.innerText = `${win.label} • ${g}`;
+            avgGradeEl.innerText = `${win.label} • ${gTxt}`;
         }
 
         if (curDivData.results.length > 0) {
@@ -6843,9 +7329,9 @@ window.toggleOperatorRankingView = function() {
         }
 
         if (deltaEl && deltaSubEl) {
-            if (prevDivData.results.length === 0 || curDivData.results.length === 0) {
+            if (win.mode === 'all' || prevDivData.results.length === 0 || curDivData.results.length === 0) {
                 deltaEl.innerHTML = `<span style="color:var(--text-muted);">— Stabil</span>`;
-                deltaSubEl.innerText = `Vs ${win.prevLabel} (${prevDivData.avg}%)`;
+                deltaSubEl.innerText = win.mode === 'all' ? 'Akumulasi keseluruhan' : `Vs ${win.prevLabel} (${prevDivData.avg}%)`;
             } else {
                 const diff = Math.round((curDivData.avg - prevDivData.avg) * 10) / 10;
                 if (diff > 0) deltaEl.innerHTML = `<span style="color:var(--emerald-glow);">▲ +${diff}% Naik</span>`;
@@ -6858,6 +7344,58 @@ window.toggleOperatorRankingView = function() {
         if (targetEl) targetEl.innerText = win.targetLabel;
         if (sppCountEl) sppCountEl.innerText = `${curDivData.sppCount} SPP Selesai (${curDivData.results.length} Operator)`;
 
+        if (barTitleEl) barTitleEl.innerText = `📊 Indeks KPI ${divLabel} (OTD 40% + Output 30% + Disiplin 15% + QC 15%)`;
+        if (barLblEl) {
+            barLblEl.innerText = curDivData.results.length > 0 ? `${curDivData.avg}% (Grade ${divGrade})` : 'Belum ada data';
+            barLblEl.style.color = divColor;
+        }
+        if (barEl) {
+            barEl.style.width = `${Math.min(100, curDivData.avg)}%`;
+            barEl.style.background = `linear-gradient(90deg, var(--blue-glow), ${divColor})`;
+        }
+
+        // Render Kotak Analisa Penyebab Nilai & Saran Perbaikan Divisi
+        if (reasonBoxEl) {
+            const diag = curDivData.diagnosis;
+            if (!diag || !diag.hasData) {
+                reasonBoxEl.style.borderLeftColor = '#94a3b8';
+                reasonBoxEl.innerHTML = `
+                    <div style="font-weight: 800; color: var(--blue-glow); margin-bottom: 4px;">🔎 Analisa Penyebab KPI ${window.sanitizeHTML(divLabel)} (${window.sanitizeHTML(win.label)}):</div>
+                    <div style="color: var(--text-muted);">Belum ada aktivitas operator pada periode ini.</div>
+                `;
+            } else if (diag.totalLoss <= 0.05) {
+                reasonBoxEl.style.borderLeftColor = '#10b981';
+                reasonBoxEl.innerHTML = `
+                    <div style="font-weight: 800; color: var(--emerald-glow); margin-bottom: 4px;">✅ Analisa KPI ${window.sanitizeHTML(divLabel)}: Tercapai Sempurna 100% (${window.sanitizeHTML(win.label)})</div>
+                    <div style="color: var(--text-main);">Seluruh operator mencapai target waktu OTD, target jam kerja penuh, disiplin 0 pelanggaran, dan QC 0 rework. <b style="color:var(--emerald-glow);">(${diag.formulaText})</b></div>
+                    <div style="margin-top:6px; color:var(--blue-glow); font-weight:700;">💡 Saran Divisi: ${window.sanitizeHTML(diag.topAdvice)}</div>
+                `;
+            } else {
+                reasonBoxEl.style.borderLeftColor = divColor;
+                const bulletsHtml = diag.bullets.map(b => `
+                    <li style="margin-bottom: 4px;">
+                        <b style="color: var(--danger-glow);">[-${b.loss} poin] ${window.sanitizeHTML(b.label)}:</b>
+                        <span style="color: var(--text-main);">${window.sanitizeHTML(b.text)}</span>
+                    </li>
+                `).join('');
+                const exemptHtml = diag.totalExempt > 0
+                    ? `<div style="margin-top: 4px; font-size: 11px; color: var(--cyan-glow); font-weight: 700;">🛡️ Info Adil: ${diag.totalExempt} kendala eksternal di divisi ini sudah dibebaskan dari penalti disiplin.</div>`
+                    : '';
+
+                reasonBoxEl.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom: 6px;">
+                        <span style="font-weight: 800; color: ${divColor};">🔎 Kenapa Rata-Rata ${window.sanitizeHTML(divLabel)} Menjadi ${curDivData.avg}%? (Berkurang -${diag.totalLoss}% dari 100%)</span>
+                        <span style="font-size: 11px; color: var(--text-muted); font-weight: 700;">${diag.formulaText}</span>
+                    </div>
+                    <ul style="margin: 0; padding-left: 18px;">${bulletsHtml}</ul>
+                    ${exemptHtml}
+                    <div style="margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(56, 189, 248, 0.35); color: var(--blue-glow); font-weight: 700;">
+                        💡 Prioritas Perbaikan ${window.sanitizeHTML(divLabel)}: <span style="color: var(--text-main); font-weight: 600;">${window.sanitizeHTML(diag.topAdvice)}</span>
+                    </div>
+                `;
+            }
+        }
+
         // Render Grafik Tren sesuai Divisi Terpilih
         window.renderKPITrendChart(win, curDivData.results, activeDiv);
 
@@ -6868,7 +7406,7 @@ window.toggleOperatorRankingView = function() {
             currentCalc.byDivision.elektrikal.results,
             prevCalc.byDivision.elektrikal.results,
             isKPIEditor,
-            `Belum ada aktivitas Divisi Elektrikal pada periode <b>${win.label}</b>.`,
+            `Belum ada aktivitas Divisi Elektrikal pada periode <b>${win.label}</b> sesuai filter.`,
             window.isRankingMinimized
         );
 
@@ -6879,7 +7417,7 @@ window.toggleOperatorRankingView = function() {
             currentCalc.byDivision.plumbing.results,
             prevCalc.byDivision.plumbing.results,
             isKPIEditor,
-            `Belum ada aktivitas Divisi Plumbing (Budi / Arliston) pada periode <b>${win.label}</b>.`,
+            `Belum ada aktivitas Divisi Plumbing (Budi / Arliston) pada periode <b>${win.label}</b> sesuai filter.`,
             false
         );
 
@@ -6890,9 +7428,219 @@ window.toggleOperatorRankingView = function() {
             currentCalc.byDivision.welding.results,
             prevCalc.byDivision.welding.results,
             isKPIEditor,
-            `Belum ada aktivitas Divisi Welding & Painting (Ngatiyo / Khairuddin) pada periode <b>${win.label}</b>.`,
+            `Belum ada aktivitas Divisi Welding & Painting (Ngatiyo / Khairuddin) pada periode <b>${win.label}</b> sesuai filter.`,
             false
         );
+    };
+
+    // Export Excel KPI Operator (Selalu kirim 100% semua operator + Analisa Penyebab & Saran Perbaikan)
+    window.exportDivisionKPIToExcel = function(divKey) {
+        const win = window.getSelectedKPIWindow();
+        const calc = window.computeOperatorKPIForRange(win.startMs, win.endMs, win.targetHours, win.periodKey, win.mode);
+        const esc = (v) => window.sanitizeHTML ? window.sanitizeHTML(String(v === null || v === undefined ? '-' : v)) : String(v);
+        const exportDateStr = new Date().toLocaleString('id-ID');
+
+        const divsToExport = (divKey === 'all') ? ['elektrikal', 'plumbing', 'welding'] : [divKey];
+        const titleScope = (divKey === 'all') ? 'SELURUH 3 DIVISI PRODUKSI' : window.getDivisionLabel(divKey).toUpperCase();
+
+        let sectionsHtml = '';
+        divsToExport.forEach((dk, sIdx) => {
+            const dData = calc.byDivision[dk];
+            const dLabel = window.getDivisionLabel(dk);
+            const diag = dData.diagnosis;
+
+            let diagRows = '';
+            if (!diag.hasData) {
+                diagRows = `<tr><td colspan="3">Belum ada aktivitas pada periode ${esc(win.label)}.</td></tr>`;
+            } else if (diag.totalLoss <= 0.05) {
+                diagRows = `<tr style="background-color:#ecfdf5;"><td colspan="3"><b>Sempurna 100%!</b> (${esc(diag.formulaText)}) — ${esc(diag.topAdvice)}</td></tr>`;
+            } else {
+                diagRows = diag.bullets.map(b => `
+                    <tr style="background-color:#fff1f2;">
+                        <td><b>${esc(b.label)}</b></td>
+                        <td align="center" style="color:#b91c1c;"><b>-${b.loss} Poin</b></td>
+                        <td>${esc(b.text)}</td>
+                    </tr>
+                `).join('') + `
+                    <tr style="background-color:#fef3c7;">
+                        <td><b>PRIORITAS PERBAIKAN DIVISI</b></td>
+                        <td align="center"><b>Rata-Rata: ${dData.avg}%</b></td>
+                        <td><b>${esc(diag.topAdvice)}</b> (${esc(diag.formulaText)})</td>
+                    </tr>
+                `;
+            }
+
+            const opRows = dData.results.length === 0
+                ? `<tr><td colspan="13" align="center">Belum ada data operator ${esc(dLabel)} pada periode ${esc(win.label)}.</td></tr>`
+                : dData.results.map((op, idx) => {
+                    const bg = op.grade === 'A' ? '#ecfdf5' : (op.grade === 'D' ? '#fff1f2' : '#ffffff');
+                    return `
+                    <tr style="background-color:${bg};">
+                        <td align="center"><b>#${idx + 1}</b></td>
+                        <td><b>${esc(op.nama)}</b></td>
+                        <td align="center">${op.sppSelesai} (${op.achieved100Count} tepat)</td>
+                        <td align="center">${op.jamKontribusi} / ${op.targetJamOp}</td>
+                        <td align="center">${op.poinOTD} / 40</td>
+                        <td align="center">${op.poinOutput} / 30</td>
+                        <td align="center">${op.poinDisiplin} / 15</td>
+                        <td align="center">${op.poinQC} / 15</td>
+                        <td align="center"><b>${op.persenKPI}%</b></td>
+                        <td align="center"><b>Grade ${op.grade}</b></td>
+                        <td>${esc(op.statusText)}</td>
+                        <td>${esc(op.reasonPlainText)}</td>
+                        <td>${esc(op.advicePlainText)}</td>
+                    </tr>`;
+                }).join('');
+
+            sectionsHtml += `
+                <h3>${sIdx + 1}. ${esc(dLabel.toUpperCase())} — Rata-Rata: ${dData.avg}% (${dData.results.length} Operator | ${dData.sppCount} SPP Selesai)</h3>
+                <table border="1" cellspacing="0" cellpadding="6">
+                    <thead>
+                        <tr style="background-color:#7f1d1d; color:#ffffff; font-weight:bold;">
+                            <th>Faktor Penyebab Rata-Rata Divisi</th>
+                            <th>Dampak Pengurangan</th>
+                            <th>Rincian &amp; Saran Perbaikan Divisi</th>
+                        </tr>
+                    </thead>
+                    <tbody>${diagRows}</tbody>
+                </table>
+                <br>
+                <table border="1" cellspacing="0" cellpadding="6">
+                    <thead>
+                        <tr style="background-color:#1e3a5f; color:#ffffff; font-weight:bold;">
+                            <th>Rank</th>
+                            <th>Nama Operator</th>
+                            <th>SPP Selesai</th>
+                            <th>Jam Kerja / Target</th>
+                            <th>OTD (40%)</th>
+                            <th>Output (30%)</th>
+                            <th>Disiplin (15%)</th>
+                            <th>QC (15%)</th>
+                            <th>Nilai KPI (%)</th>
+                            <th>Grade</th>
+                            <th>Predikat</th>
+                            <th>Keterangan Penyebab Nilai</th>
+                            <th>Saran Perbaikan Operator</th>
+                        </tr>
+                    </thead>
+                    <tbody>${opRows}</tbody>
+                </table>
+                <br>
+            `;
+        });
+
+        const htmlTable = `
+            <h2 style="margin-bottom:4px;">LAPORAN KPI PRODUKTIVITAS OPERATOR (100%) — ${esc(titleScope)}</h2>
+            <p style="margin-top:0;"><b>PT. TIRTA TEKNOSYS</b> | Periode: <b>${esc(win.label)}</b> | Target Standar: <b>${esc(win.targetLabel)}</b> | Dicetak: ${esc(exportDateStr)}</p>
+            ${sectionsHtml}
+        `;
+
+        const template = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="UTF-8"></head><body>${htmlTable}</body></html>`;
+        const blob = new Blob([template], { type: 'application/vnd.ms-excel;charset=utf-8' });
+        const url = window.URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        const divTag = (divKey === 'all') ? 'Semua_Divisi' : divKey.toUpperCase();
+        link.download = `KPI_Operator_${divTag}_${win.fileTag}.xls`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        window.URL.revokeObjectURL(url);
+    };
+
+    // Cetak PDF KPI Operator (100% Lengkap + Keterangan Penyebab & Saran Perbaikan)
+    window.printDivisionKPIPDF = function(divKey) {
+        const win = window.getSelectedKPIWindow();
+        const calc = window.computeOperatorKPIForRange(win.startMs, win.endMs, win.targetHours, win.periodKey, win.mode);
+        const esc = (v) => window.sanitizeHTML ? window.sanitizeHTML(String(v === null || v === undefined ? '-' : v)) : String(v);
+        const printWin = window.open('', '_blank', 'height=750,width=1150');
+        if (!printWin) { alert("Popup diblokir browser. Izinkan popup untuk mencetak PDF."); return; }
+
+        const divsToPrint = (divKey === 'all') ? ['elektrikal', 'plumbing', 'welding'] : [divKey];
+        const titleScope = (divKey === 'all') ? 'Seluruh 3 Divisi Produksi' : window.getDivisionLabel(divKey);
+
+        let bodySections = '';
+        divsToPrint.forEach(dk => {
+            const dData = calc.byDivision[dk];
+            const dLabel = window.getDivisionLabel(dk);
+            const diag = dData.diagnosis;
+
+            const diagSummary = !diag.hasData
+                ? `Belum ada data operator pada periode ini.`
+                : (diag.totalLoss <= 0.05
+                    ? `<b>Sempurna 100%!</b> (${esc(diag.formulaText)}). ${esc(diag.topAdvice)}`
+                    : `<b>Kenapa Rata-Rata ${dData.avg}% (Berkurang -${diag.totalLoss}%):</b> ` +
+                      diag.bullets.map(b => `<b>[-${b.loss}p ${esc(b.label)}]</b> ${esc(b.text)}`).join(' • ') +
+                      `<br><b>💡 Saran Divisi:</b> ${esc(diag.topAdvice)}`);
+
+            const rowsHtml = dData.results.length === 0
+                ? `<tr><td colspan="10" style="text-align:center; padding:12px;">Belum ada data operator.</td></tr>`
+                : dData.results.map((op, idx) => `
+                    <tr>
+                        <td><b>#${idx + 1}</b></td>
+                        <td style="text-align:left;"><b>${esc(op.nama)}</b><br><small>${op.sppSelesai} SPP • ${op.jamKontribusi}/${op.targetJamOp}j</small></td>
+                        <td>${op.poinOTD}/40</td>
+                        <td>${op.poinOutput}/30</td>
+                        <td>${op.poinDisiplin}/15</td>
+                        <td>${op.poinQC}/15</td>
+                        <td><b>${op.persenKPI}%</b></td>
+                        <td><b>Grade ${op.grade}</b></td>
+                        <td style="text-align:left;">${esc(op.reasonPlainText)}</td>
+                        <td style="text-align:left;">${esc(op.advicePlainText)}</td>
+                    </tr>
+                `).join('');
+
+            bodySections += `
+                <h3>${esc(dLabel)} — Rata-Rata: ${dData.avg}% (${dData.results.length} Operator | ${dData.sppCount} SPP)</h3>
+                <div class="diag-box">${diagSummary}</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Nama Operator</th>
+                            <th>OTD</th>
+                            <th>Output</th>
+                            <th>Disiplin</th>
+                            <th>QC</th>
+                            <th>KPI (%)</th>
+                            <th>Grade</th>
+                            <th>Keterangan Penyebab Nilai</th>
+                            <th>Saran Perbaikan Operator</th>
+                        </tr>
+                    </thead>
+                    <tbody>${rowsHtml}</tbody>
+                </table>
+            `;
+        });
+
+        printWin.document.open();
+        printWin.document.write(`
+            <!DOCTYPE html>
+            <html lang="id">
+            <head>
+                <meta charset="UTF-8">
+                <title>Laporan KPI Operator - ${esc(titleScope)}</title>
+                <style>
+                    @page { size: landscape; margin: 11mm; }
+                    body { font-family: "Segoe UI", Helvetica, Arial, sans-serif; color: #000; background: #fff; margin: 0; }
+                    h2 { margin: 0 0 4px 0; text-align: center; text-transform: uppercase; font-size: 17px; }
+                    h3 { margin: 14px 0 6px 0; font-size: 13px; text-transform: uppercase; border-bottom: 1.5px solid #000; padding-bottom: 3px; }
+                    .sub { text-align: center; font-size: 11.5px; color: #333; margin: 0 0 12px 0; }
+                    .diag-box { border: 1px solid #000; background: #f8fafc; padding: 7px 10px; font-size: 10.5px; line-height: 1.45; margin-bottom: 8px; }
+                    table { width: 100%; border-collapse: collapse; font-size: 10px; margin-bottom: 10px; }
+                    th, td { border: 1px solid #000; padding: 5px 6px; text-align: center; vertical-align: top; }
+                    th { background: #e2e8f0; text-transform: uppercase; font-weight: bold; }
+                </style>
+            </head>
+            <body>
+                <h2>Laporan KPI Produktivitas Operator (100%) — ${esc(titleScope)}</h2>
+                <p class="sub">PT. TIRTA TEKNOSYS | Periode: <b>${esc(win.label)}</b> | Target Standar: <b>${esc(win.targetLabel)}</b> | Dicetak: ${new Date().toLocaleString('id-ID')}</p>
+                ${bodySections}
+            </body>
+            </html>
+        `);
+        printWin.document.close();
+        setTimeout(() => { printWin.print(); }, 500);
     };
 
     window.editOperatorKPI = function(opName) {
@@ -6955,7 +7703,7 @@ window.toggleOperatorRankingView = function() {
                 updatedAt: Date.now()
             }).then(() => alert(`✅ Target standar KPI diperbarui menjadi ${val} Jam/Bulan!`));
         }
-    };    
+    };
 
     window.toggleManualInput = function(selectElement, manualInputId) {
         const manualInput = document.getElementById(manualInputId); manualInput.style.display = selectElement.value === 'other' ? 'block' : 'none';
@@ -11217,6 +11965,11 @@ window.exportDokumenAdminCSV = function() {
         background: linear-gradient(180deg, #fefce8 0%, #ffffff 150px) !important;
         border-color: #fcd34d !important;
         border-top-color: #eab308 !important;
+    }
+    body.light-theme #kpi-division-reason-box {
+        background: linear-gradient(135deg, #fefce8 0%, #eff6ff 100%) !important;
+        border: 1px solid #fcd34d !important;
+        color: #0f172a !important;
     }
     body.light-theme #panel-ranking h3 { color: #a16207 !important; border-bottom-color: #fde68a !important; }
     /* Tabel Divisi 1: Elektrikal (Royal Blue) */
