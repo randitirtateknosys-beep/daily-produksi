@@ -531,37 +531,37 @@ table {
                 justify-content: space-between;
                 align-items: center;
                 padding: 26px 24px;
-                border: 2px solid #f59e0b !important;
+                border: 2px solid #38bdf8 !important;
                 border-radius: 16px;
-                box-shadow: 0 10px 30px rgba(15, 23, 42, 0.16), 0 0 22px rgba(245, 158, 11, 0.22) !important;
+                box-shadow: 0 10px 30px rgba(2, 132, 199, 0.18), 0 0 24px rgba(56, 189, 248, 0.24) !important;
                 overflow: hidden;
-                background: linear-gradient(135deg, #0b132b 0%, #1d2d50 38%, #311b69 72%, #0f172a 100%) !important;
+                background: linear-gradient(135deg, #082f49 0%, #075985 38%, #0284c7 72%, #0f172a 100%) !important;
                 background-size: 220% 220%;
-                animation: newYearHeaderFlow 10s ease-in-out infinite;
+                animation: janHeaderFlow 12s ease-in-out infinite;
             }
 
-            @keyframes newYearHeaderFlow {
+            @keyframes janHeaderFlow {
                 0% { background-position: 0% 50%; }
                 50% { background-position: 100% 50%; }
                 100% { background-position: 0% 50%; }
             }
 
-            /* Kilau bintang emas lembut di latar header Tahun Baru */
+            /* Kilau kristal salju & tetes air lembut di latar header Januari 2027 */
             .header-cyber::before {
                 content: "";
                 position: absolute;
                 inset: 0;
                 background-image:
-                    radial-gradient(circle at 14% 25%, rgba(253, 224, 71, 0.45) 2px, transparent 3.5px),
-                    radial-gradient(circle at 36% 74%, rgba(56, 189, 248, 0.4) 2px, transparent 3.5px),
-                    radial-gradient(circle at 66% 24%, rgba(244, 114, 182, 0.4) 2.5px, transparent 4px),
-                    radial-gradient(circle at 86% 68%, rgba(251, 191, 36, 0.45) 2px, transparent 3.5px);
+                    radial-gradient(circle at 14% 25%, rgba(224, 242, 254, 0.55) 2px, transparent 3.5px),
+                    radial-gradient(circle at 36% 74%, rgba(56, 189, 248, 0.45) 2px, transparent 3.5px),
+                    radial-gradient(circle at 66% 24%, rgba(45, 212, 191, 0.45) 2.5px, transparent 4px),
+                    radial-gradient(circle at 86% 68%, rgba(186, 230, 253, 0.5) 2px, transparent 3.5px);
                 background-size: 180px 130px;
                 z-index: 1;
-                animation: newYearStarDrift 16s linear infinite;
+                animation: janCrystalDrift 18s linear infinite;
             }
 
-            /* Garis kilau emas elegan di tepi bawah header */
+            /* Garis kilau biru es & aqua di tepi bawah header */
             .header-cyber::after {
                 content: "";
                 position: absolute;
@@ -569,16 +569,16 @@ table {
                 left: 0;
                 width: 100%;
                 height: 4px;
-                background: linear-gradient(90deg, #f59e0b, #fde047, #38bdf8, #f472b6, #fde047, #f59e0b);
+                background: linear-gradient(90deg, #0284c7, #38bdf8, #a5f3fc, #2dd4bf, #7dd3fc, #0284c7);
                 z-index: 3;
             }
 
-            @keyframes newYearStarDrift {
+            @keyframes janCrystalDrift {
                 0% { background-position: 0 0; }
                 100% { background-position: 180px 130px; }
             }
 
-            #header-fireworks-canvas {
+            #header-january-canvas {
                 position: absolute;
                 inset: 0;
                 width: 100%;
@@ -587,78 +587,78 @@ table {
                 z-index: 2;
             }
 
-            /* Jaga agar header Tahun Baru tetap kontras & bercahaya di atas background putih bersih */
+            /* Jaga agar header Januari 2027 tetap kontras & segar di atas background putih bersih */
             body.light-theme #main-header.header-cyber {
-                background: linear-gradient(135deg, #0b132b 0%, #1e1b4b 45%, #312e81 78%, #0f172a 100%) !important;
-                border-color: #f59e0b !important;
-                box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(245, 158, 11, 0.25) !important;
+                background: linear-gradient(135deg, #082f49 0%, #0369a1 45%, #0e7490 78%, #0f172a 100%) !important;
+                border-color: #38bdf8 !important;
+                box-shadow: 0 10px 28px rgba(2, 132, 199, 0.16), 0 0 0 1px rgba(56, 189, 248, 0.3) !important;
             }
             body.light-theme #main-header.header-cyber h2 {
                 color: #ffffff !important;
-                text-shadow: 0 2px 12px rgba(251, 191, 36, 0.35) !important;
+                text-shadow: 0 2px 12px rgba(56, 189, 248, 0.45) !important;
             }
-            body.light-theme #main-header.header-cyber .ny-subtitle {
-                color: #fde047 !important;
-            }
-            body.light-theme #main-header.header-cyber .ny-desc {
+            body.light-theme #main-header.header-cyber .jan-subtitle {
                 color: #bae6fd !important;
             }
+            body.light-theme #main-header.header-cyber .jan-desc {
+                color: #ccfbf1 !important;
+            }
             body.light-theme #main-header.header-cyber #realtime-clock {
-                color: #fef08a !important;
+                color: #e0f2fe !important;
             }
             body.light-theme #main-header.header-cyber .cyber-teks {
-                color: #fde047 !important;
-                text-shadow: 0 0 12px rgba(251, 191, 36, 0.85) !important;
+                color: #7dd3fc !important;
+                text-shadow: 0 0 12px rgba(56, 189, 248, 0.85) !important;
             }
 
             .kaca-panel-cyber {
                 position: relative;
                 z-index: 5;
-                background: rgba(11, 19, 43, 0.62) !important;
+                background: rgba(8, 47, 73, 0.56) !important;
                 padding: 14px 22px;
                 border-radius: 14px;
-                box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-                border: 1px solid rgba(251, 191, 36, 0.42);
+                box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(224, 242, 254, 0.22);
+                border: 1px solid rgba(125, 211, 252, 0.45);
                 backdrop-filter: blur(8px);
             }
             body.light-theme .kaca-panel-cyber {
-                background: rgba(15, 23, 42, 0.58) !important;
-                border-color: rgba(251, 191, 36, 0.48) !important;
+                background: rgba(12, 34, 62, 0.55) !important;
+                border-color: rgba(125, 211, 252, 0.52) !important;
             }
 
             .cyber-teks {
                 margin: 10px 0 0 0 !important;
-                color: #fde047 !important;
+                color: #7dd3fc !important;
                 font-size: 15px !important;
                 font-weight: 900 !important;
-                letter-spacing: 1.3px;
-                text-shadow: 0 0 10px rgba(251, 191, 36, 0.8), 0 2px 6px rgba(15, 23, 42, 0.9);
+                letter-spacing: 1.2px;
+                text-shadow: 0 0 10px rgba(56, 189, 248, 0.8), 0 2px 6px rgba(15, 23, 42, 0.9);
                 text-transform: uppercase;
-                animation: pulseGoldNewYear 2s infinite alternate;
+                animation: pulseAquaJanuary 2.2s infinite alternate;
             }
 
-            @keyframes pulseGoldNewYear {
-                from { text-shadow: 0 0 6px #f59e0b, 0 0 14px #ec4899; }
-                to { text-shadow: 0 0 16px #fde047, 0 0 28px #38bdf8; }
+            @keyframes pulseAquaJanuary {
+                from { text-shadow: 0 0 6px #0284c7, 0 0 14px #2dd4bf; }
+                to { text-shadow: 0 0 16px #bae6fd, 0 0 28px #38bdf8; }
             }
 
-            .ny-festive-badge {
+            .jan-festive-badge {
                 display: inline-flex;
                 align-items: center;
                 gap: 8px;
-                background: linear-gradient(90deg, rgba(245, 158, 11, 0.25), rgba(236, 72, 153, 0.25));
-                border: 1px solid rgba(253, 224, 71, 0.65);
+                background: linear-gradient(90deg, rgba(56, 189, 248, 0.28), rgba(45, 212, 191, 0.28));
+                border: 1px solid rgba(186, 230, 253, 0.7);
                 padding: 4px 16px;
                 border-radius: 999px;
                 font-size: 12px;
                 font-weight: 800;
-                color: #fef08a !important;
+                color: #e0f2fe !important;
                 margin-bottom: 8px;
                 letter-spacing: 1px;
             }
 
-            /* Emblem Kembang Api 2027 Interaktif di Kanan Header */
-            .header-firework-wrap {
+            /* Emblem Januari 2027 Interaktif di Kanan Header */
+            .header-january-wrap {
                 display: flex;
                 flex-direction: column;
                 align-items: center;
@@ -667,26 +667,26 @@ table {
                 cursor: pointer;
                 transition: transform 0.25s ease;
             }
-            .header-firework-wrap:hover {
+            .header-january-wrap:hover {
                 transform: scale(1.07);
             }
-            .ny-emblem-svg {
-                width: 96px;
-                height: 84px;
-                filter: drop-shadow(0 4px 14px rgba(251, 191, 36, 0.55));
-                animation: nyFloat 2.8s ease-in-out infinite;
+            .jan-emblem-svg {
+                width: 102px;
+                height: 86px;
+                filter: drop-shadow(0 4px 14px rgba(56, 189, 248, 0.55));
+                animation: janFloat 3s ease-in-out infinite;
             }
-            .ny-burst-ray {
-                transform-origin: 50px 36px;
-                animation: nySparkPulse 1.8s ease-in-out infinite alternate;
+            .jan-crystal-spin {
+                transform-origin: 60px 28px;
+                animation: janSparkPulse 2.4s ease-in-out infinite alternate;
             }
-            @keyframes nyFloat {
+            @keyframes janFloat {
                 0%, 100% { transform: translateY(0px); }
                 50% { transform: translateY(-5px); }
             }
-            @keyframes nySparkPulse {
-                0% { opacity: 0.55; transform: scale(0.92); }
-                100% { opacity: 1; transform: scale(1.08); }
+            @keyframes janSparkPulse {
+                0% { opacity: 0.75; transform: scale(0.94) rotate(0deg); }
+                100% { opacity: 1; transform: scale(1.06) rotate(15deg); }
             }
 
             @media (max-width: 768px) {
@@ -696,63 +696,57 @@ table {
         </style>
 
         <header id="main-header" class="header-cyber">
-            <!-- Canvas Kembang Api Mini di Dalam Header -->
-            <canvas id="header-fireworks-canvas" aria-hidden="true"></canvas>
+            <!-- Canvas Kristal Januari Mini di Dalam Header -->
+            <canvas id="header-january-canvas" aria-hidden="true"></canvas>
 
-            <!-- Bagian Kiri (Logo + Dekorasi Tahun Baru) -->
+            <!-- Bagian Kiri (Logo + Dekorasi Bulan Januari 2027) -->
             <div class="kaca-panel-cyber" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding: 12px 16px;">
-                <span style="font-size:18px; margin-bottom:4px; color:#fde047 !important;">🎆✨🥂</span>
-                <img src="https://i.ibb.co.com/4RWMGX0P/logo-tanpa-background-png.png" alt="PT Tirta Teknosys" style="height: 62px; width: auto; object-fit: contain; filter: drop-shadow(0 0 10px rgba(254, 240, 138, 0.65));" onerror="this.style.display='none';">
+                <span style="font-size:18px; margin-bottom:4px; color:#bae6fd !important;">❄️💧📅</span>
+                <img src="https://i.ibb.co.com/4RWMGX0P/logo-tanpa-background-png.png" alt="PT Tirta Teknosys" style="height: 62px; width: auto; object-fit: contain; filter: drop-shadow(0 0 10px rgba(125, 211, 252, 0.75));" onerror="this.style.display='none';">
             </div>
 
-            <!-- Bagian Tengah (Judul & Ucapan Tahun Baru 2027) -->
+            <!-- Bagian Tengah (Judul & Tema Bulan Januari 2027) -->
             <div class="kaca-panel-cyber" style="text-align: center; flex: 1; margin: 0 15px;">
-                <div class="ny-festive-badge">🎆 HAPPY NEW YEAR 2027 • SELAMAT TAHUN BARU 🎇</div>
+                <div class="jan-festive-badge">❄️ EDISI JANUARI 2027 • AWAL TAHUN PRODUKTIF 📅</div>
                 <h2 style="margin: 0; color: #fff; font-size: 28px; font-weight: 800; text-transform: uppercase; letter-spacing: 2px;">Daily Report Produksi</h2>
-                <p class="ny-subtitle" style="margin: 6px 0 0 0; color: #fef08a; font-size: 16px; font-weight: bold; letter-spacing: 1px;">PT. TIRTA TEKNOSYS | Water Treatment Specialist</p>
-                <p class="ny-desc" style="margin: 5px 0 0 0; color: #bae6fd; font-size: 13px; font-weight: 600; letter-spacing: 0.5px;">Sistem Monitoring Terintegrasi Real-time Analytics &amp; Manajemen KPI Operator</p>
+                <p class="jan-subtitle" style="margin: 6px 0 0 0; color: #bae6fd; font-size: 16px; font-weight: bold; letter-spacing: 1px;">PT. TIRTA TEKNOSYS | Water Treatment Specialist</p>
+                <p class="jan-desc" style="margin: 5px 0 0 0; color: #ccfbf1; font-size: 13px; font-weight: 600; letter-spacing: 0.5px;">Sistem Monitoring Terintegrasi Real-time Analytics &amp; Manajemen KPI Operator</p>
 
-                <p class="cyber-teks">🎇 Tahun Baru 2027: Semangat Baru, Kualitas Unggul &amp; Target Tembus 100%! 🎆</p>
+                <p class="cyber-teks">❄️ Januari 2027: Langkah Awal Presisi, Kualitas Unggul &amp; Target Tembus 100%! 💧</p>
 
-                <div class="live-indicator-container" style="background: rgba(0,0,0,0.48); border-color: #fbbf24; margin-top: 12px;">
-                    <div class="live-dot" style="background-color:#4ade80; box-shadow:0 0 8px #4ade80;"></div>
-                    <span id="realtime-clock" style="color:#fef08a; font-weight:700; font-size:13px; letter-spacing:1px; font-family:'Courier New', monospace;">Loading Time...</span>
+                <div class="live-indicator-container" style="background: rgba(0,0,0,0.45); border-color: #38bdf8; margin-top: 12px;">
+                    <div class="live-dot" style="background-color:#2dd4bf; box-shadow:0 0 8px #2dd4bf;"></div>
+                    <span id="realtime-clock" style="color:#e0f2fe; font-weight:700; font-size:13px; letter-spacing:1px; font-family:'Courier New', monospace;">Loading Time...</span>
                 </div>
             </div>
 
-            <!-- Bagian Kanan (Emblem Kembang Api 2027 Interaktif) -->
-            <div class="kaca-panel-cyber header-firework-wrap" style="padding: 10px 16px;" onclick="if(window.triggerFireworksShow) window.triggerFireworksShow()" title="Klik untuk ledakkan kembang api Tahun Baru 2027!">
-                <svg class="ny-emblem-svg" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" aria-label="Kembang Api Tahun Baru 2027">
+            <!-- Bagian Kanan (Emblem Januari 2027 Interaktif) -->
+            <div class="kaca-panel-cyber header-january-wrap" style="padding: 10px 16px;" onclick="if(window.triggerJanuaryShow) window.triggerJanuaryShow()" title="Klik untuk efek kristal Januari 2027!">
+                <svg class="jan-emblem-svg" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" aria-label="Tema Bulan Januari 2027">
                     <defs>
-                        <linearGradient id="nyGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#fef08a"/>
-                            <stop offset="50%" stop-color="#fbbf24"/>
-                            <stop offset="100%" stop-color="#f97316"/>
+                        <linearGradient id="janIceGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#e0f2fe"/>
+                            <stop offset="50%" stop-color="#38bdf8"/>
+                            <stop offset="100%" stop-color="#2dd4bf"/>
                         </linearGradient>
                     </defs>
-                    <!-- Ledakan Kembang Api Utama -->
-                    <g class="ny-burst-ray">
-                        <line x1="60" y1="32" x2="60" y2="8" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/>
-                        <line x1="60" y1="32" x2="60" y2="54" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/>
-                        <line x1="60" y1="32" x2="36" y2="32" stroke="#f472b6" stroke-width="2.5" stroke-linecap="round"/>
-                        <line x1="60" y1="32" x2="84" y2="32" stroke="#34d399" stroke-width="2.5" stroke-linecap="round"/>
-                        <line x1="60" y1="32" x2="43" y2="15" stroke="#fb923c" stroke-width="2.2" stroke-linecap="round"/>
-                        <line x1="60" y1="32" x2="77" y2="15" stroke="#a78bfa" stroke-width="2.2" stroke-linecap="round"/>
-                        <line x1="60" y1="32" x2="43" y2="49" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
-                        <line x1="60" y1="32" x2="77" y2="49" stroke="#fde047" stroke-width="2" stroke-linecap="round"/>
-                        <circle cx="60" cy="8" r="2.6" fill="#fef08a"/>
-                        <circle cx="36" cy="32" r="2.6" fill="#f472b6"/>
-                        <circle cx="84" cy="32" r="2.6" fill="#34d399"/>
-                        <circle cx="43" cy="15" r="2.3" fill="#fb923c"/>
-                        <circle cx="77" cy="15" r="2.3" fill="#c084fc"/>
-                        <circle cx="24" cy="20" r="1.8" fill="#38bdf8"/>
-                        <circle cx="96" cy="20" r="1.8" fill="#fde047"/>
-                        <circle cx="60" cy="32" r="4.5" fill="#ffffff"/>
+                    <!-- Kristal Salju & Air Januari -->
+                    <g class="jan-crystal-spin" stroke="#e0f2fe" stroke-linecap="round">
+                        <line x1="60" y1="8" x2="60" y2="48" stroke="#7dd3fc" stroke-width="2.4"/>
+                        <line x1="40" y1="28" x2="80" y2="28" stroke="#2dd4bf" stroke-width="2.4"/>
+                        <line x1="46" y1="14" x2="74" y2="42" stroke="#bae6fd" stroke-width="2"/>
+                        <line x1="74" y1="14" x2="46" y2="42" stroke="#bae6fd" stroke-width="2"/>
+                        <circle cx="60" cy="8" r="2.5" fill="#e0f2fe"/>
+                        <circle cx="60" cy="48" r="2.5" fill="#7dd3fc"/>
+                        <circle cx="40" cy="28" r="2.5" fill="#2dd4bf"/>
+                        <circle cx="80" cy="28" r="2.5" fill="#2dd4bf"/>
+                        <circle cx="60" cy="28" r="4.5" fill="#ffffff"/>
                     </g>
-                    <!-- Teks Tahun 2027 -->
-                    <text x="60" y="84" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="900" font-size="28" fill="url(#nyGoldGrad)" letter-spacing="2">2027</text>
+                    <!-- Teks JANUARI 2027 -->
+                    <text x="60" y="72" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="900" font-size="16" fill="#bae6fd" letter-spacing="3">JANUARI</text>
+                    <text x="60" y="94" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="900" font-size="22" fill="url(#janIceGrad)" letter-spacing="2">2027</text>
                 </svg>
-                <span style="font-size:10px; font-weight:800; color:#fde047 !important; letter-spacing:0.6px; text-transform:uppercase;">Klik Ledakkan! 🎆</span>
+                <span style="font-size:10px; font-weight:800; color:#bae6fd !important; letter-spacing:0.6px; text-transform:uppercase;">Klik Efek Salju! ❄️</span>
             </div>
         </header>
 
@@ -1115,10 +1109,13 @@ onclick="aktifkanNotifikasiManual()">🔔 AKTIFKAN NOTIF</button>
                                 <th>Status</th>
                                 <th style="min-width: 145px;">Pencapaian (%)</th>
                                 <th>Grade</th>
+                                <th style="min-width: 265px;">📋 Action Plan &amp; Target 💡</th>
+                                <th style="min-width: 235px;">🔎 Keterangan Penyebab Nilai</th>
+                                <th style="min-width: 235px;">💡 Saran Perbaikan Operator</th>
                             </tr>
                         </thead>
                         <tbody id="production-target-body">
-                            <tr><td colspan="9" style="text-align:center; color:var(--text-muted); padding: 20px;">Memuat data pencapaian target produksi...</td></tr>
+                            <tr><td colspan="12" style="text-align:center; color:var(--text-muted); padding: 20px;">Memuat data pencapaian target produksi...</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -1616,9 +1613,9 @@ onclick="aktifkanNotifikasiManual()">🔔 AKTIFKAN NOTIF</button>
                                 <th>QC (15%)</th>
                                 <th style="min-width: 145px;">Nilai KPI (%)</th>
                                 <th>Grade</th>
+                                <th style="min-width: 265px;">📋 Action Plan &amp; Target 💡</th>
                                 <th style="min-width: 240px;">🔎 Keterangan Penyebab Nilai</th>
                                 <th style="min-width: 240px;">💡 Saran Perbaikan Operator</th>
-                                <th style="min-width: 260px;">📋 Action Plan &amp; Target</th>
                             </tr>
                         </thead>
                         <tbody id="operator-ranking-body"></tbody>
@@ -1652,9 +1649,9 @@ onclick="aktifkanNotifikasiManual()">🔔 AKTIFKAN NOTIF</button>
                                 <th>QC (15%)</th>
                                 <th style="min-width: 145px;">Nilai KPI (%)</th>
                                 <th>Grade</th>
+                                <th style="min-width: 265px;">📋 Action Plan &amp; Target 💡</th>
                                 <th style="min-width: 240px;">🔎 Keterangan Penyebab Nilai</th>
                                 <th style="min-width: 240px;">💡 Saran Perbaikan Operator</th>
-                                <th style="min-width: 260px;">📋 Action Plan &amp; Target</th>
                             </tr>
                         </thead>
                         <tbody id="operator-ranking-plumbing-body"></tbody>
@@ -1685,9 +1682,9 @@ onclick="aktifkanNotifikasiManual()">🔔 AKTIFKAN NOTIF</button>
                                 <th>QC (15%)</th>
                                 <th style="min-width: 145px;">Nilai KPI (%)</th>
                                 <th>Grade</th>
+                                <th style="min-width: 265px;">📋 Action Plan &amp; Target 💡</th>
                                 <th style="min-width: 240px;">🔎 Keterangan Penyebab Nilai</th>
                                 <th style="min-width: 240px;">💡 Saran Perbaikan Operator</th>
-                                <th style="min-width: 260px;">📋 Action Plan &amp; Target</th>
                             </tr>
                         </thead>
                         <tbody id="operator-ranking-welding-body"></tbody>
@@ -2238,12 +2235,13 @@ onclick="aktifkanNotifikasiManual()">🔔 AKTIFKAN NOTIF</button>
             <span>📋 Atur Action Plan KPI Operator</span>
             <span onclick="closeKPIActionPlanModal()" style="cursor:pointer; color:var(--danger-glow); font-size:18px;">✖</span>
         </h3>
+        <input type="hidden" id="ap-entity-type" value="kpi">
         <input type="hidden" id="ap-op-name">
         <input type="hidden" id="ap-period-key">
 
         <div style="margin-top: 10px; padding: 8px 12px; border-radius: 8px; background: rgba(16, 185, 129, 0.1); border: 1px dashed rgba(16, 185, 129, 0.4); font-size: 12px;">
-            👷 <b>Operator:</b> <span id="ap-display-op" style="color: var(--emerald-glow); font-weight: 800;">-</span> &nbsp;|&nbsp;
-            📅 <b>Periode:</b> <span id="ap-display-period" style="font-weight: 700;">-</span>
+            <span id="ap-label-subject">👷 <b>Operator:</b></span> <span id="ap-display-op" style="color: var(--emerald-glow); font-weight: 800;">-</span> &nbsp;|&nbsp;
+            <span id="ap-label-meta">📅 <b>Periode:</b></span> <span id="ap-display-period" style="font-weight: 700;">-</span>
         </div>
 
         <div class="unified-grid" style="margin-top: 14px; gap: 12px;">
@@ -2277,6 +2275,58 @@ onclick="aktifkanNotifikasiManual()">🔔 AKTIFKAN NOTIF</button>
             <button type="button" class="btn-prod" style="flex:1; height:44px; border:none; border-radius:8px; color:#fff; font-weight:800; cursor:pointer; text-transform:uppercase;" onclick="submitKPIActionPlan()">💾 Simpan Action Plan</button>
             <button type="button" class="btn-delete" style="height:44px; padding:0 14px;" onclick="clearKPIActionPlan()" title="Hapus Action Plan Khusus dan gunakan otomatis saja">🗑️ Hapus Custom</button>
             <button type="button" class="btn-search-clear" style="height:44px; padding:0 16px;" onclick="closeKPIActionPlanModal()">Batal</button>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================== -->
+<!-- 5. KOTAK MODAL EDIT TARGET DEADLINE (MUDAH)    -->
+<!-- ============================================== -->
+<div id="edit-target-deadline-modal" class="modal" style="z-index: 10003;">
+    <div class="modal-content" style="max-width: 560px; border-color: var(--blue-glow); text-align: left;">
+        <h3 style="color: var(--blue-glow); margin-top: 0; border-bottom: 1px solid var(--panel-border); padding-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
+            <span>📅 Edit Target Selesai SPP (Auto-Sync Produksi)</span>
+            <span onclick="closeEditTargetModal()" style="cursor:pointer; color:var(--danger-glow); font-size:18px;">✖</span>
+        </h3>
+        <input type="hidden" id="etd-firebase-key">
+        <input type="hidden" id="etd-spp-no">
+
+        <div style="margin-top: 10px; padding: 10px 14px; border-radius: 8px; background: rgba(56, 189, 248, 0.1); border: 1px dashed rgba(56, 189, 248, 0.45); font-size: 12px; line-height: 1.6;">
+            <div>📁 <b>No. SPP:</b> <span id="etd-display-spp" style="color: var(--blue-glow); font-weight: 800;">-</span> &nbsp;|&nbsp; 📦 <span id="etd-display-product" style="font-weight: 700;">-</span></div>
+            <div>🟢 <b>Mulai / Rilis:</b> <span id="etd-display-start">-</span> &nbsp;|&nbsp; ⏱️ <b>Target Saat Ini:</b> <span id="etd-display-current" style="color: var(--warning-glow); font-weight: 800;">-</span></div>
+        </div>
+
+        <div class="unified-grid" style="margin-top: 14px; gap: 12px;">
+            <div class="form-group full-width-group">
+                <label style="color: var(--emerald-glow);">📅 Pilih Tanggal &amp; Jam Target Selesai Baru (Paling Mudah)</label>
+                <input type="datetime-local" id="etd-date-input" onchange="syncTargetHoursFromDate()" oninput="syncTargetHoursFromDate()" style="border-color: var(--emerald-glow); font-weight: 700;">
+                <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
+                    <button type="button" class="btn-action-trigger" style="padding:5px 10px; font-size:11px; min-width:auto;" onclick="quickShiftTargetDate(1)">+1 Hari</button>
+                    <button type="button" class="btn-action-trigger" style="padding:5px 10px; font-size:11px; min-width:auto;" onclick="quickShiftTargetDate(2)">+2 Hari</button>
+                    <button type="button" class="btn-action-trigger" style="padding:5px 10px; font-size:11px; min-width:auto;" onclick="quickShiftTargetDate(4)">+4 Hari</button>
+                    <button type="button" class="btn-action-trigger" style="padding:5px 10px; font-size:11px; min-width:auto;" onclick="quickShiftTargetDate(7)">+7 Hari</button>
+                    <button type="button" class="btn-action-trigger" style="padding:5px 10px; font-size:11px; min-width:auto; border-color:var(--blue-glow); color:var(--blue-glow);" onclick="setTargetTime16()">🕓 Set Jam 16:00</button>
+                </div>
+            </div>
+
+            <div class="form-group full-width-group">
+                <label style="color: var(--blue-glow);">⏱️ Atau Atur Berdasarkan Target Jam Kerja (Otomatis Hitung Tanggal)</label>
+                <div style="display:flex; gap:10px; align-items:center;">
+                    <input type="number" id="etd-hours-input" min="1" step="0.5" placeholder="Misal: 24" oninput="syncTargetDateFromHours()" style="flex:1; border-color: var(--blue-glow); font-weight: 700;">
+                    <span style="font-size:12px; font-weight:700; color:var(--text-muted); white-space:nowrap;">Jam Kerja Efektif</span>
+                </div>
+            </div>
+
+            <div class="form-group full-width-group">
+                <div id="etd-preview-box" style="padding: 10px 12px; border-radius: 8px; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.4); font-size: 12px; font-weight: 700; color: var(--emerald-glow); line-height: 1.5;">
+                    ✅ Pilih tanggal selesai baru (misal tgl 5 Jan 2027), otomatis memperbarui Laporan Produksi, Monitoring, Pencapaian Target &amp; KPI.
+                </div>
+            </div>
+        </div>
+
+        <div style="display:flex; gap:10px; margin-top: 20px; flex-wrap: wrap;">
+            <button type="button" class="btn-prod" style="flex:1; height:44px; border:none; border-radius:8px; color:#fff; font-weight:800; cursor:pointer; text-transform:uppercase;" onclick="submitEditTargetDeadline()">💾 Simpan &amp; Update Laporan Produksi</button>
+            <button type="button" class="btn-search-clear" style="height:44px; padding:0 16px;" onclick="closeEditTargetModal()">Batal</button>
         </div>
     </div>
 </div>
@@ -5352,6 +5402,25 @@ const PENJEDAAN_STATUS_LIST = ['Idle Time', 'Stoppage', 'Takeover', 'Lanjutkan B
         "Arliston Sirait": "6281288073259"
     };
 
+    // Helper terpusat: Prioritaskan Target Jam hasil Edit (customTargetHours) sebelum kamus produk
+    window.getEffectiveTargetHours = function(spp) {
+        if (!spp) return 8;
+        if (parseFloat(spp.customTargetHours) > 0) {
+            return Math.round(parseFloat(spp.customTargetHours) * 10) / 10;
+        }
+        if (parseFloat(spp.splTargetHours) > 0) {
+            return Math.round(parseFloat(spp.splTargetHours) * 10) / 10;
+        }
+        if (typeof PRODUCT_DICTIONARY !== 'undefined' && PRODUCT_DICTIONARY[spp.product]) {
+            return PRODUCT_DICTIONARY[spp.product].hours;
+        }
+        if (spp.isLocked && spp.startTimeObjectMs && spp.deadlineRawObjectMs) {
+            const diffT = Math.abs(window.getWorkingTimeDiff(spp.startTimeObjectMs, spp.deadlineRawObjectMs)) / 3600000;
+            return Math.max(1, Math.round(diffT * 10) / 10);
+        }
+        return 8;
+    };
+
     window.renderRealtimeWAMonitor = function() {
         const tbody = document.getElementById('wa-monitor-body'); if (!tbody) return;
         // Ubah sumber data agar mengikuti filter waktu global
@@ -5378,8 +5447,10 @@ const PENJEDAAN_STATUS_LIST = ['Idle Time', 'Stoppage', 'Takeover', 'Lanjutkan B
             
             let badgeHTML = window.getStatusBadge(item.status);
 
+            const effTargetH = window.getEffectiveTargetHours ? window.getEffectiveTargetHours(item) : (PRODUCT_DICTIONARY[item.product] ? PRODUCT_DICTIONARY[item.product].hours : '-');
+            const deadlineDisplayWA = (item.formattedDeadline && item.formattedDeadline !== 'Belum dimulai') ? `${item.formattedDeadline}<br><span style="font-size:11px; color:var(--warning-glow);">(${effTargetH} Jam)</span>` : `${effTargetH} Jam`;
             htmlRows += `<tr style="border-left: 3px solid var(--purple-glow);"><td><strong>${item.no}</strong></td><td><span style="font-weight:700;">${item.product}</span></td>
-            <td><code style="color:var(--blue-glow); font-weight:700;">${PRODUCT_DICTIONARY[item.product] ? PRODUCT_DICTIONARY[item.product].hours + " Jam" : "-"}</code></td>
+            <td><code style="color:var(--blue-glow); font-weight:700;">${deadlineDisplayWA}</code></td>
             <td><span style="${cdStyle}">${cdText}</span></td><td>${badgeHTML}</td><td><button type="button" class="btn-wa" onclick="sendWhatsAppReminder('${item.no}', '${cdText.replace(/'/g, "\\'")}')">Kirim WA</button></td></tr>`;
         }); 
         tbody.innerHTML = htmlRows;
@@ -5915,6 +5986,7 @@ window.editRekapKhusus = function(sppNo) {
                      "4. Tanggal Mulai Dikerjakan\n" +
                      "5. Tanggal Selesai (Aktual)\n" +
                      "6. Status Pekerjaan (Contoh: Selesai, Proses)\n" +
+                     "10. 📅 Edit Target Selesai (Tanggal/Jam — Auto Sync Produksi)\n" +
                      "8. Edit No. Produksi\n\n" +
                      "--- HAPUS DATA ---\n" +
                      "9. 👁️ Sembunyikan Sementara dari Rekap (Khusus Dev)\n" +
@@ -6073,6 +6145,10 @@ if (['1', '2', '3'].includes(choice)) {
                 window.dbUpdateSPP(matchedSPP.firebaseKey, { isHiddenRekapKhusus: true });
                 alert("✅ Data berhasil disembunyikan sementara dari Rekap Khusus.");
             }
+        }
+    } else if (choice === '10') {
+        if (typeof window.openEditTargetModal === 'function') {
+            window.openEditTargetModal(matchedSPP.firebaseKey);
         }
     } else {
         alert("Pilihan tidak valid!");
@@ -6487,11 +6563,7 @@ window.toggleOperatorRankingView = function() {
             const involvedOps = [...new Set(validLogs.map(l => l.operator))];
             const dict = PRODUCT_DICTIONARY[spp.product];
             const targetOps = dict ? dict.ops : 1;
-            let targetHours = dict ? dict.hours : (parseFloat(spp.splTargetHours) || 8);
-            if (!dict && !(parseFloat(spp.splTargetHours) > 0) && spp.isLocked && spp.startTimeObjectMs && spp.deadlineRawObjectMs) {
-                const diffT = Math.abs(window.getWorkingTimeDiff(spp.startTimeObjectMs, spp.deadlineRawObjectMs)) / 3600000;
-                targetHours = Math.max(1, Math.round(diffT * 10) / 10);
-            }
+            let targetHours = window.getEffectiveTargetHours ? window.getEffectiveTargetHours(spp) : (dict ? dict.hours : (parseFloat(spp.splTargetHours) || 8));
             const qty = parseInt(spp.qty) || 1;
             const weightHours = Math.max(1, targetHours * qty);
 
@@ -7342,9 +7414,9 @@ window.toggleOperatorRankingView = function() {
                 <th>QC (15%)</th>
                 <th style="min-width: 145px;">Nilai KPI (%)</th>
                 <th>Grade</th>
+                <th style="min-width: 265px;">📋 Action Plan &amp; Target 💡</th>
                 <th style="min-width: 235px;">🔎 Keterangan Penyebab Nilai</th>
                 <th style="min-width: 235px;">💡 Saran Perbaikan Operator</th>
-                <th style="min-width: 265px;">📋 Action Plan &amp; Target</th>
                 ${isKPIEditor ? '<th style="text-align:center;">Aksi</th>' : ''}
             `;
         }
@@ -7471,9 +7543,9 @@ window.toggleOperatorRankingView = function() {
                     </div>
                 </td>
                 <td style="white-space: normal; min-width: 105px;"><span class="badge" style="background:${op.color}22; color:${op.color}; border:1px solid ${op.color};">Grade ${op.grade}</span><div style="font-size:10.5px; color:${op.color}; font-weight:700; margin-top:3px;">${op.statusText}</div></td>
+                <td style="white-space: normal; min-width: 265px; max-width: 340px;">${actionPlanHtml}</td>
                 <td style="white-space: normal; min-width: 235px; max-width: 295px;">${reasonHtml}</td>
                 <td style="white-space: normal; min-width: 235px; max-width: 295px;">${adviceHtml}</td>
-                <td style="white-space: normal; min-width: 265px; max-width: 340px;">${actionPlanHtml}</td>
                 ${actionCell}
             </tr>`;
         });
@@ -7710,9 +7782,9 @@ window.toggleOperatorRankingView = function() {
                         <td align="center"><b>${op.persenKPI}%</b></td>
                         <td align="center"><b>Grade ${op.grade}</b></td>
                         <td>${esc(op.statusText)}</td>
+                        <td>${esc(op.actionPlanPlainText)}</td>
                         <td>${esc(op.reasonPlainText)}</td>
                         <td>${esc(op.advicePlainText)}</td>
-                        <td>${esc(op.actionPlanPlainText)}</td>
                     </tr>`;
                 }).join('');
 
@@ -7743,9 +7815,9 @@ window.toggleOperatorRankingView = function() {
                             <th>Nilai KPI (%)</th>
                             <th>Grade</th>
                             <th>Predikat</th>
+                            <th>📋 Action Plan &amp; Target 💡</th>
                             <th>Keterangan Penyebab Nilai</th>
                             <th>Saran Perbaikan Operator</th>
-                            <th>Action Plan &amp; Target (Rencana Tindak Lanjut)</th>
                         </tr>
                     </thead>
                     <tbody>${opRows}</tbody>
@@ -7810,9 +7882,9 @@ window.toggleOperatorRankingView = function() {
                         <td>${op.poinQC}/15</td>
                         <td><b>${op.persenKPI}%</b></td>
                         <td><b>Grade ${op.grade}</b></td>
+                        <td style="text-align:left;">${esc(op.actionPlanPlainText)}</td>
                         <td style="text-align:left;">${esc(op.reasonPlainText)}</td>
                         <td style="text-align:left;">${esc(op.advicePlainText)}</td>
-                        <td style="text-align:left;">${esc(op.actionPlanPlainText)}</td>
                     </tr>
                 `).join('');
 
@@ -7830,9 +7902,9 @@ window.toggleOperatorRankingView = function() {
                             <th>QC</th>
                             <th>KPI (%)</th>
                             <th>Grade</th>
+                            <th>📋 Action Plan &amp; Target 💡</th>
                             <th>Keterangan Penyebab Nilai</th>
                             <th>Saran Perbaikan Operator</th>
-                            <th>Action Plan &amp; Target</th>
                         </tr>
                     </thead>
                     <tbody>${rowsHtml}</tbody>
@@ -7876,8 +7948,13 @@ window.toggleOperatorRankingView = function() {
         const modal = document.getElementById('kpi-action-plan-modal');
         if (!modal) return;
 
+        document.getElementById('ap-entity-type').value = 'kpi';
         document.getElementById('ap-op-name').value = opName;
         document.getElementById('ap-period-key').value = win.periodKey;
+        const lblSub = document.getElementById('ap-label-subject');
+        const lblMeta = document.getElementById('ap-label-meta');
+        if (lblSub) lblSub.innerHTML = '👷 <b>Operator:</b>';
+        if (lblMeta) lblMeta.innerHTML = '📅 <b>Periode:</b>';
         document.getElementById('ap-display-op').innerText = opName;
         document.getElementById('ap-display-period').innerText = `${win.label} (${win.periodKey})`;
 
@@ -7890,13 +7967,40 @@ window.toggleOperatorRankingView = function() {
         modal.style.display = 'flex';
     };
 
+    window.openTargetProdActionPlanModal = function(sppNo) {
+        const matchedSPP = (window.databaseMasterSPP || []).find(s => s.no === sppNo);
+        const safeKey = window.safeKPIKey ? window.safeKPIKey(sppNo) : String(sppNo || '').trim().replace(/[.#$\[\]\/]/g, '_');
+        const curr = (window.databaseTargetProdAdj && window.databaseTargetProdAdj[safeKey]) ? window.databaseTargetProdAdj[safeKey] : {};
+        const modal = document.getElementById('kpi-action-plan-modal');
+        if (!modal) return;
+
+        document.getElementById('ap-entity-type').value = 'target_prod';
+        document.getElementById('ap-op-name').value = sppNo;
+        document.getElementById('ap-period-key').value = safeKey;
+        const lblSub = document.getElementById('ap-label-subject');
+        const lblMeta = document.getElementById('ap-label-meta');
+        if (lblSub) lblSub.innerHTML = '📁 <b>No. SPP:</b>';
+        if (lblMeta) lblMeta.innerHTML = '📦 <b>Produk:</b>';
+        document.getElementById('ap-display-op').innerText = sppNo;
+        document.getElementById('ap-display-period').innerText = matchedSPP ? matchedSPP.product : '-';
+
+        document.getElementById('ap-text').value = curr.actionPlanText || '';
+        document.getElementById('ap-target').value = curr.actionPlanTarget || '';
+        document.getElementById('ap-pic').value = curr.actionPlanPic || 'Tim Produksi & Leader';
+        document.getElementById('ap-due').value = curr.actionPlanDue || '';
+        document.getElementById('ap-status').value = curr.actionPlanStatus || 'Belum Mulai';
+
+        modal.style.display = 'flex';
+    };
+
     window.closeKPIActionPlanModal = function() {
         const modal = document.getElementById('kpi-action-plan-modal');
         if (modal) modal.style.display = 'none';
     };
 
     window.submitKPIActionPlan = function() {
-        const opName = document.getElementById('ap-op-name').value;
+        const entityType = document.getElementById('ap-entity-type')?.value || 'kpi';
+        const subjectName = document.getElementById('ap-op-name').value;
         const periodKey = document.getElementById('ap-period-key').value;
         const text = document.getElementById('ap-text').value.trim();
         const target = document.getElementById('ap-target').value.trim();
@@ -7904,36 +8008,45 @@ window.toggleOperatorRankingView = function() {
         const due = document.getElementById('ap-due').value.trim();
         const status = document.getElementById('ap-status').value;
 
-        if (!opName || !periodKey) return;
+        if (!subjectName || !periodKey) return;
         if (!text) {
             alert("⚠️ Harap isi Rencana Tindak Lanjut (Action Plan) terlebih dahulu!");
             return;
         }
 
-        const safeOp = window.safeKPIKey(opName);
-        firebase.database().ref(`kpiAdjustments/${periodKey}/${safeOp}`).update({
+        const payload = {
             actionPlanText: text,
             actionPlanTarget: target,
             actionPlanPic: pic,
             actionPlanDue: due,
             actionPlanStatus: status,
             actionPlanUpdatedAt: Date.now()
-        }).then(() => {
+        };
+
+        const refPath = (entityType === 'target_prod')
+            ? `targetProdAdjustments/${periodKey}`
+            : `kpiAdjustments/${periodKey}/${window.safeKPIKey(subjectName)}`;
+
+        firebase.database().ref(refPath).update(payload).then(() => {
             window.closeKPIActionPlanModal();
-            alert(`✅ Action Plan khusus untuk ${opName} berhasil disimpan!`);
+            alert(`✅ Action Plan khusus untuk ${subjectName} berhasil disimpan!`);
         }).catch(err => {
             alert("❌ Gagal menyimpan Action Plan: " + err.message);
         });
     };
 
     window.clearKPIActionPlan = function() {
-        const opName = document.getElementById('ap-op-name').value;
+        const entityType = document.getElementById('ap-entity-type')?.value || 'kpi';
+        const subjectName = document.getElementById('ap-op-name').value;
         const periodKey = document.getElementById('ap-period-key').value;
-        if (!opName || !periodKey) return;
-        if (!confirm(`Hapus Action Plan khusus untuk ${opName} pada periode ini?\n(Action Plan otomatis dari sistem tetap tampil)`)) return;
+        if (!subjectName || !periodKey) return;
+        if (!confirm(`Hapus Action Plan khusus untuk ${subjectName}?\n(Action Plan otomatis dari sistem tetap tampil)`)) return;
 
-        const safeOp = window.safeKPIKey(opName);
-        firebase.database().ref(`kpiAdjustments/${periodKey}/${safeOp}`).update({
+        const refPath = (entityType === 'target_prod')
+            ? `targetProdAdjustments/${periodKey}`
+            : `kpiAdjustments/${periodKey}/${window.safeKPIKey(subjectName)}`;
+
+        firebase.database().ref(refPath).update({
             actionPlanText: null,
             actionPlanTarget: null,
             actionPlanPic: null,
@@ -8317,7 +8430,12 @@ window.toggleOperatorRankingView = function() {
             return;
         }
 
-        if (PRODUCT_DICTIONARY[matchedSPP.product]) {
+        const effHours = window.getEffectiveTargetHours ? window.getEffectiveTargetHours(matchedSPP) : null;
+        if (parseFloat(matchedSPP.customTargetHours) > 0) {
+            document.getElementById('prod-target-ops').value = PRODUCT_DICTIONARY[matchedSPP.product] ? (PRODUCT_DICTIONARY[matchedSPP.product].ops + " Orang") : (matchedSPP.isSPL ? "SPL (Manual)" : "Custom");
+            document.getElementById('prod-deadline-val').value = effHours;
+            document.getElementById('prod-deadline-unit').value = "jam";
+        } else if (PRODUCT_DICTIONARY[matchedSPP.product]) {
             document.getElementById('prod-target-ops').value = PRODUCT_DICTIONARY[matchedSPP.product].ops + " Orang";
             document.getElementById('prod-deadline-val').value = PRODUCT_DICTIONARY[matchedSPP.product].hours;
             document.getElementById('prod-deadline-unit').value = "jam";
@@ -9111,9 +9229,11 @@ window.renderShipmentTable = function() {
         
         onlySPL.forEach(item => {
             let displayStatus = item.isShipped ? '<span class="badge bg-urgent">Digunakan/Terkirim</span>' : window.getStatusBadge(item.status); 
-            let actionBtns = isDev ? `<td><button class="btn-action-trigger" style="background:var(--warning-glow); color:#000; margin-right:5px;" onclick="editMasterSPP('${item.firebaseKey}')">✏️ Edit</button> <button class="btn-delete" onclick="deleteMasterSPP('${item.firebaseKey}')">Hapus</button></td>` : '';
+            let effSplH = window.getEffectiveTargetHours ? window.getEffectiveTargetHours(item) : (item.splTargetHours || '-');
+            let splTargetDisp = (item.formattedDeadline && item.formattedDeadline !== 'Belum dimulai') ? `${item.formattedDeadline}<div style="font-size:10.5px; color:var(--cyan-glow);">(${effSplH} Jam)</div>` : `${effSplH} Jam`;
+            let actionBtns = isDev ? `<td style="white-space:nowrap;"><button class="btn-action-trigger" style="background:var(--emerald-glow); color:#fff; border:none; margin-right:4px;" onclick="openEditTargetModal('${item.firebaseKey}')">📅 Target</button><button class="btn-action-trigger" style="background:var(--warning-glow); color:#000; border:none; margin-right:4px;" onclick="editMasterSPP('${item.firebaseKey}')">✏️ Edit</button><button class="btn-delete" onclick="deleteMasterSPP('${item.firebaseKey}')">Hapus</button></td>` : '';
             tbody.innerHTML += `<tr style="background: rgba(234, 88, 12, 0.05); border-left: 3px solid #ea580c;"><td><strong style="color:#fb923c;">${item.no}</strong></td><td>${item.datetime}</td><td><span class="badge bg-buffer" style="font-size:12px; font-weight:700;">${item.product}</span></td><td>${item.maker}</td><td><b>${item.receiver}</b></td>
-<td><b style="color:var(--warning-glow)">${item.splTargetHours ? item.splTargetHours + " Jam" : (PRODUCT_DICTIONARY[item.product] ? PRODUCT_DICTIONARY[item.product].hours + " Jam" : (item.deadlineRawObjectMs && item.startTimeObjectMs ? Math.round((item.deadlineRawObjectMs - item.startTimeObjectMs) / 3600000) + " Jam" : "-"))}</b></td>
+<td><b style="color:var(--warning-glow)">${splTargetDisp}</b></td>
 <td><span class="badge bg-reguler">${item.priority}</span></td><td>${displayStatus}</td>${actionBtns}</tr>`;
         });
     }; 
@@ -9144,49 +9264,13 @@ window.renderShipmentTable = function() {
             } 
         }
         else if (choice === '6') {
-            let val = prompt("Masukkan Target Deadline Baru dalam satuan JAM (Hanya angka, contoh: 8):");
-            if (val && !isNaN(val)) {
-                let newHours = parseInt(val);
-                updates.deadline = newHours + " jam";
-                
-                let matchedSPP = window.databaseMasterSPP.find(s => s.no === logItem.noSPP);
-                if (matchedSPP && matchedSPP.startTimeObjectMs) {
-                    let newDeadlineMs = window.addWorkingHours(matchedSPP.startTimeObjectMs, newHours);
-                    let d = new Date(newDeadlineMs);
-                    window.dbUpdateSPP(matchedSPP.firebaseKey, {
-                        deadlineRawObjectMs: newDeadlineMs,
-                        formattedDeadline: window.formatDateToString(d)
-                    });
-
-                    let timeDiff = window.getWorkingTimeDiff(logItem.timestampMs, newDeadlineMs);
-                    
-                    if (['Selesai', 'Selesai Awal', 'Telat Selesai'].includes(logItem.status) || logItem.condition.includes("Selesai")) {
-                        if (timeDiff >= 0) {
-                            updates.status = 'Selesai Awal';
-                            updates.condition = 'Pekerjaan Selesai Awal';
-                        } else {
-                            updates.status = 'Telat Selesai';
-                            updates.condition = 'Pekerjaan Selesai Telat';
-                        }
-                    }
-                    
-                    let sisaHtml = "";
-                    if (timeDiff > 0) {
-                        const h = Math.floor(timeDiff / (1000 * 60 * 60));
-                        const m = Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60));
-                        sisaHtml = `<span style="color:var(--emerald-glow); font-weight:bold;">${h} Jam ${m} Menit</span>`;
-                    } else {
-                        const lateMs = Math.abs(timeDiff);
-                        const h = Math.floor(lateMs / (1000 * 60 * 60));
-                        const m = Math.floor((lateMs % (1000 * 60 * 60)) / (1000 * 60));
-                        sisaHtml = `<span style="color:var(--danger-glow); font-weight:bold;">Telat ${h} Jam ${m} Menit</span>`;
-                    }
-                    updates.sisaWaktuSaved = sisaHtml;
-                    updates.msTerlambat = -timeDiff;
-                }
-            } else if (val) {
-                alert("Harap masukkan angka yang valid!"); return;
+            let matchedSPP = window.databaseMasterSPP.find(s => s.no && logItem.noSPP && s.no.trim().toLowerCase() === logItem.noSPP.trim().toLowerCase());
+            if (matchedSPP && typeof window.openEditTargetModal === 'function') {
+                window.openEditTargetModal(matchedSPP.firebaseKey);
+                return;
             }
+            alert("Data Master SPP terkait tidak ditemukan!");
+            return;
         }
         else if (choice === '7') {
             let val = prompt("Masukkan Sisa Waktu Pekerjaan dalam format JAM:MENIT (Contoh: 24:30 untuk 24 jam 30 menit. Jika telat gunakan tanda minus, misal -1:15):");
@@ -9223,9 +9307,11 @@ window.renderShipmentTable = function() {
                 if (matchedSPP && matchedSPP.startTimeObjectMs) {
                     let newDeadlineMs = window.addWorkingHours(logItem.timestampMs, totalMs / (1000 * 60 * 60));
                     let d = new Date(newDeadlineMs);
+                    const calcHrs = Math.max(1, Math.round((Math.abs(window.getWorkingTimeDiff(matchedSPP.startTimeObjectMs, newDeadlineMs)) / 3600000) * 10) / 10);
                     window.dbUpdateSPP(matchedSPP.firebaseKey, {
                         deadlineRawObjectMs: newDeadlineMs,
-                        formattedDeadline: window.formatDateToString(d)
+                        formattedDeadline: window.formatDateToString(d),
+                        customTargetHours: calcHrs
                     });
                 }
             }
@@ -9608,7 +9694,7 @@ window.renderShipmentTable = function() {
         const isAdmin = (window.currentUserRole === "Admin" || window.currentUserRole === "Septi Utami");
         const canEditSPP = (isDev || isAdmin);
         
-        let promptText = "Pilih data SPP/SPL yang ingin diedit:\n1. Status Terkini\n2. Nama Produk\n3. Urgensi Prioritas\n4. Reset Deadline\n5. Tanggal & Jam Keluar\n6. Edit Target Deadline (Jam)\n8. Edit QTY (Jumlah Barang)";
+        let promptText = "Pilih data SPP/SPL yang ingin diedit:\n1. Status Terkini\n2. Nama Produk\n3. Urgensi Prioritas\n4. Reset Deadline\n5. Tanggal & Jam Keluar\n6. 📅 Edit Target Selesai (Tanggal / Jam — Auto Sync Produksi)\n8. Edit QTY (Jumlah Barang)";
         
         if (canEditSPP) {
             promptText += "\n7. Edit No. SPP (Khusus Dev & Admin)";
@@ -9626,6 +9712,7 @@ window.renderShipmentTable = function() {
         else if (choice === '4') { 
             updates.isLocked = false; 
             updates.deadlineRawObjectMs = null; 
+            updates.customTargetHours = null;
             updates.formattedDeadline = "Belum dimulai"; 
         }
         else if (choice === '5') { 
@@ -9641,21 +9728,10 @@ window.renderShipmentTable = function() {
             } 
         }
         else if (choice === '6') {
-            let val = prompt("Masukkan Target Deadline Baru dalam satuan JAM (Hanya angka, contoh: 8):");
-            if (val && !isNaN(val)) {
-                let newHours = parseInt(val);
-                if (matchedSPP && matchedSPP.startTimeObjectMs) {
-                    let newDeadlineMs = window.addWorkingHours(matchedSPP.startTimeObjectMs, newHours);
-                    let d = new Date(newDeadlineMs);
-                    updates.deadlineRawObjectMs = newDeadlineMs;
-                    updates.formattedDeadline = window.formatDateToString(d);
-                } else {
-                    alert("SPP ini belum dimulai oleh operator, tidak bisa mengubah deadline!");
-                    return;
-                }
-            } else if (val) {
-                alert("Harap masukkan angka yang valid!"); return;
+            if (typeof window.openEditTargetModal === 'function') {
+                window.openEditTargetModal(firebaseKey);
             }
+            return;
         }
         else if (choice === '7') {
             if (!canEditSPP) {
@@ -9704,6 +9780,229 @@ window.renderShipmentTable = function() {
             alert("Data SPP/SPL berhasil diperbarui!"); 
         }
     }
+
+
+    // =========================================================================
+    // FITUR EDIT TARGET SELESAI MUDAH DARI RIWAYAT SPP (AUTO-SYNC PRODUKSI)
+    // =========================================================================
+    window._etdRefStartMs = null;
+    window._etdLastEdited = 'date'; // 'date' | 'hours'
+
+    window._toLocalDateTimeInput = function(ms) {
+        const d = new Date(ms);
+        const pad = (n) => ("0" + n).slice(-2);
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    };
+
+    window.openEditTargetModal = function(firebaseKey) {
+        const matchedSPP = (window.databaseMasterSPP || []).find(s => s.firebaseKey === firebaseKey);
+        if (!matchedSPP) {
+            alert("❌ Data SPP tidak ditemukan!");
+            return;
+        }
+        const modal = document.getElementById('edit-target-deadline-modal');
+        if (!modal) return;
+
+        const refStartMs = matchedSPP.startTimeObjectMs || matchedSPP.rawTimestampMs || Date.now();
+        window._etdRefStartMs = refStartMs;
+        window._etdLastEdited = 'date';
+
+        const effHours = window.getEffectiveTargetHours ? window.getEffectiveTargetHours(matchedSPP) : 8;
+        const currentDeadlineMs = matchedSPP.deadlineRawObjectMs
+            ? matchedSPP.deadlineRawObjectMs
+            : window.addWorkingHours(refStartMs, effHours);
+
+        document.getElementById('etd-firebase-key').value = matchedSPP.firebaseKey;
+        document.getElementById('etd-spp-no').value = matchedSPP.no || '';
+        document.getElementById('etd-display-spp').innerText = matchedSPP.no || '-';
+        document.getElementById('etd-display-product').innerText = matchedSPP.product || '-';
+        document.getElementById('etd-display-start').innerText = window.formatDateToString(new Date(refStartMs));
+        document.getElementById('etd-display-current').innerText =
+            (matchedSPP.formattedDeadline && matchedSPP.formattedDeadline !== 'Belum dimulai')
+                ? `${matchedSPP.formattedDeadline} (${effHours} Jam)`
+                : `Belum dikunci (Standar ${effHours} Jam)`;
+
+        document.getElementById('etd-date-input').value = window._toLocalDateTimeInput(currentDeadlineMs);
+        document.getElementById('etd-hours-input').value = effHours;
+        window._updateEtdPreview(currentDeadlineMs, effHours);
+
+        modal.style.display = 'flex';
+    };
+
+    window.closeEditTargetModal = function() {
+        const modal = document.getElementById('edit-target-deadline-modal');
+        if (modal) modal.style.display = 'none';
+    };
+
+    window._updateEtdPreview = function(deadlineMs, hoursVal) {
+        const box = document.getElementById('etd-preview-box');
+        if (!box) return;
+        const fmt = window.formatDateToString(new Date(deadlineMs));
+        const readableH = window.formatWorkingHoursReadable ? window.formatWorkingHoursReadable(hoursVal) : `${hoursVal} Jam`;
+        box.innerHTML = `✅ Target Selesai Baru: <b style="color:var(--blue-glow);">${fmt}</b> &nbsp;(${readableH})<br><span style="font-size:11px; color:var(--text-muted); font-weight:600;">Saat disimpan, sistem otomatis memperbarui Master SPP, seluruh Log Laporan Produksi (History 2), Monitoring Progres, Pencapaian Target Produksi &amp; KPI Operator.</span>`;
+    };
+
+    window.syncTargetHoursFromDate = function() {
+        const val = document.getElementById('etd-date-input')?.value;
+        if (!val) return;
+        const d = new Date(val);
+        if (isNaN(d.getTime())) return;
+        window._etdLastEdited = 'date';
+        const refStartMs = window._etdRefStartMs || Date.now();
+        let diffMs = window.getWorkingTimeDiff(refStartMs, d.getTime());
+        let hrs = Math.max(1, Math.round((Math.abs(diffMs) / 3600000) * 10) / 10);
+        if (diffMs <= 0) hrs = 1;
+        document.getElementById('etd-hours-input').value = hrs;
+        window._updateEtdPreview(d.getTime(), hrs);
+    };
+
+    window.syncTargetDateFromHours = function() {
+        const rawH = parseFloat(document.getElementById('etd-hours-input')?.value);
+        if (isNaN(rawH) || rawH <= 0) return;
+        window._etdLastEdited = 'hours';
+        const refStartMs = window._etdRefStartMs || Date.now();
+        const newDeadlineMs = window.addWorkingHours(refStartMs, rawH);
+        document.getElementById('etd-date-input').value = window._toLocalDateTimeInput(newDeadlineMs);
+        window._updateEtdPreview(newDeadlineMs, Math.round(rawH * 10) / 10);
+    };
+
+    window.quickShiftTargetDate = function(daysToAdd) {
+        const inputEl = document.getElementById('etd-date-input');
+        if (!inputEl) return;
+        const base = inputEl.value ? new Date(inputEl.value) : new Date();
+        if (isNaN(base.getTime())) return;
+        base.setDate(base.getDate() + daysToAdd);
+        inputEl.value = window._toLocalDateTimeInput(base.getTime());
+        window.syncTargetHoursFromDate();
+    };
+
+    window.setTargetTime16 = function() {
+        const inputEl = document.getElementById('etd-date-input');
+        if (!inputEl || !inputEl.value) return;
+        const base = new Date(inputEl.value);
+        if (isNaN(base.getTime())) return;
+        base.setHours(16, 0, 0, 0);
+        inputEl.value = window._toLocalDateTimeInput(base.getTime());
+        window.syncTargetHoursFromDate();
+    };
+
+    window.submitEditTargetDeadline = function() {
+        const firebaseKey = document.getElementById('etd-firebase-key')?.value;
+        const dateVal = document.getElementById('etd-date-input')?.value;
+        const hoursVal = parseFloat(document.getElementById('etd-hours-input')?.value);
+
+        const matchedSPP = (window.databaseMasterSPP || []).find(s => s.firebaseKey === firebaseKey);
+        if (!matchedSPP) {
+            alert("❌ Data Master SPP tidak ditemukan!");
+            return;
+        }
+        if (!dateVal) {
+            alert("⚠️ Harap pilih Tanggal & Jam Target Selesai terlebih dahulu!");
+            return;
+        }
+
+        const refStartMs = matchedSPP.startTimeObjectMs || matchedSPP.rawTimestampMs || Date.now();
+        let newDeadlineMs;
+        let newTargetHours;
+
+        if (window._etdLastEdited === 'hours' && !isNaN(hoursVal) && hoursVal > 0) {
+            newTargetHours = Math.round(hoursVal * 10) / 10;
+            newDeadlineMs = window.addWorkingHours(refStartMs, newTargetHours);
+        } else {
+            const parsedDate = new Date(dateVal);
+            if (isNaN(parsedDate.getTime())) {
+                alert("❌ Format tanggal tidak valid!");
+                return;
+            }
+            newDeadlineMs = parsedDate.getTime();
+            const diffWorkingMs = window.getWorkingTimeDiff(refStartMs, newDeadlineMs);
+            newTargetHours = (!isNaN(hoursVal) && hoursVal > 0)
+                ? Math.round(hoursVal * 10) / 10
+                : Math.max(1, Math.round((Math.abs(diffWorkingMs) / 3600000) * 10) / 10);
+        }
+
+        const newFormattedDeadline = window.formatDateToString(new Date(newDeadlineMs));
+
+        // 1. Update Master SPP
+        const sppUpdates = {
+            isLocked: true,
+            startTimeObjectMs: refStartMs,
+            deadlineRawObjectMs: newDeadlineMs,
+            formattedDeadline: newFormattedDeadline,
+            customTargetHours: newTargetHours
+        };
+        if (matchedSPP.isSPL) {
+            sppUpdates.splTargetHours = newTargetHours;
+        }
+
+        // Jika SPP sudah selesai, evaluasi ulang status ketepatan waktunya berdasarkan target baru
+        const isSPPDone = ['Selesai', 'Selesai Awal', 'Telat Selesai'].includes(matchedSPP.status);
+        if (isSPPDone && matchedSPP.lastInputTimeMs) {
+            const finalDiff = window.getWorkingTimeDiff(matchedSPP.lastInputTimeMs, newDeadlineMs);
+            if (finalDiff >= 0) {
+                sppUpdates.status = (finalDiff > 2 * 60 * 60 * 1000) ? 'Selesai Awal' : 'Selesai';
+            } else {
+                sppUpdates.status = 'Telat Selesai';
+            }
+        }
+
+        const normSpp = (matchedSPP.no || '').trim().toLowerCase();
+        const relatedLogs = (window.databaseLogOperator || []).filter(
+            l => l.noSPP && l.noSPP.trim().toLowerCase() === normSpp
+        );
+
+        const promises = [db.ref('masterSPP/' + firebaseKey).update(sppUpdates)];
+
+        // 2. Sinkronkan otomatis ke seluruh baris Laporan Produksi (logOperator / History 2)
+        relatedLogs.forEach(log => {
+            const logMs = log.timestampMs || Date.now();
+            const timeDiff = window.getWorkingTimeDiff(logMs, newDeadlineMs);
+            let sisaHtml = '';
+            if (timeDiff > 0) {
+                const h = Math.floor(timeDiff / (1000 * 60 * 60));
+                const m = Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60));
+                sisaHtml = `<span style="color:var(--emerald-glow); font-weight:bold;">${h} Jam ${m} Menit</span>`;
+            } else {
+                const lateMs = Math.abs(timeDiff);
+                const h = Math.floor(lateMs / (1000 * 60 * 60));
+                const m = Math.floor((lateMs % (1000 * 60 * 60)) / (1000 * 60));
+                sisaHtml = `<span style="color:var(--danger-glow); font-weight:bold;">Telat ${h} Jam ${m} Menit</span>`;
+            }
+
+            const logUpd = {
+                deadline: `${newFormattedDeadline} (${newTargetHours} jam)`,
+                sisaWaktuSaved: sisaHtml,
+                msTerlambat: -timeDiff
+            };
+
+            const isLogDone = ['Selesai', 'Selesai Awal', 'Telat Selesai'].includes(log.status) ||
+                (log.condition && log.condition.includes('Selesai'));
+            if (isLogDone) {
+                if (timeDiff >= 0) {
+                    logUpd.status = (timeDiff > 2 * 60 * 60 * 1000) ? 'Selesai Awal' : 'Selesai';
+                    logUpd.condition = (timeDiff > 2 * 60 * 60 * 1000) ? 'Pekerjaan Selesai Awal' : 'Pekerjaan Selesai Tepat Waktu';
+                } else {
+                    logUpd.status = 'Telat Selesai';
+                    logUpd.condition = 'Pekerjaan Selesai Telat';
+                }
+            }
+
+            promises.push(db.ref('logOperator/' + log.firebaseKey).update(logUpd));
+        });
+
+        Promise.all(promises).then(() => {
+            window.closeEditTargetModal();
+            alert(
+                `✅ Target Selesai SPP [${matchedSPP.no}] berhasil diperbarui!\n\n` +
+                `• Target Selesai Baru : ${newFormattedDeadline}\n` +
+                `• Estimasi Durasi     : ${newTargetHours} Jam Kerja\n` +
+                `• Laporan Produksi    : ${relatedLogs.length} log otomatis tersinkronisasi\n\n` +
+                `Monitoring Progres, Pencapaian Target Produksi & KPI Operator otomatis diperbarui.`
+            );
+        }).catch(err => {
+            alert("❌ Gagal menyimpan perubahan target: " + err.message);
+        });
+    };
 
     window.autoFillAdminDokumen = function() {
         const sppNo = document.getElementById('admin-select-selesai').value;
@@ -10171,9 +10470,11 @@ window.renderShipmentTable = function() {
             let fileLinkHtml = item.fileUrl ? `<a href="${item.fileUrl}" target="_blank" style="background:var(--blue-glow); color:#000; padding:6px 12px; font-size:11px; font-weight:bold; border-radius:6px; text-decoration:none;">📄 Dokumen</a>` : `<span style="color:var(--text-muted); font-size:11px;">Tanpa Lampiran</span>`;
             let displayStatus = item.isShipped ? '<span class="badge bg-urgent">Digunakan/Terkirim</span>' : window.getStatusBadge(item.status); 
             let docColHtml = showDocCol ? `<td>${fileLinkHtml}</td>` : '';
-            let actionBtns = canEdit ? `<td><button class="btn-action-trigger" style="background:var(--warning-glow); color:#000; margin-bottom:5px; width:100%;" onclick="editMasterSPP('${item.firebaseKey}')">✏️ Edit</button>${isDev ? `<br><button class="btn-delete" style="width:100%;" onclick="deleteMasterSPP('${item.firebaseKey}')">Hapus</button>` : ''}</td>` : '';            
+            let effTargetH = window.getEffectiveTargetHours ? window.getEffectiveTargetHours(item) : '';
+            let targetBadgeHtml = `<b style="color:var(--warning-glow)">${item.formattedDeadline}</b>${effTargetH ? `<div style="font-size:10.5px; color:var(--cyan-glow); font-weight:700;">(${effTargetH} Jam${item.customTargetHours ? ' • Custom' : ''})</div>` : ''}`;
+            let actionBtns = canEdit ? `<td style="min-width:125px;"><button class="btn-action-trigger" style="background:var(--emerald-glow); color:#fff; border:none; margin-bottom:5px; width:100%;" onclick="openEditTargetModal('${item.firebaseKey}')">📅 Edit Target</button><br><button class="btn-action-trigger" style="background:var(--warning-glow); color:#000; border:none; margin-bottom:5px; width:100%;" onclick="editMasterSPP('${item.firebaseKey}')">✏️ Edit Data</button>${isDev ? `<br><button class="btn-delete" style="width:100%;" onclick="deleteMasterSPP('${item.firebaseKey}')">Hapus</button>` : ''}</td>` : '';            
             
-            htmlRows += `<tr><td><strong>${item.no}</strong><br><span style="font-size: 11px; color: var(--text-muted);">${item.datetime}</span></td><td><code style="color:var(--blue-glow); font-weight:bold;">${displayProdNo}</code></td><td><span class="badge bg-reguler" style="font-size:12px; font-weight:700;">${item.product}</span></td><td><span style="font-weight:bold; color:var(--emerald-glow); font-size:14px;">${qtyVal}</span></td><td style="font-size:12px; font-weight:600; line-height: 1.5;">${displayOperators}</td><td><b style="color:var(--warning-glow)">${item.formattedDeadline}</b></td><td><span class="badge bg-reguler">${item.priority}</span></td><td>${displayStatus}</td>${docColHtml}${actionBtns}</tr>`;
+            htmlRows += `<tr><td><strong>${item.no}</strong><br><span style="font-size: 11px; color: var(--text-muted);">${item.datetime}</span></td><td><code style="color:var(--blue-glow); font-weight:bold;">${displayProdNo}</code></td><td><span class="badge bg-reguler" style="font-size:12px; font-weight:700;">${item.product}</span></td><td><span style="font-weight:bold; color:var(--emerald-glow); font-size:14px;">${qtyVal}</span></td><td style="font-size:12px; font-weight:600; line-height: 1.5;">${displayOperators}</td><td>${targetBadgeHtml}</td><td><span class="badge bg-reguler">${item.priority}</span></td><td>${displayStatus}</td>${docColHtml}${actionBtns}</tr>`;
         });
         
         tbody.innerHTML = htmlRows;
@@ -10951,15 +11252,7 @@ window.exportDokumenAdminCSV = function() {
             )];
             const opsText = opsList.length > 0 ? opsList.join(', ') : '-';
 
-            let targetHours = 8;
-            if (typeof PRODUCT_DICTIONARY !== 'undefined' && PRODUCT_DICTIONARY[spp.product]) {
-                targetHours = PRODUCT_DICTIONARY[spp.product].hours;
-            } else if (parseFloat(spp.splTargetHours) > 0) {
-                targetHours = parseFloat(spp.splTargetHours);
-            } else if (spp.isLocked && spp.startTimeObjectMs && spp.deadlineRawObjectMs) {
-                const diffT = Math.abs(window.getWorkingTimeDiff(spp.startTimeObjectMs, spp.deadlineRawObjectMs)) / 3600000;
-                targetHours = Math.max(1, Math.round(diffT * 10) / 10);
-            }
+            let targetHours = window.getEffectiveTargetHours ? window.getEffectiveTargetHours(spp) : 8;
             const weightHours = Math.max(1, targetHours * qty);
 
             const bottleneckLogs = sppLogs.filter(l =>
@@ -11109,6 +11402,106 @@ window.exportDokumenAdminCSV = function() {
                 ? window.formatDateToString(new Date(spp.lastInputTimeMs))
                 : (spp.startTimeObjectMs ? 'Mulai: ' + window.formatDateToString(new Date(spp.startTimeObjectMs)) : '-');
 
+            // === BANGUN ACTION PLAN & TARGET, KETERANGAN PENYEBAB NILAI, & SARAN PERBAIKAN OPERATOR PER SPP ===
+            const autoActionPlans = [];
+            const adviceList = [];
+            const opPicLabel = opsText !== '-' ? opsText : 'Tim Produksi';
+
+            if (isDone) {
+                if (stateCategory === 'achieved') {
+                    autoActionPlans.push({
+                        pilar: 'Pertahankan',
+                        action: `Dokumentasikan alur kerja efisien untuk unit ${spp.product} sebagai acuan pengerjaan batch berikutnya.`,
+                        target: `Pertahankan OTD 100% & 0 defect`,
+                        timeline: `Order berikutnya`,
+                        pic: `${opPicLabel}`
+                    });
+                    adviceList.push(`Pertahankan kecepatan & ketelitian kerja; lakukan checklist QC mandiri sebelum serah terima ke gudang.`);
+                } else {
+                    const lateHrsVal = Math.round(Math.abs(diffHours) * 10) / 10;
+                    autoActionPlans.push({
+                        pilar: 'OTD',
+                        action: `Evaluasi tahap pengerjaan terlama pada ${spp.no} (telat ${lateHrsVal}j) & siapkan material/alat sebelum start unit sejenis.`,
+                        target: `Capai 100% OTD (≤ ${targetHours} jam)`,
+                        timeline: `Batch produk berikutnya`,
+                        pic: `${opPicLabel} & Leader`
+                    });
+                    adviceList.push(`Bagi target waktu per tahap kerja dan segera eskalasi ke Leader bila progres melambat saat sisa waktu < 2 jam.`);
+                }
+            } else if (stateCategory === 'active_overdue') {
+                const overHrsVal = Math.round(Math.abs(diffHours) * 10) / 10;
+                autoActionPlans.push({
+                    pilar: 'Prioritas',
+                    action: `Percepatan penyelesaian (recovery) ${spp.no} yang lewat deadline ${overHrsVal}j — koordinasi tambahan tenaga/lembur jika diperlukan.`,
+                    target: `Tutup status Selesai secepatnya`,
+                    timeline: `Prioritas hari ini`,
+                    pic: `${opPicLabel} & Leader`
+                });
+                adviceList.push(`Fokuskan penyelesaian ${spp.no} hingga tahap Running Test & Packing sebelum berpindah ke SPP reguler lain.`);
+            } else {
+                autoActionPlans.push({
+                    pilar: 'Monitoring',
+                    action: spp.isLocked
+                        ? `Jaga ritme pengerjaan agar ${spp.no} selesai sebelum batas ${spp.formattedDeadline || (targetHours + ' jam')}.`
+                        : `Segera mulai persiapan material & input No. Produksi saat memulai pengerjaan ${spp.no}.`,
+                    target: `Selesai 100% tepat waktu`,
+                    timeline: spp.formattedDeadline && spp.formattedDeadline !== 'Belum dimulai' ? spp.formattedDeadline : `Sesuai jadwal SPP`,
+                    pic: `${opPicLabel}`
+                });
+                adviceList.push(spp.isLocked
+                    ? `Update progres secara rutin di Log Operator & pastikan tidak ada jeda panjang antar tahap.`
+                    : `Pastikan kesiapan material & gambar kerja sebelum mengunci waktu mulai di sistem.`);
+            }
+
+            if (bottleneckType === 'internal') {
+                autoActionPlans.push({
+                    pilar: 'Kendala Internal',
+                    action: `Atasi akar kendala internal (${reasonSummary || spp.status}) dengan briefing 10 menit & pengecekan alat di awal shift.`,
+                    target: `0 kendala internal / Stoppage`,
+                    timeline: `Shift berikutnya`,
+                    pic: `${opPicLabel} & Leader`
+                });
+                adviceList.push(`Lakukan pengecekan kesiapan alat & pembagian kerja lebih awal agar tidak terjadi Stoppage/Idle/Takeover internal.`);
+            } else if (bottleneckType === 'eksternal') {
+                autoActionPlans.push({
+                    pilar: 'Koordinasi',
+                    action: `Follow-up kendala eksternal (${reasonSummary || 'material/gudang'}) bersama Gudang/PPIC (status bebas penalti).`,
+                    target: `Material/part tersedia tepat waktu`,
+                    timeline: `Koordinasi harian`,
+                    pic: `Leader & PPIC/Gudang`
+                });
+                adviceList.push(`Catat detail kendala eksternal secara lengkap di kolom keterangan agar verifikasi bebas penalti tetap akurat.`);
+            }
+
+            const customActionPlan = (adj.actionPlanText && String(adj.actionPlanText).trim() !== '') ? {
+                text: String(adj.actionPlanText).trim(),
+                target: (adj.actionPlanTarget || '').trim(),
+                pic: (adj.actionPlanPic || '').trim(),
+                due: (adj.actionPlanDue || '').trim(),
+                status: adj.actionPlanStatus || 'Belum Mulai'
+            } : null;
+
+            const apParts = [];
+            if (customActionPlan) {
+                const cMeta = [
+                    customActionPlan.target ? `Target: ${customActionPlan.target}` : '',
+                    customActionPlan.pic ? `PIC: ${customActionPlan.pic}` : '',
+                    customActionPlan.due ? `Batas: ${customActionPlan.due}` : ''
+                ].filter(Boolean).join(', ');
+                apParts.push(`[KHUSUS - ${customActionPlan.status}] ${customActionPlan.text}${cMeta ? ' (' + cMeta + ')' : ''}`);
+            }
+            autoActionPlans.forEach((ap, idx) => {
+                apParts.push(`${idx + 1}. [${ap.pilar}] ${ap.action} (Target: ${ap.target} | Timeline: ${ap.timeline} | PIC: ${ap.pic})`);
+            });
+            const actionPlanPlainText = apParts.join(' ; ');
+
+            const reasonPlainParts = [reasonDetail];
+            if (bottleneckType === 'internal') reasonPlainParts.push(`Kendala Internal: ${reasonSummary || spp.status}`);
+            else if (bottleneckType === 'eksternal') reasonPlainParts.push(`Kendala Eksternal (Bebas Penalti): ${reasonSummary || spp.status}`);
+            if (adj.note) reasonPlainParts.push(`Catatan Audit: ${adj.note}`);
+            const reasonPlainText = reasonPlainParts.filter(Boolean).join(' | ');
+            const advicePlainText = adviceList.map((a, idx) => `${idx + 1}. ${a}`).join(' ');
+
             rows.push({
                 spp,
                 noSPP: spp.no,
@@ -11131,6 +11524,12 @@ window.exportDokumenAdminCSV = function() {
                 bottleneckType,
                 reasonSummary,
                 reasonDetail,
+                reasonPlainText,
+                adviceList,
+                advicePlainText,
+                autoActionPlans,
+                customActionPlan,
+                actionPlanPlainText,
                 auditNote: adj.note || '',
                 grade,
                 gradeColor
@@ -11286,9 +11685,12 @@ window.exportDokumenAdminCSV = function() {
                 <th>Aktual Pengerjaan</th>
                 <th>Selisih &amp; Kendala</th>
                 <th>Status</th>
-                <th style="min-width: 185px;">Pencapaian (%) &amp; Alasan</th>
+                <th style="min-width: 135px;">Pencapaian (%)</th>
                 <th>Grade</th>
-                ${isAuditor ? '<th style="text-align:center;">Verifikasi</th>' : ''}
+                <th style="min-width: 265px;">📋 Action Plan &amp; Target 💡</th>
+                <th style="min-width: 235px;">🔎 Keterangan Penyebab Nilai</th>
+                <th style="min-width: 235px;">💡 Saran Perbaikan Operator</th>
+                ${isAuditor ? '<th style="text-align:center;">Aksi</th>' : ''}
             `;
         }
 
@@ -11381,7 +11783,7 @@ window.exportDokumenAdminCSV = function() {
             if (statusFilter === 'bottleneck' && r.bottleneckType === 'none') return false;
 
             if (q !== '') {
-                const hay = `${r.noSPP} ${r.noProd} ${r.product} ${r.opsText} ${r.status} ${r.reasonSummary} ${r.reasonDetail} ${r.tglRilisStr} ${r.tglSelesaiStr}`.toLowerCase();
+                const hay = `${r.noSPP} ${r.noProd} ${r.product} ${r.opsText} ${r.status} ${r.reasonSummary} ${r.reasonPlainText} ${r.advicePlainText} ${r.actionPlanPlainText} ${r.tglRilisStr} ${r.tglSelesaiStr}`.toLowerCase();
                 if (!hay.includes(q)) return false;
             }
             return true;
@@ -11393,7 +11795,7 @@ window.exportDokumenAdminCSV = function() {
             expNoteEl.innerText = `📋 Tampil ${displayRows.length} dari ${rows.length} SPP (${periodWin.label}) • 📥 Export Excel kirim semua ${rows.length} SPP`;
         }
 
-        const colSpan = isAuditor ? 10 : 9;
+        const colSpan = isAuditor ? 13 : 12;
         if (filteredRows.length === 0) {
             tbody.innerHTML = `<tr><td colspan="${colSpan}" style="text-align:center; color:var(--text-muted); padding: 22px;">Tidak ada data target produksi pada <b>${window.sanitizeHTML(periodWin.label)}</b> sesuai filter saat ini.</td></tr>`;
             return;
@@ -11433,35 +11835,89 @@ window.exportDokumenAdminCSV = function() {
             let pctHtml = '';
             if (r.isDone && r.achievementPct !== null) {
                 pctHtml = `
-                    <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:800; color:${r.gradeColor};">
+                    <div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:800; color:${r.gradeColor};">
                         <span>${r.achievementPct}%</span>
                         <span style="font-size:10px; color:var(--text-muted);">Bobot ${r.weightHours}j</span>
                     </div>
                     <div style="width:100%; height:7px; background:rgba(0,0,0,0.45); border-radius:4px; overflow:hidden; margin-top:4px; border:1px solid var(--panel-border);">
                         <div style="height:100%; width:${Math.min(100, r.achievementPct)}%; background:${r.gradeColor};"></div>
                     </div>
-                    <div style="font-size:10.5px; color:var(--text-muted); margin-top:4px; white-space:normal; line-height:1.35;">${window.sanitizeHTML(r.reasonDetail)}</div>
                 `;
             } else if (r.stateCategory === 'active_overdue') {
-                pctHtml = `
-                    <span class="badge status-telat">⚠️ Overdue</span>
-                    <div style="font-size:10.5px; color:var(--danger-glow); margin-top:4px; white-space:normal; line-height:1.35;">${window.sanitizeHTML(r.reasonDetail)}</div>
-                `;
+                pctHtml = `<span class="badge status-telat">⚠️ Overdue</span>`;
             } else {
-                pctHtml = `
-                    <span class="badge bg-reguler" style="opacity:0.9;">🔄 On Track</span>
-                    <div style="font-size:10.5px; color:var(--text-muted); margin-top:4px; white-space:normal; line-height:1.35;">${window.sanitizeHTML(r.reasonDetail)}</div>
+                pctHtml = `<span class="badge bg-reguler" style="opacity:0.9;">🔄 On Track</span>`;
+            }
+
+            // 1. Kolom 📋 Action Plan & Target 💡
+            let tpActionPlanHtml = '';
+            if (r.customActionPlan) {
+                const cp = r.customActionPlan;
+                const stColor = cp.status === 'Selesai' ? '#10b981' : (cp.status === 'Dalam Proses' ? '#0284c7' : '#d97706');
+                const stIcon = cp.status === 'Selesai' ? '✅' : (cp.status === 'Dalam Proses' ? '⏳' : '🆕');
+                const metaParts = [];
+                if (cp.target) metaParts.push(`🎯 ${window.sanitizeHTML(cp.target)}`);
+                if (cp.due) metaParts.push(`🗓️ ${window.sanitizeHTML(cp.due)}`);
+                if (cp.pic) metaParts.push(`👤 ${window.sanitizeHTML(cp.pic)}`);
+                tpActionPlanHtml += `
+                    <div style="margin-bottom:6px; padding:6px 8px; border-radius:6px; background:rgba(16,185,129,0.09); border:1px solid ${stColor}55; border-left:3px solid ${stColor}; font-size:11px; line-height:1.4;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:4px; margin-bottom:3px; flex-wrap:wrap;">
+                            <b style="color:${stColor};">📌 Action Plan Khusus</b>
+                            <span style="font-size:9.5px; font-weight:800; padding:1px 6px; border-radius:4px; background:${stColor}22; color:${stColor}; border:1px solid ${stColor};">${stIcon} ${window.sanitizeHTML(cp.status)}</span>
+                        </div>
+                        <div style="color:var(--text-main); font-weight:600;">${window.sanitizeHTML(cp.text)}</div>
+                        ${metaParts.length ? `<div style="margin-top:3px; font-size:10px; color:var(--text-muted);">${metaParts.join(' • ')}</div>` : ''}
+                    </div>
                 `;
             }
+            const tpPilarColors = { 'OTD': '#0284c7', 'Prioritas': '#e11d48', 'Monitoring': '#0891b2', 'Kendala Internal': '#d97706', 'Koordinasi': '#7c3aed', 'Pertahankan': '#059669' };
+            tpActionPlanHtml += (r.autoActionPlans || []).map((ap, apIdx) => {
+                const pClr = tpPilarColors[ap.pilar] || '#0284c7';
+                return `
+                    <div style="margin-bottom:5px; padding-bottom:4px; ${apIdx < r.autoActionPlans.length - 1 ? 'border-bottom:1px dashed rgba(148,163,184,0.3);' : ''} font-size:11px; line-height:1.38;">
+                        <span style="display:inline-block; font-size:9.5px; font-weight:800; padding:1px 5px; border-radius:4px; background:${pClr}1f; color:${pClr}; border:1px solid ${pClr}66; margin-right:4px;">${apIdx + 1}. ${window.sanitizeHTML(ap.pilar)}</span>
+                        <span style="color:var(--text-main);">${window.sanitizeHTML(ap.action)}</span>
+                        <div style="font-size:10px; color:var(--text-muted); margin-top:2px;">🎯 <b>${window.sanitizeHTML(ap.target)}</b> • 🗓️ ${window.sanitizeHTML(ap.timeline)} • 👤 ${window.sanitizeHTML(ap.pic)}</div>
+                    </div>
+                `;
+            }).join('');
+
+            // 2. Kolom 🔎 Keterangan Penyebab Nilai
+            let tpReasonHtml = `<div style="font-size:11.5px; font-weight:700; color:${r.gradeColor}; line-height:1.4;">${window.sanitizeHTML(r.reasonDetail)}</div>`;
+            if (r.bottleneckType === 'internal') {
+                tpReasonHtml += `<div style="margin-top:4px; font-size:10.5px; color:var(--danger-glow); line-height:1.35;">🚨 <b>Kendala Internal:</b> ${window.sanitizeHTML(r.reasonSummary || r.status)}</div>`;
+            } else if (r.bottleneckType === 'eksternal') {
+                tpReasonHtml += `<div style="margin-top:4px; font-size:10.5px; color:var(--cyan-glow); line-height:1.35;">🛡️ <b>Eksternal (Bebas Penalti):</b> ${window.sanitizeHTML(r.reasonSummary || r.status)}</div>`;
+            }
+            if (r.auditNote) {
+                tpReasonHtml += `<div style="margin-top:3px; font-size:10.5px; color:var(--text-muted);">📝 ${window.sanitizeHTML(r.auditNote)}</div>`;
+            }
+
+            // 3. Kolom 💡 Saran Perbaikan Operator
+            const tpAdviceHtml = `<ul style="margin:0; padding-left:15px; font-size:11px; line-height:1.45; color:var(--text-main);">` +
+                (r.adviceList || []).map(adv => `<li style="margin-bottom:3px;">${window.sanitizeHTML(adv)}</li>`).join('') +
+                `</ul>`;
 
             const statusBadge = r.isShipped
                 ? `${window.getStatusBadge(r.status)}<div style="font-size:10px; color:var(--cyan-glow); margin-top:3px; font-weight:700;">🚚 Terkirim</div>`
                 : window.getStatusBadge(r.status);
 
             const escapedNo = String(r.noSPP).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+            const escapedKey = String(r.spp.firebaseKey || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
             const actionCell = isAuditor
-                ? `<td style="text-align:center;"><button type="button" class="btn-action-trigger" style="background:rgba(56,189,248,0.18); color:var(--blue-glow); border-color:var(--blue-glow); min-width:85px;" onclick="verifyProductionTargetSPP('${escapedNo}')">🛡️ Verifikasi</button></td>`
+                ? `<td style="text-align:center; white-space:nowrap;">
+                    <div style="display:flex; flex-direction:column; gap:5px; align-items:stretch;">
+                        <button type="button" class="btn-action-trigger" style="background:var(--emerald-glow); color:#fff; border:none; min-width:95px; padding:5px 8px;" onclick="openTargetProdActionPlanModal('${escapedNo}')">📋 Action Plan</button>
+                        <button type="button" class="btn-action-trigger" style="background:var(--blue-glow); color:#fff; border:none; min-width:95px; padding:5px 8px;" onclick="openEditTargetModal('${escapedKey}')">📅 Edit Target</button>
+                        <button type="button" class="btn-action-trigger" style="background:rgba(56,189,248,0.18); color:var(--blue-glow); border-color:var(--blue-glow); min-width:95px; padding:5px 8px;" onclick="verifyProductionTargetSPP('${escapedNo}')">🛡️ Verifikasi</button>
+                    </div>
+                  </td>`
                 : '';
+
+            let targetCellHtml = `<strong style="color:var(--cyan-glow);">${targetTxt}</strong>`;
+            if (r.spp.formattedDeadline && r.spp.formattedDeadline !== 'Belum dimulai') {
+                targetCellHtml += `<div style="font-size:10px; color:var(--warning-glow); margin-top:2px;">🏁 ${window.sanitizeHTML(r.spp.formattedDeadline)}</div>`;
+            }
 
             html += `
                 <tr>
@@ -11475,12 +11931,15 @@ window.exportDokumenAdminCSV = function() {
                         <div style="font-size:11px; color:var(--warning-glow); font-weight:700;">QTY: ${r.qty} Unit</div>
                     </td>
                     <td style="white-space: normal; max-width: 160px; font-size:12px;">${window.sanitizeHTML(r.opsText)}</td>
-                    <td><strong style="color:var(--cyan-glow);">${targetTxt}</strong></td>
+                    <td>${targetCellHtml}</td>
                     <td>${actualTxt}</td>
                     <td style="white-space: normal; min-width: 165px;">${deltaHtml}${bottleneckBadge}</td>
                     <td>${statusBadge}</td>
-                    <td style="min-width: 185px; max-width: 240px;">${pctHtml}</td>
+                    <td style="min-width: 135px;">${pctHtml}</td>
                     <td><span class="badge" style="background:${r.gradeColor}22; color:${r.gradeColor}; border:1px solid ${r.gradeColor};">${r.isDone ? 'Grade ' + r.grade : r.grade}</span></td>
+                    <td style="white-space: normal; min-width: 265px; max-width: 340px;">${tpActionPlanHtml}</td>
+                    <td style="white-space: normal; min-width: 235px; max-width: 295px;">${tpReasonHtml}</td>
+                    <td style="white-space: normal; min-width: 235px; max-width: 295px;">${tpAdviceHtml}</td>
                     ${actionCell}
                 </tr>
             `;
@@ -11646,12 +12105,14 @@ window.exportDokumenAdminCSV = function() {
                         <th>Klasifikasi Kendala</th>
                         <th>Keterangan Kendala / Audit</th>
                         <th>Pencapaian (%)</th>
-                        <th>Alasan Pencapaian</th>
                         <th>Grade</th>
+                        <th>📋 Action Plan &amp; Target 💡</th>
+                        <th>Keterangan Penyebab Nilai</th>
+                        <th>Saran Perbaikan Operator</th>
                     </tr>
                 </thead>
                 <tbody>
-                    ${rows.length === 0 ? `<tr><td colspan="19" align="center">Belum ada data SPP pada periode ${esc(periodWin.label)}.</td></tr>` : rows.map((r, idx) => {
+                    ${rows.length === 0 ? `<tr><td colspan="21" align="center">Belum ada data SPP pada periode ${esc(periodWin.label)}.</td></tr>` : rows.map((r, idx) => {
                         const kendalaLabel = r.bottleneckType === 'eksternal'
                             ? 'Eksternal (Bebas Penalti)'
                             : (r.bottleneckType === 'internal' ? 'Internal (Kena Penalti)' : 'Tidak Ada');
@@ -11680,8 +12141,10 @@ window.exportDokumenAdminCSV = function() {
                             <td align="center">${kendalaLabel}</td>
                             <td>${esc(ketGabung)}</td>
                             <td align="center"><b>${pencapaianVal}</b></td>
-                            <td>${esc(r.reasonDetail)}</td>
                             <td align="center"><b>${r.isDone ? 'Grade ' + r.grade : r.grade}</b></td>
+                            <td>${esc(r.actionPlanPlainText)}</td>
+                            <td>${esc(r.reasonPlainText)}</td>
+                            <td>${esc(r.advicePlainText)}</td>
                         </tr>`;
                     }).join('')}
                 </tbody>
@@ -11719,7 +12182,7 @@ window.exportDokumenAdminCSV = function() {
         }
 
         const rowsHtml = rows.length === 0
-            ? `<tr><td colspan="10" style="text-align:center; padding:16px;">Belum ada data pada periode ${esc(periodWin.label)}.</td></tr>`
+            ? `<tr><td colspan="13" style="text-align:center; padding:16px;">Belum ada data pada periode ${esc(periodWin.label)}.</td></tr>`
             : rows.map((r, idx) => {
                 const kendala = r.bottleneckType === 'eksternal'
                     ? 'Eksternal (Bebas Penalti)'
@@ -11738,7 +12201,10 @@ window.exportDokumenAdminCSV = function() {
                         <td>${r.isDone ? esc(window.formatDeltaReadable(r.diffHours)) : (r.spp.isLocked ? (r.diffHours >= 0 ? 'Sisa ' + r.diffHours + 'j' : 'Lewat ' + Math.abs(r.diffHours) + 'j') : '-')}</td>
                         <td>${esc(kendala)}</td>
                         <td>${esc(r.status)}</td>
-                        <td style="text-align:left;"><b>${pencapaian}</b> (${r.isDone ? 'Grade ' + r.grade : r.grade})<br><small>${esc(r.reasonDetail)}</small></td>
+                        <td><b>${pencapaian}</b><br><small>${r.isDone ? 'Grade ' + r.grade : r.grade}</small></td>
+                        <td style="text-align:left;">${esc(r.actionPlanPlainText)}</td>
+                        <td style="text-align:left;">${esc(r.reasonPlainText)}</td>
+                        <td style="text-align:left;">${esc(r.advicePlainText)}</td>
                     </tr>
                 `;
             }).join('');
@@ -11788,7 +12254,10 @@ window.exportDokumenAdminCSV = function() {
                             <th>Selisih</th>
                             <th>Kendala</th>
                             <th>Status</th>
-                            <th>Pencapaian &amp; Alasan</th>
+                            <th>Pencapaian &amp; Grade</th>
+                            <th>📋 Action Plan &amp; Target 💡</th>
+                            <th>Keterangan Penyebab Nilai</th>
+                            <th>Saran Perbaikan Operator</th>
                         </tr>
                     </thead>
                     <tbody>${rowsHtml}</tbody>
@@ -11802,31 +12271,31 @@ window.exportDokumenAdminCSV = function() {
 </script>
 
 <!-- ============================================================ -->
-<!-- TEMA TAHUN BARU 2027: BACKGROUND PUTIH BERSIH & KEMBANG API -->
+<!-- TEMA BULAN JANUARI 2027: BACKGROUND PUTIH BERSIH & KRISTAL   -->
 <!-- ============================================================ -->
-<style id="newyear-theme-override">
+<style id="january-2027-theme-override">
     /* Mode Gelap (Opsional saat user klik tombol Mode Gelap) */
     body:not(.light-theme) {
-        --bg-main: #060b19;
-        --panel-bg: rgba(13, 21, 42, 0.92);
-        --panel-border: rgba(251, 191, 36, 0.32);
-        --input-bg: #0f1b36;
-        --input-border: rgba(56, 189, 248, 0.42);
+        --bg-main: #040d1a;
+        --panel-bg: rgba(9, 23, 44, 0.92);
+        --panel-border: rgba(56, 189, 248, 0.34);
+        --input-bg: #0c1f3a;
+        --input-border: rgba(56, 189, 248, 0.45);
         --text-main: #f8fafc;
         --text-muted: #94a3b8;
         --blue-glow: #38bdf8;
         --emerald-glow: #10b981;
         --warning-glow: #fbbf24;
         --danger-glow: #f43f5e;
-        background-color: #060b19 !important;
+        background-color: #040d1a !important;
         background-image:
-            radial-gradient(circle at 15% 18%, rgba(56, 189, 248, 0.16) 0%, transparent 42%),
-            radial-gradient(circle at 85% 22%, rgba(236, 72, 153, 0.15) 0%, transparent 44%),
-            radial-gradient(circle at 50% 85%, rgba(251, 191, 36, 0.12) 0%, transparent 52%) !important;
+            radial-gradient(circle at 15% 18%, rgba(56, 189, 248, 0.18) 0%, transparent 42%),
+            radial-gradient(circle at 85% 22%, rgba(45, 212, 191, 0.15) 0%, transparent 44%),
+            radial-gradient(circle at 50% 85%, rgba(125, 211, 252, 0.12) 0%, transparent 52%) !important;
         background-attachment: fixed !important;
     }
 
-    /* Mode Default: PUTIH BERSIH 100% + Aksen Tahun Baru 2027 */
+    /* Mode Default: PUTIH BERSIH 100% + Aksen Bulan Januari 2027 */
     body.light-theme {
         background-color: #ffffff !important;
         background-image: none !important;
@@ -11836,33 +12305,33 @@ window.exportDokumenAdminCSV = function() {
         padding-top: 20px;
     }
 
-    /* Login Screen Bersih Bernuansa Tahun Baru 2027 */
+    /* Login Screen Bersih Bernuansa Bulan Januari 2027 */
     body.light-theme #login-screen {
         background: #ffffff !important;
     }
     body.light-theme .login-box {
         background: #ffffff !important;
-        border: 2px solid #f59e0b !important;
-        box-shadow: 0 18px 50px rgba(15, 23, 42, 0.12), 0 0 0 4px rgba(245, 158, 11, 0.12) !important;
+        border: 2px solid #0284c7 !important;
+        box-shadow: 0 18px 50px rgba(2, 132, 199, 0.14), 0 0 0 4px rgba(56, 189, 248, 0.14) !important;
         color: #0f172a !important;
     }
     body.light-theme .login-box::before {
-        content: "🎆 ✨ 2027 ✨ 🎇";
+        content: "❄️ 📅 JANUARI 2027 📅 ❄️";
         display: block;
-        font-size: 20px;
+        font-size: 18px;
         font-weight: 900;
-        color: #d97706;
-        letter-spacing: 5px;
+        color: #0284c7;
+        letter-spacing: 3px;
         margin-bottom: 12px;
     }
     body.light-theme .login-robot-bubble {
-        background: #f8fafc !important;
+        background: #f0f9ff !important;
         color: #0f172a !important;
-        border-color: #f59e0b !important;
-        box-shadow: 0 4px 16px rgba(245, 158, 11, 0.18) !important;
+        border-color: #0284c7 !important;
+        box-shadow: 0 4px 16px rgba(2, 132, 199, 0.16) !important;
     }
     body.light-theme .login-robot-bubble::before {
-        border-color: transparent transparent #f59e0b transparent !important;
+        border-color: transparent transparent #0284c7 transparent !important;
     }
     body.light-theme .login-box input {
         background: #f8fafc !important;
@@ -11871,31 +12340,31 @@ window.exportDokumenAdminCSV = function() {
     }
     body.light-theme .login-box button,
     .login-box button {
-        background: linear-gradient(135deg, #0284c7, #6366f1, #f59e0b) !important;
+        background: linear-gradient(135deg, #0369a1, #0284c7, #0d9488) !important;
         color: #ffffff !important;
         box-shadow: 0 6px 18px rgba(2, 132, 199, 0.3) !important;
     }
 
-    /* Garis Sparkle Tahun Baru Tipis di Paling Atas Layar */
-    .newyear-sparkle-bar {
+    /* Garis Aqua Frost Januari 2027 Tipis di Paling Atas Layar */
+    .january-frost-bar {
         position: fixed;
         top: 0;
         left: 0;
         width: 100%;
         height: 4px;
-        background: linear-gradient(90deg, #f59e0b, #ec4899, #2563eb, #10b981, #f59e0b);
+        background: linear-gradient(90deg, #0369a1, #38bdf8, #2dd4bf, #7dd3fc, #0284c7);
         background-size: 240% 100%;
-        animation: nyRibbonShift 4s linear infinite;
+        animation: janRibbonShift 5s linear infinite;
         pointer-events: none;
         z-index: 10003;
     }
-    @keyframes nyRibbonShift {
+    @keyframes janRibbonShift {
         0% { background-position: 0% 50%; }
         100% { background-position: 240% 50%; }
     }
 
-    /* Canvas Ledakan Kembang Api Layar Penuh */
-    #newyear-fireworks-canvas {
+    /* Canvas Efek Kristal Januari Layar Penuh */
+    #january-2027-canvas {
         position: fixed;
         top: 0;
         left: 0;
@@ -11905,8 +12374,8 @@ window.exportDokumenAdminCSV = function() {
         z-index: 10002;
     }
 
-    /* Widget Peluncur Kembang Api 2027 Interaktif (Pojok Bawah, Aman dari Chat & BEE-BOOT) */
-    #newyear-fireworks-widget {
+    /* Widget Tema Bulan Januari 2027 Interaktif (Pojok Bawah, Aman dari Chat & BEE-BOOT) */
+    #january-2027-widget {
         position: fixed;
         bottom: 24px;
         right: 118px;
@@ -11916,42 +12385,42 @@ window.exportDokumenAdminCSV = function() {
         align-items: center;
         user-select: none;
     }
-    #ny-speech {
-        background: linear-gradient(135deg, #0f172a, #1e1b4b);
-        color: #fef08a !important;
-        border: 1.5px solid #f59e0b;
+    #jan-speech {
+        background: linear-gradient(135deg, #082f49, #0369a1);
+        color: #e0f2fe !important;
+        border: 1.5px solid #38bdf8;
         border-radius: 14px;
         padding: 8px 14px;
         font-size: 12px;
         font-weight: 700;
-        max-width: 245px;
+        max-width: 255px;
         text-align: center;
         margin-bottom: 8px;
-        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+        box-shadow: 0 8px 24px rgba(2, 132, 199, 0.28);
         opacity: 0;
         transform: translateY(8px);
         transition: all 0.3s ease;
         pointer-events: none;
     }
-    #ny-speech.show {
+    #jan-speech.show {
         opacity: 1;
         transform: translateY(0);
     }
-    .ny-widget-controls {
+    .jan-widget-controls {
         display: flex;
         align-items: center;
         gap: 6px;
         background: #ffffff;
-        border: 1.5px solid #f59e0b;
+        border: 1.5px solid #38bdf8;
         border-radius: 999px;
         padding: 5px 10px 5px 12px;
-        box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14);
+        box-shadow: 0 6px 20px rgba(2, 132, 199, 0.16);
     }
-    body:not(.light-theme) .ny-widget-controls {
-        background: rgba(15, 23, 42, 0.92);
+    body:not(.light-theme) .jan-widget-controls {
+        background: rgba(8, 47, 73, 0.92);
     }
-    .ny-fire-btn {
-        background: linear-gradient(135deg, #f59e0b, #ec4899);
+    .jan-effect-btn {
+        background: linear-gradient(135deg, #0284c7, #0d9488);
         color: #ffffff !important;
         border: none;
         border-radius: 999px;
@@ -11964,14 +12433,14 @@ window.exportDokumenAdminCSV = function() {
         gap: 5px;
         transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .ny-fire-btn:hover {
+    .jan-effect-btn:hover {
         transform: scale(1.06);
-        box-shadow: 0 4px 14px rgba(236, 72, 153, 0.4);
+        box-shadow: 0 4px 14px rgba(2, 132, 199, 0.4);
     }
-    .ny-toggle-fw-btn {
-        background: #f1f5f9;
-        color: #0f172a !important;
-        border: 1px solid #cbd5e1;
+    .jan-toggle-btn {
+        background: #f0f9ff;
+        color: #0369a1 !important;
+        border: 1px solid #bae6fd;
         border-radius: 50%;
         width: 30px;
         height: 30px;
@@ -11982,14 +12451,14 @@ window.exportDokumenAdminCSV = function() {
         justify-content: center;
         transition: 0.2s;
     }
-    .ny-toggle-fw-btn:hover {
-        background: #e2e8f0;
-        border-color: #f59e0b;
+    .jan-toggle-btn:hover {
+        background: #e0f2fe;
+        border-color: #0284c7;
     }
 
     @media (max-width: 768px) {
-        #newyear-fireworks-widget { bottom: 16px; right: 112px; }
-        #ny-speech { display: none; }
+        #january-2027-widget { bottom: 16px; right: 112px; }
+        #jan-speech { display: none; }
     }
 
     /* ======================================================================
@@ -12130,7 +12599,7 @@ window.exportDokumenAdminCSV = function() {
         padding: 10px;
     }
 
-    /* [B] Panel Pencapaian Target Produksi — Tema Emerald Gold 2027 */
+    /* [B] Panel Pencapaian Target Produksi — Tema Emerald Januari 2027 */
     body.light-theme #panel-target-produksi {
         background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 150px) !important;
         border-color: #6ee7b7 !important;
@@ -12431,42 +12900,42 @@ window.exportDokumenAdminCSV = function() {
         border-color: #cbd5e1 !important;
     }
 
-    /* Sembunyikan kembang api & dekorasi saat Cetak Laporan PDF */
+    /* Sembunyikan dekorasi Januari saat Cetak Laporan PDF */
     @media print {
-        #newyear-fireworks-canvas,
-        #header-fireworks-canvas,
-        .newyear-sparkle-bar,
-        #newyear-fireworks-widget {
+        #january-2027-canvas,
+        #header-january-canvas,
+        .january-frost-bar,
+        #january-2027-widget {
             display: none !important;
         }
     }
 </style>
 
-<!-- Garis Sparkle Tahun Baru di Atas Layar -->
-<div class="newyear-sparkle-bar" aria-hidden="true"></div>
+<!-- Garis Aqua Frost Januari 2027 di Atas Layar -->
+<div class="january-frost-bar" aria-hidden="true"></div>
 
-<!-- Canvas Animasi Ledakan Kembang Api Layar Penuh -->
-<canvas id="newyear-fireworks-canvas" aria-hidden="true"></canvas>
+<!-- Canvas Animasi Kristal & Tetes Air Januari 2027 -->
+<canvas id="january-2027-canvas" aria-hidden="true"></canvas>
 
-<!-- Widget Peluncur Kembang Api 2027 Interaktif -->
-<div id="newyear-fireworks-widget">
-    <div id="ny-speech">🎆 Selamat Tahun Baru 2027! Target Tembus 100%!</div>
-    <div class="ny-widget-controls">
-        <button type="button" class="ny-fire-btn" onclick="triggerFireworksShow()" title="Ledakkan 5 Kembang Api Tahun Baru 2027!">🎆 Kembang Api 2027</button>
-        <button type="button" id="ny-pause-fw-btn" class="ny-toggle-fw-btn" onclick="toggleFireworksPause()" title="Jeda / Nyalakan Kembang Api">⏸️</button>
+<!-- Widget Interaktif Tema Bulan Januari 2027 -->
+<div id="january-2027-widget">
+    <div id="jan-speech">❄️ Edisi Januari 2027: Awal Tahun Presisi, Target Tembus 100%!</div>
+    <div class="jan-widget-controls">
+        <button type="button" class="jan-effect-btn" onclick="triggerJanuaryShow()" title="Munculkan efek kristal & kilau Januari 2027!">❄️ Januari 2027</button>
+        <button type="button" id="jan-pause-btn" class="jan-toggle-btn" onclick="toggleJanuaryPause()" title="Jeda / Nyalakan Animasi Januari">⏸️</button>
     </div>
 </div>
 
 <script>
-(function initNewYearFireworks2027() {
-    const canvas = document.getElementById('newyear-fireworks-canvas');
+(function initJanuary2027Theme() {
+    const canvas = document.getElementById('january-2027-canvas');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
 
     let W = canvas.width = window.innerWidth;
     let H = canvas.height = window.innerHeight;
 
-    const headerCanvas = document.getElementById('header-fireworks-canvas');
+    const headerCanvas = document.getElementById('header-january-canvas');
     const hCtx = headerCanvas ? headerCanvas.getContext('2d') : null;
     let HW = 0, HH = 0;
 
@@ -12482,323 +12951,200 @@ window.exportDokumenAdminCSV = function() {
     window.addEventListener('resize', resizeCanvases);
     setTimeout(resizeCanvases, 600);
 
-    // Palet warna tajam & kontras tinggi agar kembang api sangat jelas di background PUTIH BERSIH maupun GELAP
-    const LIGHT_PALETTES = [
-        ['#e11d48', '#f43f5e', '#fb7185'], // Crimson Merah Mawar
-        ['#d97706', '#f59e0b', '#ea580c'], // Emas Amber Menyala
-        ['#2563eb', '#0284c7', '#06b6d4'], // Biru Elektrik & Cyan
-        ['#7c3aed', '#9333ea', '#db2777'], // Ungu Royal & Magenta
-        ['#059669', '#10b981', '#0d9488'], // Hijau Emerald Cerah
-        ['#dc2626', '#d97706', '#2563eb']  // Multi-Warna Pesta
-    ];
-    const DARK_PALETTES = [
-        ['#fde047', '#fbbf24', '#fb923c'],
-        ['#38bdf8', '#22d3ee', '#818cf8'],
-        ['#f472b6', '#ec4899', '#c084fc'],
-        ['#34d399', '#10b981', '#a3e635'],
-        ['#fb7185', '#fde047', '#38bdf8']
-    ];
+    const LIGHT_COLORS = ['#0284c7', '#0ea5e9', '#0d9488', '#2563eb', '#06b6d4', '#38bdf8'];
+    const DARK_COLORS = ['#e0f2fe', '#bae6fd', '#7dd3fc', '#38bdf8', '#5eead4', '#ffffff'];
 
     let isPaused = false;
-    const rockets = [];
-    const particles = [];
-    const headerSparks = [];
+    const flakes = [];
+    const bursts = [];
+    const headerMotes = [];
 
-    function pickPalette() {
-        const isLight = document.body.classList.contains('light-theme');
-        const arr = isLight ? LIGHT_PALETTES : DARK_PALETTES;
+    function pickColor(isDark) {
+        const arr = isDark ? DARK_COLORS : LIGHT_COLORS;
         return arr[Math.floor(Math.random() * arr.length)];
     }
 
-    function launchRocket(targetX, targetY) {
-        const palette = pickPalette();
-        const startX = (targetX !== undefined) ? targetX + (Math.random() - 0.5) * 80 : (W * 0.12 + Math.random() * W * 0.76);
-        const destX = (targetX !== undefined) ? targetX : startX + (Math.random() - 0.5) * 110;
-        const destY = (targetY !== undefined) ? targetY : (H * 0.12 + Math.random() * H * 0.36);
+    function createFlake(randomY) {
+        return {
+            x: Math.random() * W,
+            y: randomY ? Math.random() * H : -15,
+            r: 2.2 + Math.random() * 4.2,
+            vy: 0.45 + Math.random() * 1.05,
+            vx: (Math.random() - 0.5) * 0.45,
+            sway: Math.random() * Math.PI * 2,
+            swaySpeed: 0.012 + Math.random() * 0.02,
+            rot: Math.random() * Math.PI,
+            rotSpeed: (Math.random() - 0.5) * 0.02,
+            alpha: 0.25 + Math.random() * 0.45,
+            isCrystal: Math.random() < 0.55,
+            colorIdx: Math.floor(Math.random() * 6)
+        };
+    }
 
-        const dx = destX - startX;
-        const dy = destY - H;
-        const dist = Math.hypot(dx, dy);
-        const speed = 11 + Math.random() * 4.5;
+    const initialCount = W < 768 ? 18 : 34;
+    for (let i = 0; i < initialCount; i++) flakes.push(createFlake(true));
 
-        rockets.push({
-            x: startX,
-            y: H + 8,
-            vx: (dx / dist) * speed,
-            vy: (dy / dist) * speed,
-            destY: destY,
-            color: palette[0],
-            palette: palette,
-            trail: [],
-            style: Math.floor(Math.random() * 3) // 0: Chrysanthemum, 1: Double Ring, 2: Willow Sparkle
+    for (let i = 0; i < 24; i++) {
+        headerMotes.push({
+            x: Math.random() * (HW || 1200),
+            y: Math.random() * (HH || 180),
+            r: 1.2 + Math.random() * 2.2,
+            vy: 0.25 + Math.random() * 0.55,
+            vx: (Math.random() - 0.5) * 0.3,
+            alpha: 0.25 + Math.random() * 0.55,
+            color: DARK_COLORS[i % DARK_COLORS.length]
         });
     }
 
-    function explodeFirework(x, y, palette, style) {
-        const isMobile = W < 768;
-        const count = style === 1 ? (isMobile ? 38 : 64) : (isMobile ? 42 : 76);
+    function drawSnowCrystal(c, x, y, r, rot, color, alpha) {
+        c.save();
+        c.translate(x, y);
+        c.rotate(rot);
+        c.strokeStyle = color;
+        c.globalAlpha = alpha;
+        c.lineWidth = Math.max(1, r * 0.26);
+        c.lineCap = 'round';
+        for (let k = 0; k < 3; k++) {
+            c.rotate(Math.PI / 3);
+            c.beginPath();
+            c.moveTo(-r, 0);
+            c.lineTo(r, 0);
+            c.stroke();
+        }
+        c.restore();
+    }
 
-        // Kilatan inti ledakan (flash ring)
-        particles.push({
-            isRing: true,
-            x, y,
-            radius: 4,
-            maxRadius: 34 + Math.random() * 24,
-            alpha: 0.9,
-            color: palette[0]
-        });
-
+    function spawnFrostBurst(cx, cy) {
+        const isDark = !document.body.classList.contains('light-theme');
+        const count = W < 768 ? 22 : 36;
         for (let i = 0; i < count; i++) {
-            const angle = (style === 1)
-                ? (Math.PI * 2 * i) / count
-                : Math.random() * Math.PI * 2;
-
-            let speed;
-            if (style === 1) {
-                speed = (i % 2 === 0) ? (4.8 + Math.random() * 0.6) : (2.7 + Math.random() * 0.5);
-            } else if (style === 2) {
-                speed = 1.5 + Math.random() * 4.8;
-            } else {
-                speed = 2.0 + Math.random() * 5.2;
-            }
-
-            particles.push({
-                isRing: false,
-                x: x,
-                y: y,
-                prevX: x,
-                prevY: y,
+            const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+            const speed = 1.6 + Math.random() * 3.8;
+            bursts.push({
+                x: cx,
+                y: cy,
                 vx: Math.cos(angle) * speed,
                 vy: Math.sin(angle) * speed,
-                gravity: style === 2 ? 0.085 : 0.055,
-                drag: style === 2 ? 0.965 : 0.955,
-                alpha: 1,
-                decay: 0.013 + Math.random() * 0.012,
-                size: 2.0 + Math.random() * 2.2,
-                color: palette[i % palette.length],
-                twinkle: Math.random() < 0.45
+                r: 2.5 + Math.random() * 3.2,
+                rot: Math.random() * Math.PI,
+                alpha: 0.95,
+                decay: 0.015 + Math.random() * 0.012,
+                color: pickColor(isDark)
             });
         }
     }
 
-    function spawnHeaderBurst() {
-        if (!hCtx || HW <= 0 || HH <= 0) return;
-        const cx = HW * (0.1 + Math.random() * 0.8);
-        const cy = HH * (0.18 + Math.random() * 0.64);
-        const pal = DARK_PALETTES[Math.floor(Math.random() * DARK_PALETTES.length)];
-        const count = 24;
-        for (let i = 0; i < count; i++) {
-            const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
-            const sp = 1.2 + Math.random() * 2.8;
-            headerSparks.push({
-                x: cx, y: cy,
-                vx: Math.cos(a) * sp,
-                vy: Math.sin(a) * sp,
-                alpha: 1,
-                decay: 0.02 + Math.random() * 0.015,
-                size: 1.5 + Math.random() * 1.6,
-                color: pal[i % pal.length]
-            });
-        }
-    }
-
-    let lastAutoLaunch = 0;
-    let lastHeaderBurst = 0;
-
-    function animateFireworks(ts) {
+    function animateJanuary() {
         if (!isPaused) {
-            // Bersihkan layar penuh secara transparan agar background putih bersih tidak pernah kotor/berbekas
             ctx.clearRect(0, 0, W, H);
+            const isDark = !document.body.classList.contains('light-theme');
+            const palette = isDark ? DARK_COLORS : LIGHT_COLORS;
 
-            // Peluncuran otomatis berkala setiap ~2.3 detik
-            if (ts - lastAutoLaunch > 2300) {
-                lastAutoLaunch = ts;
-                if (rockets.length < 4 && particles.length < 280) {
-                    launchRocket();
+            for (let i = 0; i < flakes.length; i++) {
+                const f = flakes[i];
+                f.sway += f.swaySpeed;
+                f.x += f.vx + Math.sin(f.sway) * 0.45;
+                f.y += f.vy;
+                f.rot += f.rotSpeed;
+
+                if (f.y > H + 20) {
+                    flakes[i] = createFlake(false);
+                    continue;
                 }
-            }
+                if (f.x < -20) f.x = W + 20;
+                if (f.x > W + 20) f.x = -20;
 
-            // Update & gambar roket naik
-            for (let i = rockets.length - 1; i >= 0; i--) {
-                const r = rockets[i];
-                r.trail.push({ x: r.x, y: r.y });
-                if (r.trail.length > 8) r.trail.shift();
-
-                r.x += r.vx;
-                r.y += r.vy;
-                r.vy += 0.08;
-
-                // Gambar ekor roket
-                for (let t = 0; t < r.trail.length; t++) {
-                    const pt = r.trail[t];
-                    const ratio = (t + 1) / r.trail.length;
-                    ctx.beginPath();
-                    ctx.arc(pt.x, pt.y, 1.5 + ratio * 1.8, 0, Math.PI * 2);
-                    ctx.fillStyle = r.color;
-                    ctx.globalAlpha = ratio * 0.7;
-                    ctx.fill();
-                }
-
-                // Kepala roket
-                ctx.beginPath();
-                ctx.arc(r.x, r.y, 3, 0, Math.PI * 2);
-                ctx.fillStyle = r.color;
-                ctx.globalAlpha = 1;
-                ctx.fill();
-
-                if (r.y <= r.destY || r.vy >= -0.8) {
-                    explodeFirework(r.x, r.y, r.palette, r.style);
-                    rockets.splice(i, 1);
-                }
-            }
-
-            // Update & gambar partikel ledakan kembang api
-            for (let i = particles.length - 1; i >= 0; i--) {
-                const p = particles[i];
-                if (p.isRing) {
-                    p.radius += (p.maxRadius - p.radius) * 0.18;
-                    p.alpha -= 0.055;
-                    if (p.alpha <= 0) {
-                        particles.splice(i, 1);
-                        continue;
-                    }
+                const col = palette[f.colorIdx % palette.length];
+                if (f.isCrystal) {
+                    drawSnowCrystal(ctx, f.x, f.y, f.r, f.rot, col, f.alpha);
+                } else {
                     ctx.save();
+                    ctx.globalAlpha = f.alpha * 0.85;
                     ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-                    ctx.strokeStyle = p.color;
-                    ctx.lineWidth = 2.2;
-                    ctx.globalAlpha = Math.max(0, p.alpha * 0.65);
-                    ctx.stroke();
+                    ctx.arc(f.x, f.y, f.r * 0.55, 0, Math.PI * 2);
+                    ctx.fillStyle = col;
+                    ctx.fill();
                     ctx.restore();
-                    continue;
                 }
-
-                p.prevX = p.x;
-                p.prevY = p.y;
-                p.vx *= p.drag;
-                p.vy *= p.drag;
-                p.vy += p.gravity;
-                p.x += p.vx;
-                p.y += p.vy;
-                p.alpha -= p.decay;
-
-                if (p.alpha <= 0) {
-                    particles.splice(i, 1);
-                    continue;
-                }
-
-                const flicker = p.twinkle ? (0.55 + Math.random() * 0.45) : 1;
-                ctx.save();
-                ctx.globalAlpha = Math.max(0, p.alpha * flicker);
-
-                // Garis percikan (spark streak)
-                ctx.beginPath();
-                ctx.moveTo(p.prevX, p.prevY);
-                ctx.lineTo(p.x, p.y);
-                ctx.strokeStyle = p.color;
-                ctx.lineWidth = p.size;
-                ctx.lineCap = 'round';
-                ctx.stroke();
-
-                // Titik cahaya di ujung percikan
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.size * 0.65, 0, Math.PI * 2);
-                ctx.fillStyle = p.color;
-                ctx.fill();
-                ctx.restore();
             }
 
-            // Animasi kembang api mini di dalam Header Tahun Baru
+            for (let i = bursts.length - 1; i >= 0; i--) {
+                const b = bursts[i];
+                b.vx *= 0.96;
+                b.vy *= 0.96;
+                b.vy += 0.03;
+                b.x += b.vx;
+                b.y += b.vy;
+                b.rot += 0.05;
+                b.alpha -= b.decay;
+                if (b.alpha <= 0) {
+                    bursts.splice(i, 1);
+                    continue;
+                }
+                drawSnowCrystal(ctx, b.x, b.y, b.r, b.rot, b.color, Math.max(0, b.alpha));
+            }
+
             if (hCtx && HW > 0 && HH > 0) {
                 hCtx.clearRect(0, 0, HW, HH);
-                if (ts - lastHeaderBurst > 1600) {
-                    lastHeaderBurst = ts;
-                    if (headerSparks.length < 90) spawnHeaderBurst();
-                }
-                for (let i = headerSparks.length - 1; i >= 0; i--) {
-                    const s = headerSparks[i];
-                    s.vx *= 0.96;
-                    s.vy *= 0.96;
-                    s.vy += 0.03;
-                    s.x += s.vx;
-                    s.y += s.vy;
-                    s.alpha -= s.decay;
-                    if (s.alpha <= 0) {
-                        headerSparks.splice(i, 1);
-                        continue;
-                    }
-                    hCtx.save();
-                    hCtx.globalAlpha = Math.max(0, s.alpha);
-                    hCtx.beginPath();
-                    hCtx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
-                    hCtx.fillStyle = s.color;
-                    hCtx.fill();
-                    hCtx.restore();
+                for (let i = 0; i < headerMotes.length; i++) {
+                    const m = headerMotes[i];
+                    m.x += m.vx;
+                    m.y += m.vy;
+                    if (m.y > HH + 8) { m.y = -8; m.x = Math.random() * HW; }
+                    if (m.x < -8) m.x = HW + 8;
+                    if (m.x > HW + 8) m.x = -8;
+                    drawSnowCrystal(hCtx, m.x, m.y, m.r * 1.4, m.y * 0.02, m.color, m.alpha);
                 }
             }
         }
-
-        requestAnimationFrame(animateFireworks);
+        requestAnimationFrame(animateJanuary);
     }
 
-    // Ledakan pembuka meriah saat halaman dimuat
-    setTimeout(() => {
-        if (!isPaused) {
-            launchRocket(W * 0.25, H * 0.22);
-            setTimeout(() => launchRocket(W * 0.72, H * 0.20), 280);
-            setTimeout(() => launchRocket(W * 0.50, H * 0.16), 550);
-        }
-    }, 600);
+    requestAnimationFrame(animateJanuary);
 
-    requestAnimationFrame(animateFireworks);
-
-    // Interaksi Grand Salvo & Ucapan Tahun Baru 2027
-    const nyGreetings = [
-        "🎆 Selamat Tahun Baru 2027! Semangat baru, target tembus 100%! 🚀",
-        "🎇 Boom! Semoga produksi PT. Tirta Teknosys makin melesat di 2027! 🏆",
-        "🥂 Happy New Year 2027! Safety first, solid teamwork & zero defect! 💪",
-        "✨ Tahun baru, pencapaian baru! Ayo cetak rekor Grade A bersama! 🎯"
+    const janGreetings = [
+        "❄️ Edisi Januari 2027: Awal tahun presisi, target produksi tembus 100%! 🚀",
+        "💧 Semangat Januari 2027! Kualitas terbaik dari PT. Tirta Teknosys! 🏆",
+        "📅 Januari Produktif: Zero defect, tepat waktu & koordinasi tim solid! 💪",
+        "✨ Mulai Q1 2027 dengan rekor Grade A di seluruh divisi! 🎯"
     ];
-    let nyGreetIdx = 0;
-    let nySpeechTimer = null;
+    let janGreetIdx = 0;
+    let janSpeechTimer = null;
 
-    window.triggerFireworksShow = function() {
-        if (isPaused) window.toggleFireworksPause();
+    window.triggerJanuaryShow = function() {
+        if (isPaused) window.toggleJanuaryPause();
         const spots = [
-            [W * 0.18, H * 0.24],
-            [W * 0.36, H * 0.18],
-            [W * 0.52, H * 0.15],
-            [W * 0.68, H * 0.20],
-            [W * 0.84, H * 0.25]
+            [W * 0.22, H * 0.25],
+            [W * 0.50, H * 0.18],
+            [W * 0.78, H * 0.25]
         ];
         spots.forEach(([sx, sy], idx) => {
-            setTimeout(() => launchRocket(sx, sy), idx * 180);
+            setTimeout(() => spawnFrostBurst(sx, sy), idx * 180);
         });
-        spawnHeaderBurst();
-        setTimeout(spawnHeaderBurst, 300);
 
-        const speech = document.getElementById('ny-speech');
+        const speech = document.getElementById('jan-speech');
         if (speech) {
-            speech.innerText = nyGreetings[nyGreetIdx % nyGreetings.length];
-            nyGreetIdx++;
+            speech.innerText = janGreetings[janGreetIdx % janGreetings.length];
+            janGreetIdx++;
             speech.classList.add('show');
-            clearTimeout(nySpeechTimer);
-            nySpeechTimer = setTimeout(() => speech.classList.remove('show'), 4500);
+            clearTimeout(janSpeechTimer);
+            janSpeechTimer = setTimeout(() => speech.classList.remove('show'), 4500);
         }
     };
+    window.triggerFireworksShow = window.triggerJanuaryShow;
 
-    window.toggleFireworksPause = function() {
+    window.toggleJanuaryPause = function() {
         isPaused = !isPaused;
-        const btn = document.getElementById('ny-pause-fw-btn');
+        const btn = document.getElementById('jan-pause-btn');
         if (btn) {
             btn.innerHTML = isPaused ? '▶️' : '⏸️';
-            btn.title = isPaused ? 'Nyalakan Kembang Api' : 'Jeda Kembang Api';
+            btn.title = isPaused ? 'Nyalakan Animasi Januari' : 'Jeda Animasi Januari';
         }
         if (isPaused) {
             ctx.clearRect(0, 0, W, H);
             if (hCtx) hCtx.clearRect(0, 0, HW, HH);
         } else {
-            launchRocket(W * 0.5, H * 0.2);
+            spawnFrostBurst(W * 0.5, H * 0.22);
         }
     };
 })();
